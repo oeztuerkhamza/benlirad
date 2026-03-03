@@ -605,8 +605,7 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.HasIndex("BelegNummer")
                         .IsUnique();
 
-                    b.HasIndex("BicycleId")
-                        .IsUnique();
+                    b.HasIndex("BicycleId");
 
                     b.HasIndex("BuyerId");
 
@@ -962,8 +961,8 @@ namespace BikeHaus.Infrastructure.Migrations
             modelBuilder.Entity("BikeHaus.Domain.Entities.Sale", b =>
                 {
                     b.HasOne("BikeHaus.Domain.Entities.Bicycle", "Bicycle")
-                        .WithOne("Sale")
-                        .HasForeignKey("BikeHaus.Domain.Entities.Sale", "BicycleId")
+                        .WithMany("Sales")
+                        .HasForeignKey("BicycleId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -1028,7 +1027,7 @@ namespace BikeHaus.Infrastructure.Migrations
 
                     b.Navigation("Reservation");
 
-                    b.Navigation("Sale");
+                    b.Navigation("Sales");
                 });
 
             modelBuilder.Entity("BikeHaus.Domain.Entities.Customer", b =>
