@@ -76,6 +76,9 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Property<bool>("IsPublishedOnWebsite")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("KleinanzeigenAnzeigeNr")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Marke")
                         .IsRequired()
                         .HasMaxLength(100)
