@@ -362,6 +362,109 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.ToTable("KleinanzeigenListings");
                 });
 
+            modelBuilder.Entity("BikeHaus.Domain.Entities.NeueFahrrad", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Beschreibung")
+                        .HasMaxLength(5000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Farbe")
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Gangschaltung")
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Kategorie")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Marke")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Modell")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Preis")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("PreisText")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Rahmengroesse")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Reifengroesse")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Titel")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Zustand")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IsActive");
+
+                    b.HasIndex("Kategorie");
+
+                    b.ToTable("NeueFahrraeder");
+                });
+
+            modelBuilder.Entity("BikeHaus.Domain.Entities.NeueFahrradImage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("NeueFahrradId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NeueFahrradId");
+
+                    b.ToTable("NeueFahrradImages");
+                });
+
             modelBuilder.Entity("BikeHaus.Domain.Entities.Purchase", b =>
                 {
                     b.Property<int>("Id")
@@ -872,6 +975,17 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Navigation("Listing");
                 });
 
+            modelBuilder.Entity("BikeHaus.Domain.Entities.NeueFahrradImage", b =>
+                {
+                    b.HasOne("BikeHaus.Domain.Entities.NeueFahrrad", "Fahrrad")
+                        .WithMany("Images")
+                        .HasForeignKey("NeueFahrradId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Fahrrad");
+                });
+
             modelBuilder.Entity("BikeHaus.Domain.Entities.Purchase", b =>
                 {
                     b.HasOne("BikeHaus.Domain.Entities.Bicycle", "Bicycle")
@@ -1042,6 +1156,11 @@ namespace BikeHaus.Infrastructure.Migrations
                 });
 
             modelBuilder.Entity("BikeHaus.Domain.Entities.KleinanzeigenListing", b =>
+                {
+                    b.Navigation("Images");
+                });
+
+            modelBuilder.Entity("BikeHaus.Domain.Entities.NeueFahrrad", b =>
                 {
                     b.Navigation("Images");
                 });
