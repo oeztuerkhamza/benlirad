@@ -2,7 +2,9 @@ name: Deploy Homepage to Netcup
 
 on:
   push:
-    branches: [main]
+    branches: [dev]
+    paths:
+      - 'BikeHaus.Homepage/**'
 
 jobs:
   build-and-deploy:
