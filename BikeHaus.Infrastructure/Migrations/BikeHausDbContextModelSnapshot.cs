@@ -282,6 +282,11 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Property<decimal>("Betrag")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<bool>("Bezahlt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(false);
+
                     b.Property<string>("Bezeichnung")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -291,6 +296,9 @@ namespace BikeHaus.Infrastructure.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("Datum")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("FaelligkeitsDatum")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Kategorie")
