@@ -202,18 +202,7 @@ public class PdfService : IPdfService
                         // Logo - left
                         row.ConstantItem(90).Column(logoCol =>
                         {
-                            if (!string.IsNullOrEmpty(shop.LogoBase64))
-                            {
-                                try
-                                {
-                                    var base64Data = shop.LogoBase64;
-                                    if (base64Data.Contains(","))
-                                        base64Data = base64Data.Substring(base64Data.IndexOf(",") + 1);
-                                    var logoBytes = Convert.FromBase64String(base64Data);
-                                    logoCol.Item().Height(84).Image(logoBytes);
-                                }
-                                catch { }
-                            }
+                            RenderLogo(logoCol, shop.LogoBase64);
                         });
 
                         // Shop info - center
@@ -444,18 +433,7 @@ public class PdfService : IPdfService
                         // Logo - left
                         row.ConstantItem(90).Column(logoCol =>
                         {
-                            if (!string.IsNullOrEmpty(shop.LogoBase64))
-                            {
-                                try
-                                {
-                                    var base64Data = shop.LogoBase64;
-                                    if (base64Data.Contains(","))
-                                        base64Data = base64Data.Substring(base64Data.IndexOf(",") + 1);
-                                    var logoBytes = Convert.FromBase64String(base64Data);
-                                    logoCol.Item().Height(84).Image(logoBytes);
-                                }
-                                catch { }
-                            }
+                            RenderLogo(logoCol, shop.LogoBase64);
                         });
 
                         // Shop info - center
@@ -1266,6 +1244,34 @@ public class PdfService : IPdfService
         });
 
         return document.GeneratePdf();
+    }
+
+    private static void RenderLogo(ColumnDescriptor logoCol, string? logoBase64)
+    {
+        if (string.IsNullOrEmpty(logoBase64))
+            return;
+
+        try
+        {
+            var base64Data = logoBase64;
+            if (base64Data.Contains(","))
+                base64Data = base64Data.Substring(base64Data.IndexOf(",") + 1);
+
+            var logoBytes = Convert.FromBase64String(base64Data);
+            var logoText = System.Text.Encoding.UTF8.GetString(logoBytes);
+
+            if (logoText.TrimStart().StartsWith("<svg", StringComparison.OrdinalIgnoreCase) ||
+                logoText.TrimStart().StartsWith("<?xml", StringComparison.OrdinalIgnoreCase))
+            {
+                var svgImage = SvgImage.FromText(logoText);
+                logoCol.Item().Height(84).Svg(svgImage);
+            }
+            else
+            {
+                logoCol.Item().Height(84).Image(logoBytes);
+            }
+        }
+        catch { }
     }
 }
 
