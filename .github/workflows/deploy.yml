@@ -38,8 +38,10 @@ jobs:
             cd /opt/Benlirad
             if [ -f /root/.ssh/server-deploy ]; then
               export GIT_SSH_COMMAND='ssh -i /root/.ssh/server-deploy -o IdentitiesOnly=yes'
+            elif [ -f /root/.ssh/id_ed25519 ]; then
+              export GIT_SSH_COMMAND='ssh -i /root/.ssh/id_ed25519 -o IdentitiesOnly=yes'
             else
-              echo "Missing deploy key at /root/.ssh/server-deploy"
+              echo "Missing deploy key at /root/.ssh/server-deploy or /root/.ssh/id_ed25519"
               exit 1
             fi
             echo "Current server commit: $(git rev-parse --short HEAD || echo unknown)"
