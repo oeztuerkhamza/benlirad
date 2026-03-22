@@ -1248,17 +1248,47 @@ export class SettingsComponent implements OnInit, OnDestroy {
     });
   }
 
+  private syncPollStartTime: number = 0;
+  private readonly SYNC_POLL_TIMEOUT_MS = 12 * 60 * 1000; // 12 minutes safety timeout
+
   private startSyncPolling(): void {
     this.stopSyncPolling();
+    this.syncPollStartTime = Date.now();
     this.syncPollTimer = setInterval(() => {
+      // Client-side safety timeout
+      if (Date.now() - this.syncPollStartTime > this.SYNC_POLL_TIMEOUT_MS) {
+        this.syncResult = {
+          newListings: 0,
+          updatedListings: 0,
+          deactivatedListings: 0,
+          syncedAt: new Date().toISOString(),
+          error: 'Sync timed out (client-side timeout after 12 minutes)',
+        };
+        this.syncing = false;
+        this.stopSyncPolling();
+        return;
+      }
+
       this.kleinanzeigenService.getSyncStatus().subscribe({
         next: (status) => {
-          if (!status.syncing && status.result) {
-            this.syncResult = status.result;
-            this.syncing = false;
-            if (!status.result.error) {
-              this.lastSyncTime = new Date(status.result.syncedAt);
+          if (!status.syncing) {
+            // Sync finished — show result or error
+            if (status.result) {
+              this.syncResult = status.result;
+              if (!status.result.error) {
+                this.lastSyncTime = new Date(status.result.syncedAt);
+              }
+            } else {
+              // syncing=false but no result — unexpected end
+              this.syncResult = {
+                newListings: 0,
+                updatedListings: 0,
+                deactivatedListings: 0,
+                syncedAt: new Date().toISOString(),
+                error: 'Sync ended unexpectedly without result',
+              };
             }
+            this.syncing = false;
             this.stopSyncPolling();
           }
         },

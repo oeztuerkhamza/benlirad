@@ -89,6 +89,13 @@ public class KleinanzeigenSyncCoordinator
             }
             finally
             {
+                // Safety net: ensure LastResult is always set when IsSyncing becomes false
+                // This prevents the frontend from polling indefinitely
+                LastResult ??= new KleinanzeigenSyncResultDto
+                {
+                    Error = "Sync ended unexpectedly without producing a result.",
+                    SyncedAt = DateTime.UtcNow
+                };
                 IsSyncing = false;
                 _syncLock.Release();
                 _currentSyncCts?.Dispose();
@@ -149,6 +156,12 @@ public class KleinanzeigenSyncCoordinator
         }
         finally
         {
+            // Safety net: ensure LastResult is always set when IsSyncing becomes false
+            LastResult ??= new KleinanzeigenSyncResultDto
+            {
+                Error = "Sync ended unexpectedly without producing a result.",
+                SyncedAt = DateTime.UtcNow
+            };
             IsSyncing = false;
             _syncLock.Release();
         }
