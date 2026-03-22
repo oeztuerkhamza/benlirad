@@ -1,4 +1,4 @@
-# Benlirad Freiburg - Deployment Guide
+# Benlirad - Deployment Guide
 
 ## Architecture
 

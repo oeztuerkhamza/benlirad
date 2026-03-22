@@ -1,12 +1,12 @@
 #!/bin/bash
 # ============================================
-# Benlirad Freiburg - Server Setup Script
+# Benlirad - Server Setup Script
 # Netcup VPS (Ubuntu/Debian)
 # ============================================
 
 set -e
 
-echo "=== Benlirad Freiburg Server Setup ==="
+echo "=== Benlirad Server Setup ==="
 
 # Update system
 echo ">> Updating system..."

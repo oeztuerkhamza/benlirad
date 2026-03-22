@@ -1384,7 +1384,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     skipToMain: 'Ana içeriğe atla',
 
     // Dashboard
-    welcomeToBenlirad: "Benlirad Freiburg'a hoş geldiniz",
+    welcomeToBenlirad: "Benlirad'a hoş geldiniz",
     buyBicycle: 'Bisiklet al',
     sellBicycle: 'Bisiklet sat',
     viewInventory: 'Envanteri görüntüle',

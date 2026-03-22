@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================
-# Benlirad Freiburg - Deploy Script
+# Benlirad - Deploy Script
 # Run this on your Netcup server
 # Deploys: API + Admin Panel
 # Homepage is deployed separately via its own repo
@@ -10,7 +10,7 @@ set -e
 
 APP_DIR="/opt/Benlirad"
 
-echo "=== Deploying Benlirad Freiburg (API + Admin) ==="
+echo "=== Deploying Benlirad (API + Admin) ==="
 
 # ─── 1. Deploy main app (API + Admin Panel) ───
 cd "$APP_DIR"

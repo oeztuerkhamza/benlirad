@@ -1,5 +1,5 @@
 {
-  "name": "Benlirad-freiburg",
+  "name": "benlirad",
   "version": "1.0.0",
   "description": "Benlirad - Fahrradladen Verwaltung",
   "main": "main.js",
@@ -17,7 +17,7 @@
     "electron-packager": "^17.1.2"
   },
   "build": {
-    "appId": "com.Benlirad.freiburg",
+    "appId": "com.benlirad.app",
     "productName": "Benlirad",
     "copyright": "Copyright © 2026 Benlirad",
     "directories": {

@@ -10,7 +10,7 @@ set -e
 DOMAIN="benlirad.de"
 EMAIL="${1:-info@benlirad.de}"
 
-echo "=== Setting up SSL for Benlirad Freiburg ==="
+echo "=== Setting up SSL for Benlirad ==="
 echo "Domains: $DOMAIN, admin.$DOMAIN, api.$DOMAIN"
 
 cd /opt/Benlirad
