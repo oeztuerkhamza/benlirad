@@ -35,7 +35,7 @@ jobs:
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
             set -e
-            cd /opt/bikehaus
+            cd /opt/benlirad
             echo "Current server commit: $(git rev-parse --short HEAD || echo unknown)"
             git fetch --prune origin master
             git checkout master
@@ -78,8 +78,8 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
-            mkdir -p /opt/bikehaus/homepage-dist
-            find /opt/bikehaus/homepage-dist -mindepth 1 -delete
+            mkdir -p /opt/benlirad/homepage-dist
+            find /opt/benlirad/homepage-dist -mindepth 1 -delete
 
       - name: Deploy to server
         uses: appleboy/scp-action@v0.1.7
@@ -88,7 +88,7 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           source: 'BikeHaus.Homepage/dist/bike-haus.homepage/browser/'
-          target: '/opt/bikehaus/homepage-dist'
+          target: '/opt/benlirad/homepage-dist'
           strip_components: 4
           rm: false
 
@@ -99,8 +99,8 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
-            chmod -R 755 /opt/bikehaus/homepage-dist
-            find /opt/bikehaus/homepage-dist -type f -exec chmod 644 {} \;
+            chmod -R 755 /opt/benlirad/homepage-dist
+            find /opt/benlirad/homepage-dist -type f -exec chmod 644 {} \;
             docker restart bikehaus-nginx
             echo "Homepage deployed successfully!"
 
@@ -112,10 +112,10 @@ jobs:
       - name: Health check endpoints
         run: |
           urls=(
-            "https://bikehausfreiburg.com"
-            "https://admin.bikehausfreiburg.com"
-            "https://api.bikehausfreiburg.com/api/public/neue-fahrraeder"
-            "https://api.bikehausfreiburg.com/api/public/accessories"
+            "https://benlirad.de"
+            "https://admin.benlirad.de"
+            "https://api.benlirad.de/api/public/neue-fahrraeder"
+            "https://api.benlirad.de/api/public/accessories"
           )
           for url in "${urls[@]}"; do
             echo "Checking $url"
