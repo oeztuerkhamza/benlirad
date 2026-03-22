@@ -1,13 +1,13 @@
 {
-  "name": "bikehaus-freiburg",
+  "name": "Benlirad-freiburg",
   "version": "1.0.0",
-  "description": "Bike Haus Freiburg - Fahrradladen Verwaltung",
+  "description": "Benlirad - Fahrradladen Verwaltung",
   "main": "main.js",
-  "author": "Bike Haus Freiburg",
+  "author": "Benlirad",
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "pack": "electron-packager . \"Bike Haus Freiburg\" --platform=win32 --arch=x64 --out=../dist-electron --overwrite --extra-resource=../publish:api --icon=icon.ico --asar=false",
+    "pack": "electron-packager . \"Benlirad\" --platform=win32 --arch=x64 --out=../dist-electron --overwrite --extra-resource=../publish:api --icon=icon.ico --asar=false",
     "build-installer": "electron-builder --win --x64",
     "build": "electron-builder --win --x64"
   },
@@ -17,9 +17,9 @@
     "electron-packager": "^17.1.2"
   },
   "build": {
-    "appId": "com.bikehaus.freiburg",
-    "productName": "Bike Haus Freiburg",
-    "copyright": "Copyright © 2026 Bike Haus Freiburg",
+    "appId": "com.Benlirad.freiburg",
+    "productName": "Benlirad",
+    "copyright": "Copyright © 2026 Benlirad",
     "directories": {
       "output": "../dist-electron"
     },
@@ -44,7 +44,7 @@
       "allowToChangeInstallationDirectory": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Bike Haus Freiburg"
+      "shortcutName": "Benlirad"
     },
     "files": [
       "main.js",

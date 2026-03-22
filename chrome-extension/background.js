@@ -1,12 +1,12 @@
 // ============================================
-// BikeHaus Kleinanzeigen Helper - Background Service Worker
+// Benlirad Kleinanzeigen Helper - Background Service Worker
 // ============================================
 
 let adminTabId = null;
 
 // Listen for messages from content scripts
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.type === 'BIKEHAUS_OPEN_KLEINANZEIGEN') {
+  if (message.type === 'Benlirad_OPEN_KLEINANZEIGEN') {
     // Remember the admin tab
     adminTabId = sender.tab?.id || null;
     // Store bike data
@@ -20,21 +20,21 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true; // Keep channel open for async response
   }
 
-  if (message.type === 'BIKEHAUS_GET_PENDING') {
+  if (message.type === 'Benlirad_GET_PENDING') {
     chrome.storage.local.get('pendingBike', (result) => {
       sendResponse({ data: result.pendingBike || null });
     });
     return true;
   }
 
-  if (message.type === 'BIKEHAUS_CLEAR_PENDING') {
+  if (message.type === 'Benlirad_CLEAR_PENDING') {
     chrome.storage.local.remove('pendingBike', () => {
       sendResponse({ success: true });
     });
     return true;
   }
 
-  if (message.type === 'BIKEHAUS_FETCH_IMAGE') {
+  if (message.type === 'Benlirad_FETCH_IMAGE') {
     // Fetch image as blob and convert to base64
     fetch(message.url)
       .then(res => res.blob())
@@ -52,12 +52,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 
   // Kleinanzeigen content script detected the ad number after creation
-  if (message.type === 'BIKEHAUS_KA_AD_CREATED') {
+  if (message.type === 'Benlirad_KA_AD_CREATED') {
     const { bicycleId, anzeigeNr } = message;
     // Send the ad number to the admin tab
     if (adminTabId) {
       chrome.tabs.sendMessage(adminTabId, {
-        type: 'BIKEHAUS_KA_AD_CREATED',
+        type: 'Benlirad_KA_AD_CREATED',
         bicycleId,
         anzeigeNr
       }).catch(() => {
@@ -72,7 +72,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 
   // Admin wants to delete a KA ad
-  if (message.type === 'BIKEHAUS_KA_DELETE') {
+  if (message.type === 'Benlirad_KA_DELETE') {
     const { anzeigeNr } = message;
     // Open the Kleinanzeigen ad management page to delete
     chrome.tabs.create({
@@ -84,14 +84,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
-  if (message.type === 'BIKEHAUS_GET_PENDING_DELETE') {
+  if (message.type === 'Benlirad_GET_PENDING_DELETE') {
     chrome.storage.local.get('pendingDelete', (result) => {
       sendResponse({ anzeigeNr: result.pendingDelete || null });
     });
     return true;
   }
 
-  if (message.type === 'BIKEHAUS_CLEAR_PENDING_DELETE') {
+  if (message.type === 'Benlirad_CLEAR_PENDING_DELETE') {
     chrome.storage.local.remove('pendingDelete', () => {
       sendResponse({ success: true });
     });
@@ -103,9 +103,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 function sendToAdminTabs(bicycleId, anzeigeNr) {
   chrome.tabs.query({}, (tabs) => {
     for (const tab of tabs) {
-      if (tab.url && (tab.url.includes('localhost:4200') || tab.url.includes('admin.bikehausfreiburg.com'))) {
+      if (tab.url && (tab.url.includes('localhost:4200') || tab.url.includes('admin.Benlirad.com'))) {
         chrome.tabs.sendMessage(tab.id, {
-          type: 'BIKEHAUS_KA_AD_CREATED',
+          type: 'Benlirad_KA_AD_CREATED',
           bicycleId,
           anzeigeNr
         }).catch(() => {});
@@ -125,3 +125,4 @@ chrome.storage.onChanged.addListener((changes, area) => {
     }
   }
 });
+

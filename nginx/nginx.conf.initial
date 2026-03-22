@@ -30,8 +30,8 @@ http {
     limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;
 
     # Upstream
-    upstream bikehaus_api {
-        server bikehaus:5000;
+    upstream benlirad_api {
+        server Benlirad:5000;
     }
 
     # ═══════════════════════════════════════════════════════════════
@@ -39,10 +39,10 @@ http {
     # After SSL is obtained, replace with nginx.conf (HTTPS version)
     # ═══════════════════════════════════════════════════════════════
 
-    # PUBLIC HOMEPAGE (bikehausfreiburg.com)
+    # PUBLIC HOMEPAGE (benlirad.de)
     server {
         listen 80;
-        server_name bikehausfreiburg.com www.bikehausfreiburg.com;
+        server_name benlirad.de www.benlirad.de;
 
         # Let's Encrypt challenge
         location /.well-known/acme-challenge/ {
@@ -62,10 +62,10 @@ http {
         add_header X-Content-Type-Options "nosniff" always;
     }
 
-    # ADMIN PANEL (admin.bikehausfreiburg.com)
+    # ADMIN PANEL (admin.benlirad.de)
     server {
         listen 80;
-        server_name admin.bikehausfreiburg.com;
+        server_name admin.benlirad.de;
 
         # Let's Encrypt challenge
         location /.well-known/acme-challenge/ {
@@ -75,7 +75,7 @@ http {
         # API reverse proxy
         location /api/ {
             limit_req zone=api burst=20 nodelay;
-            proxy_pass http://bikehaus_api;
+            proxy_pass http://benlirad_api;
             proxy_http_version 1.1;
             proxy_set_header Upgrade $http_upgrade;
             proxy_set_header Connection keep-alive;
@@ -89,7 +89,7 @@ http {
 
         # Angular Admin SPA
         location / {
-            proxy_pass http://bikehaus_api;
+            proxy_pass http://benlirad_api;
             proxy_http_version 1.1;
             proxy_set_header Host $host;
             proxy_set_header X-Real-IP $remote_addr;
@@ -98,10 +98,10 @@ http {
         }
     }
 
-    # API (api.bikehausfreiburg.com)
+    # API (api.benlirad.de)
     server {
         listen 80;
-        server_name api.bikehausfreiburg.com;
+        server_name api.benlirad.de;
 
         # Let's Encrypt challenge
         location /.well-known/acme-challenge/ {
@@ -111,7 +111,7 @@ http {
         # All API requests
         location / {
             limit_req zone=api burst=20 nodelay;
-            proxy_pass http://bikehaus_api;
+            proxy_pass http://benlirad_api;
             proxy_http_version 1.1;
             proxy_set_header Upgrade $http_upgrade;
             proxy_set_header Connection keep-alive;
@@ -139,7 +139,7 @@ http {
         }
 
         location / {
-            return 301 http://bikehausfreiburg.com$request_uri;
+            return 301 http://benlirad.de$request_uri;
         }
     }
 }

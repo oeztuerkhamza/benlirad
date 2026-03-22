@@ -1,4 +1,4 @@
-# BikeHaus Freiburg - Deployment Guide
+# Benlirad Freiburg - Deployment Guide
 
 ## Architecture
 
@@ -12,14 +12,14 @@
 │  └──────────┬──────────────────┬──────────────────┬────┘   │
 │             │                  │                  │         │
 │             ▼                  ▼                  ▼         │
-│   bikehausfreiburg.com   admin.xxx.com     api.xxx.com     │
+│   Benlirad.com   admin.xxx.com     api.xxx.com     │
 │   (Static Homepage)      (Admin Panel)     (Public API)    │
 │         │                      │                  │         │
 │         ▼                      └──────┬──────────┘         │
 │   /homepage-dist/                     │                     │
 │                                       ▼                     │
 │                              ┌─────────────────┐           │
-│                              │  BikeHaus API   │           │
+│                              │  Benlirad API   │           │
 │                              │   (Port 5000)   │           │
 │                              │   + Admin SPA   │           │
 │                              └────────┬────────┘           │
@@ -36,8 +36,8 @@
 
 | Repository                  | Content                            | CI/CD Trigger  |
 | --------------------------- | ---------------------------------- | -------------- |
-| `bikehausfreiburg`          | API + Admin Panel + Deploy configs | Push to `main` |
-| `bikehausfreiburg-homepage` | Public Homepage (Angular)          | Push to `main` |
+| `Benlirad`          | API + Admin Panel + Deploy configs | Push to `main` |
+| `Benlirad-homepage` | Public Homepage (Angular)          | Push to `main` |
 
 ---
 
@@ -50,24 +50,24 @@
 ssh root@152.53.138.135
 
 # Download and run setup script
-curl -sSL https://raw.githubusercontent.com/oeztuerkhamza/bikehausfreiburg/bikehaus-desktop/deploy/server-setup.sh | bash
+curl -sSL https://raw.githubusercontent.com/oeztuerkhamza/Benlirad/Benlirad-desktop/deploy/server-setup.sh | bash
 ```
 
 ### 2. Clone Main Repository
 
 ```bash
-git clone -b bikehaus-desktop https://github.com/oeztuerkhamza/bikehausfreiburg.git /opt/bikehaus
-cd /opt/bikehaus
+git clone -b Benlirad-desktop https://github.com/oeztuerkhamza/Benlirad.git /opt/Benlirad
+cd /opt/Benlirad
 ```
 
 ### 3. Configure DNS (at your domain registrar)
 
 Add these A records pointing to your server IP:
 
-- `bikehausfreiburg.com` → 152.53.138.135
-- `www.bikehausfreiburg.com` → 152.53.138.135
-- `admin.bikehausfreiburg.com` → 152.53.138.135
-- `api.bikehausfreiburg.com` → 152.53.138.135
+- `Benlirad.com` → 152.53.138.135
+- `www.Benlirad.com` → 152.53.138.135
+- `admin.Benlirad.com` → 152.53.138.135
+- `api.Benlirad.com` → 152.53.138.135
 
 ### 4. Initial Start (HTTP only)
 
@@ -85,7 +85,7 @@ curl http://localhost:5000/api/settings
 ### 5. Setup SSL Certificates
 
 ```bash
-cd /opt/bikehaus/deploy
+cd /opt/Benlirad/deploy
 chmod +x setup-ssl.sh
 ./setup-ssl.sh
 
@@ -98,8 +98,8 @@ docker compose restart nginx
 
 ```bash
 # Create homepage placeholder
-mkdir -p /opt/bikehaus/homepage-dist
-echo "<h1>Homepage coming soon</h1>" > /opt/bikehaus/homepage-dist/index.html
+mkdir -p /opt/Benlirad/homepage-dist
+echo "<h1>Homepage coming soon</h1>" > /opt/Benlirad/homepage-dist/index.html
 
 # Homepage will be deployed via GitHub Actions when you push to homepage repo
 ```
@@ -135,7 +135,7 @@ cat ~/.ssh/github-deploy
 
 ### Main App (API + Admin)
 
-1. Make changes to `bikehausfreiburg` repo
+1. Make changes to `Benlirad` repo
 2. Commit and push to `main` branch
 3. GitHub Actions will:
    - SSH to server
@@ -144,11 +144,11 @@ cat ~/.ssh/github-deploy
 
 ### Homepage
 
-1. Make changes to `bikehausfreiburg-homepage` repo
+1. Make changes to `Benlirad-homepage` repo
 2. Commit and push to `main` branch
 3. GitHub Actions will:
    - Build Angular app
-   - SCP files to `/opt/bikehaus/homepage-dist/`
+   - SCP files to `/opt/Benlirad/homepage-dist/`
    - Reload nginx
 
 ---
@@ -160,7 +160,7 @@ cat ~/.ssh/github-deploy
 docker compose logs -f
 
 # View specific service logs
-docker compose logs -f bikehaus
+docker compose logs -f Benlirad
 docker compose logs -f nginx
 
 # Restart all services
@@ -179,10 +179,10 @@ docker system df
 docker image prune -f
 
 # Access SQLite database
-docker exec -it bikehaus-app sqlite3 /app/data/BikeHausFreiburg.db
+docker exec -it Benlirad-app sqlite3 /app/data/Benlirad.db
 
 # Backup database
-docker cp bikehaus-app:/app/data/BikeHausFreiburg.db ./backup.db
+docker cp Benlirad-app:/app/data/Benlirad.db ./backup.db
 ```
 
 ---
@@ -204,7 +204,7 @@ docker compose restart nginx
 
 ```bash
 # Check if files exist
-ls -la /opt/bikehaus/homepage-dist/
+ls -la /opt/Benlirad/homepage-dist/
 
 # Check nginx error logs
 docker compose logs nginx | grep error
@@ -217,8 +217,9 @@ docker compose logs nginx | grep error
 docker compose ps
 
 # Check API logs
-docker compose logs bikehaus
+docker compose logs Benlirad
 
 # Restart API
-docker compose restart bikehaus
+docker compose restart Benlirad
 ```
+

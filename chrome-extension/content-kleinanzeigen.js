@@ -1,5 +1,5 @@
 // ============================================
-// BikeHaus Kleinanzeigen - Content Script
+// Benlirad Kleinanzeigen - Content Script
 // Auto-fills Kleinanzeigen ad form with bike data
 // ============================================
 
@@ -12,7 +12,7 @@
 
   // ── Standard description template ──
   const STANDARD_FOOTER = `
-Bike Haus Freiburg – Ihr gebrauchte Fahrradladen in Freiburg
+Benlirad – Ihr gebrauchte Fahrradladen in Freiburg
 ✅ Neue Fahrrad 24 Monate Garantie
 ✅ Gebrauchte Fahrrad 3 Monate Garantie
 ✅ Rückgabe innerhalb von 3 Tagen möglich, falls Sie nicht zufrieden sind
@@ -36,7 +36,7 @@ Verkauf mit Rechnung/Kaufvertrag
 Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
 
   // ── Check for pending bike data ──
-  chrome.runtime.sendMessage({ type: 'BIKEHAUS_GET_PENDING' }, (response) => {
+  chrome.runtime.sendMessage({ type: 'Benlirad_GET_PENDING' }, (response) => {
     if (response && response.data) {
       pendingBike = response.data;
       showPanel();
@@ -283,16 +283,16 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
 
       return new Promise((resolve) => {
         chrome.runtime.sendMessage(
-          { type: 'BIKEHAUS_FETCH_IMAGE', url: imgUrl },
+          { type: 'Benlirad_FETCH_IMAGE', url: imgUrl },
           (response) => {
             if (response && response.dataUrl) {
               const ext = img.filePath.split('.').pop() || 'jpg';
               const filename = `fahrrad_${pendingBike.id}_${i + 1}.${ext}`;
-              console.log(`[BikeHaus] Fetched image ${i + 1}: ${filename}`);
+              console.log(`[Benlirad] Fetched image ${i + 1}: ${filename}`);
               resolve({ dataUrl: response.dataUrl, filename });
             } else {
               console.log(
-                `[BikeHaus] Failed to fetch image ${i + 1}:`,
+                `[Benlirad] Failed to fetch image ${i + 1}:`,
                 response?.error,
               );
               resolve(null);
@@ -339,7 +339,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
   // the DOM from content script context won't trigger Plupload's upload pipeline.
   function uploadPhotosToForm() {
     if (photosUploaded) {
-      console.log('[BikeHaus] Photos already uploaded, skipping');
+      console.log('[Benlirad] Photos already uploaded, skipping');
       return;
     }
     if (
@@ -347,29 +347,29 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
       !pendingBike.images ||
       pendingBike.images.length === 0
     ) {
-      console.log('[BikeHaus] No images to upload');
+      console.log('[Benlirad] No images to upload');
       return;
     }
 
     console.log(
-      `[BikeHaus] Uploading ${pendingBike.images.length} photos via page context injection...`,
+      `[Benlirad] Uploading ${pendingBike.images.length} photos via page context injection...`,
     );
 
     // Step 1: Fetch all images as data URLs
     fetchAllImageDataUrls().then((imageDataItems) => {
       if (imageDataItems.length === 0) {
-        console.log('[BikeHaus] No valid images fetched');
+        console.log('[Benlirad] No valid images fetched');
         updatePanelPhotoStatus(0, false);
         return;
       }
 
       console.log(
-        `[BikeHaus] Got ${imageDataItems.length} images, injecting into page context...`,
+        `[Benlirad] Got ${imageDataItems.length} images, injecting into page context...`,
       );
 
       // Step 2: Store image data in a hidden DOM element (bridge between content script and page)
       const dataEl = document.createElement('div');
-      dataEl.id = 'bikehaus-photo-data';
+      dataEl.id = 'Benlirad-photo-data';
       dataEl.style.display = 'none';
       dataEl.setAttribute('data-photos', JSON.stringify(imageDataItems));
       document.body.appendChild(dataEl);
@@ -377,22 +377,22 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
       // Step 3: Listen for result from injected script
       const resultHandler = (event) => {
         if (event.detail) {
-          window.removeEventListener('bikehaus-upload-result', resultHandler);
+          window.removeEventListener('Benlirad-upload-result', resultHandler);
           if (event.detail.success) {
             console.log(
-              `[BikeHaus] Page-context upload succeeded: ${event.detail.count} files, method: ${event.detail.method}`,
+              `[Benlirad] Page-context upload succeeded: ${event.detail.count} files, method: ${event.detail.method}`,
             );
             photosUploaded = true;
             updatePanelPhotoStatus(event.detail.count, true);
           } else {
             console.log(
-              `[BikeHaus] Page-context upload failed: ${event.detail.error}`,
+              `[Benlirad] Page-context upload failed: ${event.detail.error}`,
             );
             updatePanelPhotoStatus(0, false);
           }
         }
       };
-      window.addEventListener('bikehaus-upload-result', resultHandler);
+      window.addEventListener('Benlirad-upload-result', resultHandler);
 
       // Step 4: Inject script into PAGE context (not content script isolated world)
       // This runs in the MAIN world so it can access Plupload, jQuery, and dispatch
@@ -401,15 +401,15 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
       script.textContent = `
         (function() {
           try {
-            var dataEl = document.getElementById('bikehaus-photo-data');
+            var dataEl = document.getElementById('Benlirad-photo-data');
             if (!dataEl) {
-              window.dispatchEvent(new CustomEvent('bikehaus-upload-result', { detail: { success: false, error: 'No data element found' } }));
+              window.dispatchEvent(new CustomEvent('Benlirad-upload-result', { detail: { success: false, error: 'No data element found' } }));
               return;
             }
             var imageDataItems = JSON.parse(dataEl.getAttribute('data-photos'));
             dataEl.remove();
 
-            console.log('[BikeHaus PageCtx] Starting upload of ' + imageDataItems.length + ' images');
+            console.log('[Benlirad PageCtx] Starting upload of ' + imageDataItems.length + ' images');
 
             // Convert data URL to JPEG File (Kleinanzeigen only accepts JPG/PNG)
             function convertToJpegFile(dataUrl, filename) {
@@ -434,11 +434,11 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
                   // Always use .jpg extension
                   var jpgFilename = filename.replace(/\.[^.]+$/, '.jpg');
                   var file = new File([u8arr], jpgFilename, { type: 'image/jpeg' });
-                  console.log('[BikeHaus PageCtx] Converted ' + filename + ' to JPEG (' + file.size + ' bytes)');
+                  console.log('[Benlirad PageCtx] Converted ' + filename + ' to JPEG (' + file.size + ' bytes)');
                   resolve(file);
                 };
                 img.onerror = function() {
-                  console.log('[BikeHaus PageCtx] Failed to load image for conversion: ' + filename);
+                  console.log('[Benlirad PageCtx] Failed to load image for conversion: ' + filename);
                   // Fallback: try original format
                   var arr = dataUrl.split(',');
                   var mime = arr[0].match(/:(.*?);/)[1];
@@ -456,18 +456,18 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
             Promise.all(imageDataItems.map(function(item) {
               return convertToJpegFile(item.dataUrl, item.filename);
             })).then(function(convertedFiles) {
-              console.log('[BikeHaus PageCtx] All ' + convertedFiles.length + ' images converted to JPEG');
+              console.log('[Benlirad PageCtx] All ' + convertedFiles.length + ' images converted to JPEG');
               runUpload(convertedFiles);
             });
 
             function runUpload(files) {
               function reportSuccess(count, method) {
-                window.dispatchEvent(new CustomEvent('bikehaus-upload-result', {
+                window.dispatchEvent(new CustomEvent('Benlirad-upload-result', {
                   detail: { success: true, count: count, method: method }
                 }));
               }
               function reportFail(error) {
-                window.dispatchEvent(new CustomEvent('bikehaus-upload-result', {
+                window.dispatchEvent(new CustomEvent('Benlirad-upload-result', {
                   detail: { success: false, error: error }
                 }));
               }
@@ -487,11 +487,11 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
                            document.querySelector('[class*="dropzone"]') ||
                            document.querySelector('[class*="picture-upload"]');
 
-            console.log('[BikeHaus PageCtx] Looking for dropzone...');
-            console.log('[BikeHaus PageCtx] All potential dropzones:', document.querySelectorAll('[class*="drop"], [class*="upload"], [data-testid*="upload"]'));
+            console.log('[Benlirad PageCtx] Looking for dropzone...');
+            console.log('[Benlirad PageCtx] All potential dropzones:', document.querySelectorAll('[class*="drop"], [class*="upload"], [data-testid*="upload"]'));
 
             if (dropZone) {
-              console.log('[BikeHaus PageCtx] Found dropzone: ' + (dropZone.id || dropZone.className));
+              console.log('[Benlirad PageCtx] Found dropzone: ' + (dropZone.id || dropZone.className));
 
               // Build a proper DataTransfer with all files
               var dt = new DataTransfer();
@@ -503,7 +503,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
                 bubbles: true, cancelable: true, dataTransfer: dt
               });
               dropZone.dispatchEvent(enterEvt);
-              console.log('[BikeHaus PageCtx] dragenter dispatched');
+              console.log('[Benlirad PageCtx] dragenter dispatched');
 
               setTimeout(function() {
                 // Step 2: dragover (must be called to allow drop)
@@ -511,7 +511,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
                   bubbles: true, cancelable: true, dataTransfer: dt
                 });
                 dropZone.dispatchEvent(overEvt);
-                console.log('[BikeHaus PageCtx] dragover dispatched');
+                console.log('[Benlirad PageCtx] dragover dispatched');
 
                 setTimeout(function() {
                   // Step 3: drop - the main event
@@ -519,7 +519,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
                     bubbles: true, cancelable: true, dataTransfer: dt
                   });
                   dropZone.dispatchEvent(dropEvt);
-                  console.log('[BikeHaus PageCtx] drop dispatched with ' + files.length + ' files');
+                  console.log('[Benlirad PageCtx] drop dispatched with ' + files.length + ' files');
 
                   // Step 4: dragleave for cleanup
                   setTimeout(function() {
@@ -532,10 +532,10 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
                       var thumbs = document.querySelector('#j-pictureupload-thumbnails');
                       var thumbCount = thumbs ? thumbs.querySelectorAll('li').length : 0;
                       if (thumbCount > 0) {
-                        console.log('[BikeHaus PageCtx] Drop SUCCESS - ' + thumbCount + ' thumbnails appeared');
+                        console.log('[Benlirad PageCtx] Drop SUCCESS - ' + thumbCount + ' thumbnails appeared');
                         reportSuccess(files.length, 'drag-drop');
                       } else {
-                        console.log('[BikeHaus PageCtx] No thumbnails after drop, trying jQuery trigger...');
+                        console.log('[Benlirad PageCtx] No thumbnails after drop, trying jQuery trigger...');
                         tryJQueryDrop(dropZone, files, dt);
                       }
                     }, 3000);
@@ -549,11 +549,11 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
             // ═══════════════════════════════════════════════════════
             // Strategy 2: Plupload API (addFile)
             // ═══════════════════════════════════════════════════════
-            console.log('[BikeHaus PageCtx] No dropzone found, trying Plupload API...');
+            console.log('[Benlirad PageCtx] No dropzone found, trying Plupload API...');
             var uploader = findPluploadInstance();
 
             if (uploader) {
-              console.log('[BikeHaus PageCtx] Using Plupload API addFile()');
+              console.log('[Benlirad PageCtx] Using Plupload API addFile()');
               var addIdx = 0;
               function addNext() {
                 if (addIdx >= files.length) {
@@ -564,7 +564,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
                   return;
                 }
                 try { uploader.addFile(files[addIdx]); } catch(e) {
-                  console.log('[BikeHaus PageCtx] addFile error: ' + e.message);
+                  console.log('[Benlirad PageCtx] addFile error: ' + e.message);
                 }
                 addIdx++;
                 setTimeout(addNext, 300);
@@ -576,8 +576,8 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
             // ═══════════════════════════════════════════════════════
             // Strategy 3: File input (sequential)
             // ═══════════════════════════════════════════════════════
-            console.log('[BikeHaus PageCtx] No Plupload, trying file input...');
-            console.log('[BikeHaus PageCtx] All file inputs:', document.querySelectorAll('input[type="file"]'));
+            console.log('[Benlirad PageCtx] No Plupload, trying file input...');
+            console.log('[Benlirad PageCtx] All file inputs:', document.querySelectorAll('input[type="file"]'));
             var fileInput = document.querySelector('#plupld input[type="file"]') ||
                             document.querySelector('#pstad-pictureupload input[type="file"]') ||
                             document.querySelector('[data-testid*="picture"] input[type="file"]') ||
@@ -588,7 +588,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
                             document.querySelector('input[type="file"]');
 
             if (fileInput) {
-              console.log('[BikeHaus PageCtx] Found file input:', fileInput);
+              console.log('[Benlirad PageCtx] Found file input:', fileInput);
               var fIdx = 0;
               function addNextInput() {
                 if (fIdx >= files.length) {
@@ -613,8 +613,8 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
               return;
             }
 
-            console.log('[BikeHaus PageCtx] ERROR: No upload mechanism found on page');
-            console.log('[BikeHaus PageCtx] Page body classes:', document.body.className);
+            console.log('[Benlirad PageCtx] ERROR: No upload mechanism found on page');
+            console.log('[Benlirad PageCtx] Page body classes:', document.body.className);
             reportFail('No upload mechanism found');
 
             // ── Helper: Try jQuery-based drop event ──
@@ -642,7 +642,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
               }
 
               // Try triggering via jQuery's event system
-              console.log('[BikeHaus PageCtx] Trying jQuery drop trigger...');
+              console.log('[Benlirad PageCtx] Trying jQuery drop trigger...');
               var jqEvt = jQuery.Event('drop');
               jqEvt.originalEvent = { dataTransfer: { files: dataTransfer.files } };
               jQuery(zone).trigger(jqEvt);
@@ -718,8 +718,8 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
             } // end runUpload
 
           } catch(e) {
-            console.error('[BikeHaus PageCtx] Error:', e);
-            window.dispatchEvent(new CustomEvent('bikehaus-upload-result', {
+            console.error('[Benlirad PageCtx] Error:', e);
+            window.dispatchEvent(new CustomEvent('Benlirad-upload-result', {
               detail: { success: false, error: e.message }
             }));
           }
@@ -730,9 +730,9 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
 
       // Timeout: if no result after 30s, consider it failed
       setTimeout(() => {
-        window.removeEventListener('bikehaus-upload-result', resultHandler);
+        window.removeEventListener('Benlirad-upload-result', resultHandler);
         if (!photosUploaded) {
-          console.log('[BikeHaus] Photo upload timed out after 30s');
+          console.log('[Benlirad] Photo upload timed out after 30s');
           updatePanelPhotoStatus(0, false);
         }
       }, 30000);
@@ -780,19 +780,19 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
   // The picker has a trigger button and a dropdown list of options.
   function fillZustandPicker(zustandText) {
     console.log(
-      `[BikeHaus] Trying to fill Zustand picker with: "${zustandText}"`,
+      `[Benlirad] Trying to fill Zustand picker with: "${zustandText}"`,
     );
 
     // Find the Zustand section by looking for various container patterns
     // KA typically uses: #postad-condition, or a formgroup containing "Zustand" label
     const zustandContainer = findZustandContainer();
     if (!zustandContainer) {
-      console.log('[BikeHaus] Zustand container not found');
+      console.log('[Benlirad] Zustand container not found');
       return false;
     }
 
     console.log(
-      '[BikeHaus] Found Zustand container:',
+      '[Benlirad] Found Zustand container:',
       zustandContainer.id || zustandContainer.className,
     );
 
@@ -808,7 +808,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
       zustandContainer.querySelector('a');
 
     if (trigger) {
-      console.log('[BikeHaus] Found Zustand trigger, clicking...');
+      console.log('[Benlirad] Found Zustand trigger, clicking...');
       trigger.click();
 
       // Wait for dropdown to appear, then click the option
@@ -836,7 +836,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
       return true;
     }
 
-    console.log('[BikeHaus] No Zustand trigger element found');
+    console.log('[Benlirad] No Zustand trigger element found');
     return false;
   }
 
@@ -920,7 +920,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
           firstLine.toLowerCase().startsWith(zustandText.toLowerCase())
         ) {
           console.log(
-            `[BikeHaus] Found Zustand radio: "${firstLine}", clicking...`,
+            `[Benlirad] Found Zustand radio: "${firstLine}", clicking...`,
           );
 
           // Click the radio button
@@ -943,7 +943,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
     }
 
     console.log(
-      `[BikeHaus] Zustand option "${zustandText}" not found in dialog`,
+      `[Benlirad] Zustand option "${zustandText}" not found in dialog`,
     );
     return false;
   }
@@ -957,12 +957,12 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
     for (const btn of allButtons) {
       const btnText = btn.textContent.trim().toLowerCase();
       if (btnText === 'bestätigen' || btnText.includes('bestätigen')) {
-        console.log('[BikeHaus] Clicking Bestätigen button');
+        console.log('[Benlirad] Clicking Bestätigen button');
         btn.click();
         return true;
       }
     }
-    console.log('[BikeHaus] Bestätigen button not found');
+    console.log('[Benlirad] Bestätigen button not found');
     return false;
   }
 
@@ -986,7 +986,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
       priceType: false,
     };
 
-    console.log('[BikeHaus] Filling form with data:', {
+    console.log('[Benlirad] Filling form with data:', {
       title,
       price,
       zustand: pendingBike.zustand,
@@ -1004,7 +1004,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
     );
     if (titleEl) {
       filled.title = setInputValue(titleEl, title);
-      console.log('[BikeHaus] Title:', filled.title);
+      console.log('[Benlirad] Title:', filled.title);
     }
 
     // ── 2. Beschreibung ──
@@ -1017,7 +1017,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
     );
     if (descEl) {
       filled.description = setInputValue(descEl, description);
-      console.log('[BikeHaus] Description:', filled.description);
+      console.log('[Benlirad] Description:', filled.description);
     }
 
     // ── 3. Preis ──
@@ -1052,7 +1052,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
       }
       if (priceEl) {
         filled.price = setInputValue(priceEl, String(Math.round(price)));
-        console.log('[BikeHaus] Price:', filled.price);
+        console.log('[Benlirad] Price:', filled.price);
       }
     }
 
@@ -1065,7 +1065,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
     );
     if (priceTypeSel) {
       filled.priceType = selectDropdownByText(priceTypeSel, 'Festpreis');
-      console.log('[BikeHaus] PriceType:', filled.priceType);
+      console.log('[Benlirad] PriceType:', filled.priceType);
     }
 
     // ── 5. Zustand ──
@@ -1085,7 +1085,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
       filled.zustand = fillZustandPicker(zustandText);
     }
 
-    console.log('[BikeHaus] Zustand:', filled.zustand);
+    console.log('[Benlirad] Zustand:', filled.zustand);
 
     // ── 6. Versand → Nur Abholung ──
     // Find ALL radio/input elements and labels on the page
@@ -1106,7 +1106,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
         radio.dispatchEvent(new Event('change', { bubbles: true }));
         radio.dispatchEvent(new Event('input', { bubbles: true }));
         filled.versand = true;
-        console.log('[BikeHaus] Versand: found radio with label');
+        console.log('[Benlirad] Versand: found radio with label');
         break;
       }
     }
@@ -1117,7 +1117,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
         if (label.textContent.trim().toLowerCase().includes('nur abholung')) {
           label.click();
           filled.versand = true;
-          console.log('[BikeHaus] Versand: clicked label directly');
+          console.log('[Benlirad] Versand: clicked label directly');
           break;
         }
       }
@@ -1136,14 +1136,14 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
         const searchTerms = artMappings[pendingBike.art] || [pendingBike.art];
         filled.art = selectDropdownByText(artSel, ...searchTerms);
         console.log(
-          '[BikeHaus] Art:',
+          '[Benlirad] Art:',
           filled.art,
           '- selected:',
           pendingBike.art,
         );
       } else {
         console.log(
-          '[BikeHaus] Art: no select found with Herren/Damen options',
+          '[Benlirad] Art: no select found with Herren/Damen options',
         );
       }
     }
@@ -1160,9 +1160,9 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
       const kaTypes = mapFahrradtypToKA(pendingBike.fahrradtyp);
       if (typSel && kaTypes.length > 0) {
         filled.typ = selectDropdownByText(typSel, ...kaTypes);
-        console.log('[BikeHaus] Typ:', filled.typ, '- searched:', kaTypes);
+        console.log('[Benlirad] Typ:', filled.typ, '- searched:', kaTypes);
       } else {
-        console.log('[BikeHaus] Typ: no select found with bike type options');
+        console.log('[Benlirad] Typ: no select found with bike type options');
       }
     }
 
@@ -1190,7 +1190,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
             radio.checked = true;
             radio.click();
             radio.dispatchEvent(new Event('change', { bubbles: true }));
-            console.log('[BikeHaus] Direkt kaufen: set to Nein');
+            console.log('[Benlirad] Direkt kaufen: set to Nein');
             break;
           }
         }
@@ -1226,7 +1226,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
       : 'Nicht festgelegt';
 
     const panel = document.createElement('div');
-    panel.id = 'bikehaus-ka-panel';
+    panel.id = 'Benlirad-ka-panel';
 
     // ── Images section (draggable photos) ──
     let imagesHtml = '';
@@ -1261,7 +1261,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
 
     panel.innerHTML = `
       <div class="bk-header">
-        <span class="bk-logo">🚲 BikeHaus</span>
+        <span class="bk-logo">🚲 Benlirad</span>
         <div class="bk-header-actions">
           <button id="bk-minimize" class="bk-header-btn" title="Minimieren">−</button>
           <button id="bk-close" class="bk-header-btn" title="Schließen">✕</button>
@@ -1314,7 +1314,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
     panel.querySelector('#bk-close').addEventListener('click', () => {
       panel.remove();
       panelElement = null;
-      chrome.runtime.sendMessage({ type: 'BIKEHAUS_CLEAR_PENDING' });
+      chrome.runtime.sendMessage({ type: 'Benlirad_CLEAR_PENDING' });
     });
 
     // Minimize
@@ -1412,7 +1412,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
 
           // Fetch and download via background script
           chrome.runtime.sendMessage(
-            { type: 'BIKEHAUS_FETCH_IMAGE', url: imgUrl },
+            { type: 'Benlirad_FETCH_IMAGE', url: imgUrl },
             (response) => {
               if (response && response.dataUrl) {
                 const a = document.createElement('a');
@@ -1445,7 +1445,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
     imgElements.forEach((img) => {
       const url = img.dataset.src;
       chrome.runtime.sendMessage(
-        { type: 'BIKEHAUS_FETCH_IMAGE', url },
+        { type: 'Benlirad_FETCH_IMAGE', url },
         (response) => {
           if (response && response.dataUrl) {
             img.src = response.dataUrl;
@@ -1463,7 +1463,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
         const dlUrl = link.dataset.dlUrl;
         const dlName = link.dataset.dlName;
         chrome.runtime.sendMessage(
-          { type: 'BIKEHAUS_FETCH_IMAGE', url: dlUrl },
+          { type: 'Benlirad_FETCH_IMAGE', url: dlUrl },
           (response) => {
             if (response && response.dataUrl) {
               const a = document.createElement('a');
@@ -1492,12 +1492,12 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
 
       // Pre-fetch image data
       chrome.runtime.sendMessage(
-        { type: 'BIKEHAUS_FETCH_IMAGE', url: imgUrl },
+        { type: 'Benlirad_FETCH_IMAGE', url: imgUrl },
         (response) => {
           if (response && response.dataUrl) {
             photoDataCache.set(index, { dataUrl: response.dataUrl, filename });
             photo.classList.add('bk-photo-ready');
-            console.log(`[BikeHaus] Photo ${index + 1} cached for drag`);
+            console.log(`[Benlirad] Photo ${index + 1} cached for drag`);
           }
         },
       );
@@ -1539,7 +1539,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
         }
 
         if (filesToDrag.length === 0) {
-          console.log('[BikeHaus] Photos not ready yet, please wait...');
+          console.log('[Benlirad] Photos not ready yet, please wait...');
           e.preventDefault();
           return;
         }
@@ -1554,7 +1554,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
 
         // Visual feedback
         photo.classList.add('bk-dragging');
-        console.log(`[BikeHaus] Dragging ${filesToDrag.length} photo(s)`);
+        console.log(`[Benlirad] Dragging ${filesToDrag.length} photo(s)`);
 
         // Set drag image
         const dragGhost = document.createElement('div');
@@ -1663,7 +1663,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
 
     // Notify background to relay to admin
     chrome.runtime.sendMessage({
-      type: 'BIKEHAUS_KA_AD_CREATED',
+      type: 'Benlirad_KA_AD_CREATED',
       bicycleId: bicycleId,
       anzeigeNr: anzeigeNr,
     });
@@ -1674,7 +1674,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
       if (body) {
         const notice = document.createElement('div');
         notice.className = 'bk-notice bk-notice-success';
-        notice.innerHTML = `✅ Anzeige-Nr <strong>${anzeigeNr}</strong> wurde an BikeHaus gesendet!`;
+        notice.innerHTML = `✅ Anzeige-Nr <strong>${anzeigeNr}</strong> wurde an Benlirad gesendet!`;
         notice.style.cssText =
           'background:#27ae60;color:white;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:13px;text-align:center;';
         body.prepend(notice);
@@ -1682,13 +1682,13 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
     }
 
     // Clear pending bike after successful ad creation
-    chrome.runtime.sendMessage({ type: 'BIKEHAUS_CLEAR_PENDING' });
+    chrome.runtime.sendMessage({ type: 'Benlirad_CLEAR_PENDING' });
     pendingBike = null;
   }
 
   // ── Handle pending delete requests (on "Meine Anzeigen" page) ──
   chrome.runtime.sendMessage(
-    { type: 'BIKEHAUS_GET_PENDING_DELETE' },
+    { type: 'Benlirad_GET_PENDING_DELETE' },
     (response) => {
       if (response && response.anzeigeNr) {
         showDeleteHelper(response.anzeigeNr);
@@ -1699,7 +1699,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
   function showDeleteHelper(anzeigeNr) {
     // Show a floating helper that highlights which ad to delete
     const helper = document.createElement('div');
-    helper.id = 'bikehaus-delete-helper';
+    helper.id = 'Benlirad-delete-helper';
     helper.style.cssText = `
       position: fixed; top: 80px; right: 20px; z-index: 99999;
       background: #e74c3c; color: white; padding: 16px 20px;
@@ -1708,7 +1708,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
       font-size: 14px; max-width: 350px; cursor: move;
     `;
     helper.innerHTML = `
-      <div style="font-weight:bold;font-size:15px;margin-bottom:8px;">🗑️ BikeHaus – Anzeige löschen</div>
+      <div style="font-weight:bold;font-size:15px;margin-bottom:8px;">🗑️ Benlirad – Anzeige löschen</div>
       <div>Bitte löschen Sie die Anzeige mit der Nr: <strong>${anzeigeNr}</strong></div>
       <div style="margin-top:8px;font-size:12px;opacity:0.9;">
         Suchen Sie die Anzeige in der Liste und klicken Sie auf "Löschen".
@@ -1721,7 +1721,7 @@ Weitere Angebote finden Sie in unseren Anzeigen.`.trim();
     document.body.appendChild(helper);
 
     helper.querySelector('#bk-delete-done').addEventListener('click', () => {
-      chrome.runtime.sendMessage({ type: 'BIKEHAUS_CLEAR_PENDING_DELETE' });
+      chrome.runtime.sendMessage({ type: 'Benlirad_CLEAR_PENDING_DELETE' });
       helper.remove();
     });
 

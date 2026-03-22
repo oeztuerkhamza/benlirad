@@ -1,24 +1,24 @@
 services:
-  bikehaus:
+  Benlirad:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: bikehaus-app
+    container_name: Benlirad-app
     restart: unless-stopped
     ports:
       - '5000:5000'
     volumes:
-      - bikehaus-data:/app/data
+      - Benlirad-data:/app/data
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
-      - Jwt__Key=${JWT_SECRET_KEY:-BikeHausFreiburgProductionKey2024SuperSecret!@#}
+      - Jwt__Key=${JWT_SECRET_KEY:-BenliradProductionKey2024SuperSecret!@#}
       - PLAYWRIGHT_BROWSERS_PATH=/app/.playwright
     networks:
-      - bikehaus-network
+      - Benlirad-network
 
   nginx:
     image: nginx:alpine
-    container_name: bikehaus-nginx
+    container_name: Benlirad-nginx
     restart: unless-stopped
     ports:
       - '80:80'
@@ -30,14 +30,14 @@ services:
       - certbot-var:/var/lib/letsencrypt
       - ./homepage-dist:/usr/share/nginx/html/homepage:ro
     depends_on:
-      - bikehaus
+      - Benlirad
     networks:
-      - bikehaus-network
+      - Benlirad-network
 
   # Certbot for Let's Encrypt SSL
   certbot:
     image: certbot/certbot
-    container_name: bikehaus-certbot
+    container_name: Benlirad-certbot
     volumes:
       - certbot-etc:/etc/letsencrypt
       - certbot-var:/var/lib/letsencrypt
@@ -46,7 +46,7 @@ services:
     entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
 
 volumes:
-  bikehaus-data:
+  Benlirad-data:
     driver: local
   certbot-etc:
     driver: local
@@ -54,5 +54,6 @@ volumes:
     driver: local
 
 networks:
-  bikehaus-network:
+  Benlirad-network:
     driver: bridge
+

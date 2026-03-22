@@ -33,9 +33,9 @@ bld/
 publish/
 
 # Angular / Node.js
-BikeHaus.Client/node_modules/
-BikeHaus.Client/dist/
-BikeHaus.Client/.angular/
+Benlirad.Client/node_modules/
+Benlirad.Client/dist/
+Benlirad.Client/.angular/
 npm-debug.log
 yarn-error.log
 .npm/
@@ -62,10 +62,10 @@ Thumbs.db
 desktop.ini
 
 # Uploads (keep folder structure but ignore files)
-BikeHaus.API/uploads/**/*
-!BikeHaus.API/uploads/.gitkeep
-!BikeHaus.API/uploads/image/.gitkeep
-!BikeHaus.API/uploads/screenshot/.gitkeep
+Benlirad.API/uploads/**/*
+!Benlirad.API/uploads/.gitkeep
+!Benlirad.API/uploads/image/.gitkeep
+!Benlirad.API/uploads/screenshot/.gitkeep
 
 # SQLite databases
 *.db

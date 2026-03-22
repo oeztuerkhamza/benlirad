@@ -1,0 +1,9 @@
+namespace Benlirad.Domain.Enums;
+
+public enum PaymentMethod
+{
+    Bar,       // Cash
+    PayPal,
+    Karte // Card
+}
+

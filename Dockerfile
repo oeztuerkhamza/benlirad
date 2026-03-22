@@ -4,10 +4,10 @@
 FROM node:20-alpine AS frontend-build
 WORKDIR /app/client
 
-COPY BikeHaus.Client/package*.json ./
+COPY Benlirad.Client/package*.json ./
 RUN npm ci
 
-COPY BikeHaus.Client/ ./
+COPY Benlirad.Client/ ./
 RUN npm run build -- --configuration production
 
 # =============================================
@@ -17,17 +17,17 @@ FROM mcr.microsoft.com/dotnet/sdk:9.0 AS api-build
 WORKDIR /src
 
 # Copy solution and project files first (for better caching)
-COPY BikeHausFreiburg.sln ./
-COPY BikeHaus.API/BikeHaus.API.csproj BikeHaus.API/
-COPY BikeHaus.Application/BikeHaus.Application.csproj BikeHaus.Application/
-COPY BikeHaus.Domain/BikeHaus.Domain.csproj BikeHaus.Domain/
-COPY BikeHaus.Infrastructure/BikeHaus.Infrastructure.csproj BikeHaus.Infrastructure/
+COPY Benlirad.sln ./
+COPY Benlirad.API/Benlirad.API.csproj Benlirad.API/
+COPY Benlirad.Application/Benlirad.Application.csproj Benlirad.Application/
+COPY Benlirad.Domain/Benlirad.Domain.csproj Benlirad.Domain/
+COPY Benlirad.Infrastructure/Benlirad.Infrastructure.csproj Benlirad.Infrastructure/
 
 RUN dotnet restore
 
 # Copy all source code and publish
 COPY . .
-RUN dotnet publish BikeHaus.API/BikeHaus.API.csproj -c Release -o /app/publish --no-restore
+RUN dotnet publish Benlirad.API/Benlirad.API.csproj -c Release -o /app/publish --no-restore
 
 # Install Playwright browsers in SDK stage (Chromium only)
 ENV PLAYWRIGHT_BROWSERS_PATH=/app/pw-browsers
@@ -74,7 +74,7 @@ ENV PLAYWRIGHT_BROWSERS_PATH=/app/.playwright
 COPY --from=api-build /app/pw-browsers /app/.playwright
 
 # Copy Angular build output to wwwroot (admin panel)
-COPY --from=frontend-build /app/client/dist/bike-haus.client/browser ./wwwroot
+COPY --from=frontend-build /app/client/dist/benlirad.client/browser ./wwwroot
 
 # Create data directory for SQLite and uploads
 RUN mkdir -p /app/data/uploads
@@ -88,4 +88,6 @@ EXPOSE 5000
 HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
   CMD curl -f http://localhost:5000/api/settings || exit 1
 
-ENTRYPOINT ["dotnet", "BikeHaus.API.dll"]
+ENTRYPOINT ["dotnet", "Benlirad.API.dll"]
+
+

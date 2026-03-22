@@ -7,13 +7,13 @@
 
 set -e
 
-DOMAIN="bikehausfreiburg.com"
-EMAIL="${1:-info@bikehausfreiburg.com}"
+DOMAIN="Benlirad.com"
+EMAIL="${1:-info@Benlirad.com}"
 
-echo "=== Setting up SSL for BikeHaus Freiburg ==="
+echo "=== Setting up SSL for Benlirad Freiburg ==="
 echo "Domains: $DOMAIN, admin.$DOMAIN, api.$DOMAIN"
 
-cd /opt/bikehaus
+cd /opt/Benlirad
 
 # Make sure containers are running
 docker compose up -d
@@ -47,7 +47,8 @@ echo "Certificates are stored in Docker volume 'certbot-etc'"
 echo "Auto-renewal is handled by certbot container"
 echo ""
 echo "Verify SSL:"
-echo "  curl -I https://bikehausfreiburg.com"
-echo "  curl -I https://admin.bikehausfreiburg.com"
-echo "  curl -I https://api.bikehausfreiburg.com"
+echo "  curl -I https://Benlirad.com"
+echo "  curl -I https://admin.Benlirad.com"
+echo "  curl -I https://api.Benlirad.com"
 echo ""
+

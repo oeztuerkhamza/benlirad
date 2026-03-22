@@ -21,7 +21,7 @@ jobs:
         with:
           filters: |
             homepage:
-              - 'BikeHaus.Homepage/**'
+              - 'Benlirad.Homepage/**'
 
   deploy-api:
     needs: changes
@@ -41,8 +41,8 @@ jobs:
             git checkout master
             git reset --hard origin/master
             echo "Deploying commit: $(git rev-parse --short HEAD)"
-            docker compose build --pull bikehaus
-            docker compose up -d --force-recreate bikehaus nginx
+            docker compose build --pull Benlirad
+            docker compose up -d --force-recreate Benlirad nginx
             docker compose ps
             docker image prune -f
             echo "Deploy complete!"
@@ -53,7 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: BikeHaus.Homepage
+        working-directory: Benlirad.Homepage
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -63,7 +63,7 @@ jobs:
         with:
           node-version: '20'
           cache: 'npm'
-          cache-dependency-path: BikeHaus.Homepage/package-lock.json
+          cache-dependency-path: Benlirad.Homepage/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -87,7 +87,7 @@ jobs:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
-          source: 'BikeHaus.Homepage/dist/bike-haus.homepage/browser/'
+          source: 'Benlirad.Homepage/dist/benlirad.homepage/browser/'
           target: '/opt/benlirad/homepage-dist'
           strip_components: 4
           rm: false
@@ -101,7 +101,7 @@ jobs:
           script: |
             chmod -R 755 /opt/benlirad/homepage-dist
             find /opt/benlirad/homepage-dist -type f -exec chmod 644 {} \;
-            docker restart bikehaus-nginx
+            docker restart Benlirad-nginx
             echo "Homepage deployed successfully!"
 
   healthcheck:
@@ -126,3 +126,5 @@ jobs:
             fi
           done
           echo "All endpoints healthy!"
+
+

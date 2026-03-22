@@ -1,12 +1,12 @@
 #!/bin/bash
 # ============================================
-# BikeHaus Freiburg - Server Setup Script
+# Benlirad Freiburg - Server Setup Script
 # Netcup VPS (Ubuntu/Debian)
 # ============================================
 
 set -e
 
-echo "=== BikeHaus Freiburg Server Setup ==="
+echo "=== Benlirad Freiburg Server Setup ==="
 
 # Update system
 echo ">> Updating system..."
@@ -54,7 +54,7 @@ ufw --force enable
 
 # Create app directories
 echo ">> Creating directories..."
-mkdir -p /opt/bikehaus/homepage-dist
+mkdir -p /opt/Benlirad/homepage-dist
 mkdir -p /var/lib/letsencrypt
 
 echo ""
@@ -63,24 +63,25 @@ echo ""
 echo "Next steps:"
 echo ""
 echo "1. Clone main repo:"
-echo "   git clone -b bikehaus-desktop https://github.com/oeztuerkhamza/bikehausfreiburg.git /opt/bikehaus"
+echo "   git clone -b Benlirad-desktop https://github.com/oeztuerkhamza/Benlirad.git /opt/Benlirad"
 echo ""
 echo "2. Start services (first time, without SSL):"
-echo "   cd /opt/bikehaus"
+echo "   cd /opt/Benlirad"
 echo "   docker compose up -d --build"
 echo ""
 echo "3. Setup SSL:"
-echo "   cd /opt/bikehaus/deploy"
+echo "   cd /opt/Benlirad/deploy"
 echo "   ./setup-ssl.sh"
 echo ""
 echo "4. Configure DNS (A records):"
-echo "   bikehausfreiburg.com     → 152.53.138.135"
-echo "   www.bikehausfreiburg.com → 152.53.138.135"
-echo "   admin.bikehausfreiburg.com → 152.53.138.135"
-echo "   api.bikehausfreiburg.com   → 152.53.138.135"
+echo "   Benlirad.com     → 152.53.138.135"
+echo "   www.Benlirad.com → 152.53.138.135"
+echo "   admin.Benlirad.com → 152.53.138.135"
+echo "   api.Benlirad.com   → 152.53.138.135"
 echo ""
 echo "5. Configure GitHub Secrets in both repos:"
 echo "   SERVER_HOST:    152.53.138.135"
 echo "   SERVER_USER:    root"
 echo "   SERVER_SSH_KEY: (your SSH private key)"
 echo ""
+

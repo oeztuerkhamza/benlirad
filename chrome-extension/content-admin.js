@@ -1,5 +1,5 @@
 // ============================================
-// BikeHaus Admin Panel - Content Script
+// Benlirad Admin Panel - Content Script
 // Bridges messages between Angular app and extension
 // ============================================
 
@@ -13,7 +13,7 @@
       chrome.runtime.sendMessage(msg, (response) => {
         if (chrome.runtime.lastError) {
           console.warn(
-            '[BikeHaus Extension] Message error:',
+            '[Benlirad Extension] Message error:',
             chrome.runtime.lastError.message,
           );
           return;
@@ -22,7 +22,7 @@
       });
     } catch (e) {
       console.warn(
-        '[BikeHaus Extension] Extension context invalidated. Please refresh the page.',
+        '[Benlirad Extension] Extension context invalidated. Please refresh the page.',
       );
     }
   }
@@ -31,19 +31,19 @@
   window.addEventListener('message', (event) => {
     if (event.source !== window) return;
 
-    if (event.data && event.data.type === 'BIKEHAUS_KA_PUBLISH') {
+    if (event.data && event.data.type === 'Benlirad_KA_PUBLISH') {
       const bikeData = event.data.bicycle;
 
       // Send to background script to store and open Kleinanzeigen
       safeSendMessage(
         {
-          type: 'BIKEHAUS_OPEN_KLEINANZEIGEN',
+          type: 'Benlirad_OPEN_KLEINANZEIGEN',
           data: bikeData,
         },
         (response) => {
           if (response && response.success) {
             console.log(
-              '[BikeHaus Extension] Kleinanzeigen page opening with bike data...',
+              '[Benlirad Extension] Kleinanzeigen page opening with bike data...',
             );
           }
         },
@@ -51,9 +51,9 @@
     }
 
     // ── Angular → Extension: Delete KA ad ──
-    if (event.data && event.data.type === 'BIKEHAUS_KA_DELETE') {
+    if (event.data && event.data.type === 'Benlirad_KA_DELETE') {
       safeSendMessage({
-        type: 'BIKEHAUS_KA_DELETE',
+        type: 'Benlirad_KA_DELETE',
         anzeigeNr: event.data.anzeigeNr,
       });
     }
@@ -62,11 +62,11 @@
   // ── Extension → Angular: Receive ad number from Kleinanzeigen ──
   try {
     chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-      if (message.type === 'BIKEHAUS_KA_AD_CREATED') {
+      if (message.type === 'Benlirad_KA_AD_CREATED') {
         // Forward to Angular app via postMessage
         window.postMessage(
           {
-            type: 'BIKEHAUS_KA_AD_SAVED',
+            type: 'Benlirad_KA_AD_SAVED',
             bicycleId: message.bicycleId,
             anzeigeNr: message.anzeigeNr,
           },
@@ -78,10 +78,11 @@
     });
   } catch (e) {
     console.warn(
-      '[BikeHaus Extension] Could not register message listener:',
+      '[Benlirad Extension] Could not register message listener:',
       e.message,
     );
   }
 
-  console.log('[BikeHaus Extension] Admin content script loaded.');
+  console.log('[Benlirad Extension] Admin content script loaded.');
 })();
+

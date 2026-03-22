@@ -1,8 +1,8 @@
 /* ============================================
-   BikeHaus Kleinanzeigen Helper - Panel Styles
+   Benlirad Kleinanzeigen Helper - Panel Styles
    ============================================ */
 
-#bikehaus-ka-panel {
+#Benlirad-ka-panel {
   position: fixed;
   top: 20px;
   right: 20px;
@@ -344,3 +344,4 @@
   padding: 6px 10px !important;
   font-size: 12px !important;
 }
+

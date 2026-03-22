@@ -1,12 +1,12 @@
 // ============================================
-// BikeHaus Kleinanzeigen Helper - Popup Script
+// Benlirad Kleinanzeigen Helper - Popup Script
 // ============================================
 
 document.addEventListener('DOMContentLoaded', () => {
   const statusEl = document.getElementById('status');
   const actionsEl = document.getElementById('actions');
 
-  chrome.runtime.sendMessage({ type: 'BIKEHAUS_GET_PENDING' }, (response) => {
+  chrome.runtime.sendMessage({ type: 'Benlirad_GET_PENDING' }, (response) => {
     if (response && response.data) {
       const bike = response.data;
       statusEl.className = 'status status-pending';
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.close();
       });
       document.getElementById('btn-clear').addEventListener('click', () => {
-        chrome.runtime.sendMessage({ type: 'BIKEHAUS_CLEAR_PENDING' }, () => {
+        chrome.runtime.sendMessage({ type: 'Benlirad_CLEAR_PENDING' }, () => {
           statusEl.className = 'status status-empty';
           statusEl.innerHTML = 'Keine Fahrraddaten vorhanden.';
           actionsEl.innerHTML = '';
@@ -41,3 +41,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+

@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================
-# BikeHaus Freiburg - Deploy Script
+# Benlirad Freiburg - Deploy Script
 # Run this on your Netcup server
 # Deploys: API + Admin Panel
 # Homepage is deployed separately via its own repo
@@ -8,9 +8,9 @@
 
 set -e
 
-APP_DIR="/opt/bikehaus"
+APP_DIR="/opt/Benlirad"
 
-echo "=== Deploying BikeHaus Freiburg (API + Admin) ==="
+echo "=== Deploying Benlirad Freiburg (API + Admin) ==="
 
 # ─── 1. Deploy main app (API + Admin Panel) ───
 cd "$APP_DIR"
@@ -35,7 +35,7 @@ echo ">> Running health checks..."
 if curl -sf http://localhost:5000/api/settings > /dev/null 2>&1; then
     echo "   ✓ API is running!"
 else
-    echo "   ✗ API health check failed. Check logs: docker compose logs bikehaus"
+    echo "   ✗ API health check failed. Check logs: docker compose logs Benlirad"
 fi
 
 # Public API check
@@ -53,11 +53,12 @@ echo ""
 echo "=== Deployment Complete ==="
 echo ""
 echo "Endpoints:"
-echo "  Homepage:  https://bikehausfreiburg.com"
-echo "  Admin:     https://admin.bikehausfreiburg.com"
-echo "  API:       https://api.bikehausfreiburg.com"
+echo "  Homepage:  https://Benlirad.com"
+echo "  Admin:     https://admin.Benlirad.com"
+echo "  API:       https://api.Benlirad.com"
 echo ""
 echo "Commands:"
 echo "  View logs:    docker compose logs -f"
 echo "  Stop:         docker compose down"
 echo "  Restart:      docker compose restart"
+

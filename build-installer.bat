@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 echo ============================================
-echo   Bike Haus Freiburg - Installer Builder
+echo   Benlirad - Installer Builder
 echo   Tek tikla kurulabilir setup dosyasi
 echo ============================================
 echo.
@@ -10,7 +10,7 @@ cd /d "%~dp0"
 
 :: Step 1: Build Angular for production
 echo [1/6] Angular frontend derleniyor...
-cd BikeHaus.Client
+cd Benlirad.Client
 call npm install
 if %ERRORLEVEL% NEQ 0 (
     echo HATA: npm install basarisiz!
@@ -28,7 +28,7 @@ cd ..
 :: Step 2: Publish .NET API as self-contained
 echo.
 echo [2/6] .NET API derleniyor (self-contained)...
-dotnet publish BikeHaus.API/BikeHaus.API.csproj -c Release -r win-x64 --self-contained true -o publish
+dotnet publish Benlirad.API/Benlirad.API.csproj -c Release -r win-x64 --self-contained true -o publish
 if %ERRORLEVEL% NEQ 0 (
     echo HATA: .NET publish basarisiz!
     pause
@@ -40,7 +40,7 @@ echo.
 echo [3/6] Angular dosyalari kopyalaniyor...
 if exist publish\wwwroot rmdir /s /q publish\wwwroot
 mkdir publish\wwwroot
-xcopy /s /e /y BikeHaus.Client\dist\bike-haus.client\browser\* publish\wwwroot\
+xcopy /s /e /y Benlirad.Client\dist\benlirad.client\browser\* publish\wwwroot\
 if %ERRORLEVEL% NEQ 0 (
     echo HATA: Angular dosyalari kopyalanamadi!
     pause
@@ -79,10 +79,12 @@ echo ============================================
 echo   Installer olusturuldu!
 echo.
 echo   Konum: dist-electron\
-echo   Dosya: Bike Haus Freiburg Setup x.x.x.exe
+echo   Dosya: Benlirad Setup x.x.x.exe
 echo ============================================
 echo.
 echo Setup dosyasini paylasabilir veya
 echo diger bilgisayarlara kurabilirsiniz.
 echo.
 pause
+
+

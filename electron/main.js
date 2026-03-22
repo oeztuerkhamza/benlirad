@@ -10,11 +10,13 @@ const API_PORT = 5196;
 const API_URL = `http://localhost:${API_PORT}`;
 
 // Log file for debugging
-const logFile = path.join(app.getPath('userData'), 'bikehaus.log');
+const logFile = path.join(app.getPath('userData'), 'Benlirad.log');
 function log(msg) {
   const line = `[${new Date().toISOString()}] ${msg}\n`;
   console.log(msg);
-  try { fs.appendFileSync(logFile, line); } catch (e) {}
+  try {
+    fs.appendFileSync(logFile, line);
+  } catch (e) {}
 }
 
 function getApiPath() {
@@ -29,7 +31,8 @@ function getApiPath() {
 function startApi() {
   return new Promise((resolve, reject) => {
     const apiDir = getApiPath();
-    const exeName = process.platform === 'win32' ? 'BikeHaus.API.exe' : 'BikeHaus.API';
+    const exeName =
+      process.platform === 'win32' ? 'Benlirad.API.exe' : 'Benlirad.API';
     const apiExe = path.join(apiDir, exeName);
 
     log(`API path: ${apiExe}`);
@@ -59,10 +62,10 @@ function startApi() {
         ...process.env,
         ASPNETCORE_ENVIRONMENT: 'Production',
         ASPNETCORE_URLS: API_URL,
-        ConnectionStrings__DefaultConnection: `Data Source=${path.join(apiDir, 'BikeHausFreiburg.db')}`,
-        FileStorage__BasePath: path.join(apiDir, 'uploads')
+        ConnectionStrings__DefaultConnection: `Data Source=${path.join(apiDir, 'Benlirad.db')}`,
+        FileStorage__BasePath: path.join(apiDir, 'uploads'),
       },
-      stdio: ['pipe', 'pipe', 'pipe']
+      stdio: ['pipe', 'pipe', 'pipe'],
     });
 
     apiProcess.stdout.on('data', (data) => {
@@ -86,9 +89,7 @@ function startApi() {
     });
 
     // Wait for API to be ready
-    waitForApi(30000)
-      .then(resolve)
-      .catch(reject);
+    waitForApi(30000).then(resolve).catch(reject);
   });
 }
 
@@ -130,14 +131,14 @@ function createWindow() {
     height: 900,
     minWidth: 1024,
     minHeight: 700,
-    title: 'Bike Haus Freiburg',
+    title: 'Benlirad',
     icon: path.join(__dirname, 'icon.ico'),
     autoHideMenuBar: true,
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
-      preload: path.join(__dirname, 'preload.js')
-    }
+      preload: path.join(__dirname, 'preload.js'),
+    },
   });
 
   mainWindow.loadURL(API_URL);
@@ -170,7 +171,7 @@ app.whenReady().then(async () => {
     console.error('Failed to start:', err);
     dialog.showErrorBox(
       'Startfehler',
-      `Die Anwendung konnte nicht gestartet werden.\n\n${err.message}`
+      `Die Anwendung konnte nicht gestartet werden.\n\n${err.message}`,
     );
     app.quit();
   }
