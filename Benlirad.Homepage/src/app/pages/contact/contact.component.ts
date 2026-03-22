@@ -547,7 +547,15 @@ export class ContactComponent implements OnInit {
 
   private getWhatsappPhone(): string {
     const tel = this.shopInfo()?.telefon || '+49 1520 4930189';
-    return tel.replace(/[^0-9]/g, '');
+    let digits = tel.replace(/[^0-9+]/g, '');
+    if (digits.startsWith('+')) {
+      digits = digits.replace('+', '');
+    } else if (digits.startsWith('00')) {
+      digits = digits.substring(2);
+    } else if (digits.startsWith('0')) {
+      digits = '49' + digits.substring(1);
+    }
+    return digits;
   }
 
   getWhatsappLink(): string {

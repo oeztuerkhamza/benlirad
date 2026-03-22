@@ -878,7 +878,15 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
     this.apiService.getShopInfo().subscribe({
       next: (data) => {
         if (data?.telefon) {
-          this.whatsappPhone = data.telefon.replace(/[^0-9]/g, '');
+          let digits = data.telefon.replace(/[^0-9+]/g, '');
+          if (digits.startsWith('+')) {
+            digits = digits.replace('+', '');
+          } else if (digits.startsWith('00')) {
+            digits = digits.substring(2);
+          } else if (digits.startsWith('0')) {
+            digits = '49' + digits.substring(1);
+          }
+          this.whatsappPhone = digits;
         }
       },
     });

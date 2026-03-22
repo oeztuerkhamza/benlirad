@@ -755,7 +755,14 @@ export class NeueFahrradDetailComponent implements OnInit {
     const b = this.bike();
     if (!b) return '';
     const tel = this.shopInfo()?.telefon || '+49 1520 4930189';
-    const phone = tel.replace(/[^0-9]/g, '');
+    let phone = tel.replace(/[^0-9+]/g, '');
+    if (phone.startsWith('+')) {
+      phone = phone.replace('+', '');
+    } else if (phone.startsWith('00')) {
+      phone = phone.substring(2);
+    } else if (phone.startsWith('0')) {
+      phone = '49' + phone.substring(1);
+    }
     const text = `Hallo, ich interessiere mich für das Fahrrad: ${b.titel}${b.preis ? ' (' + b.preis + '€)' : ''}. Ist es noch verfügbar?`;
     return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
   });
