@@ -44,7 +44,7 @@ import { PublicShopInfo } from '../../models/models';
             </div>
             <div class="card-content">
               <h3>WhatsApp</h3>
-              <p>+49 1520 4930189</p>
+              <p>{{ shopInfo()?.telefon || '+49 1520 4930189' }}</p>
               <span class="card-hint">{{ t().contactWhatsappHint }}</span>
             </div>
             <svg
@@ -61,7 +61,7 @@ import { PublicShopInfo } from '../../models/models';
           </a>
 
           <!-- Email -->
-          <a href="mailto:sbenlilahr&#64;gmail.com" class="contact-card">
+          <a [href]="'mailto:' + (shopInfo()?.email || 'sbenlilahr@gmail.com')" class="contact-card">
             <div class="card-icon">
               <svg
                 width="24"
@@ -79,7 +79,7 @@ import { PublicShopInfo } from '../../models/models';
             </div>
             <div class="card-content">
               <h3>{{ t().email }}</h3>
-              <p>sbenlilahr&#64;gmail.com</p>
+              <p>{{ shopInfo()?.email || 'sbenlilahr&#64;gmail.com' }}</p>
               <span class="card-hint">{{ t().contactEmailHint }}</span>
             </div>
             <svg
