@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://api.bikehausfreiburg.com/api/public',
+  apiUrl: 'https://api.benlirad.de/api/public',
 };

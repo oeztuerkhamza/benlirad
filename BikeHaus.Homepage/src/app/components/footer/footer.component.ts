@@ -14,8 +14,8 @@ import { ShopInfoService } from '../../services/shop-info.service';
         <!-- Brand -->
         <div class="footer-brand">
           <div class="footer-logo">
-            <img [src]="logoUrl()" alt="Bike Haus Freiburg" class="logo-img" />
-            <span class="logo-text">Bike Haus Freiburg</span>
+            <img [src]="logoUrl()" alt="Benlirad" class="logo-img" />
+            <span class="logo-text">Benlirad</span>
           </div>
           <p class="footer-tagline">{{ t().footerTagline }}</p>
         </div>
@@ -69,7 +69,7 @@ import { ShopInfoService } from '../../services/shop-info.service';
 
       <div class="footer-bottom">
         <div class="container footer-bottom-inner">
-          <p>&copy; {{ year }} Bike Haus Freiburg. {{ t().allRights }}</p>
+          <p>&copy; {{ year }} Benlirad. {{ t().allRights }}</p>
         </div>
       </div>
     </footer>

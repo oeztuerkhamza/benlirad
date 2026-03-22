@@ -19,7 +19,7 @@ import { environment } from '../../../environments/environment';
         <img
           *ngIf="bike.images.length"
           [src]="getImageUrl(bike.images[0].filePath)"
-          [alt]="bike.titel + ' — Bike Haus Freiburg'"
+          [alt]="bike.titel + ' — Benlirad'"
           loading="lazy"
           (error)="onImageError($event)"
         />
@@ -387,7 +387,7 @@ export class NeueBikeCardComponent {
   t = this.translationService.translations;
   lang = this.translationService.currentLanguage;
 
-  private static readonly HIDDEN_CAT = /kleinanzeigen|freiburg/i;
+  private static readonly HIDDEN_CAT = /kleinanzeigen|lahr/i;
 
   get displayCategory(): string | null {
     const cat = this.bike.kategorie;

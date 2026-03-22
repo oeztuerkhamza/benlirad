@@ -17,11 +17,11 @@ import { ShopInfoService } from '../../services/shop-info.service';
         <a
           [routerLink]="['/' + currentLang()]"
           class="brand"
-          aria-label="Bike Haus Freiburg Home"
+          aria-label="Benlirad Home"
         >
-          <img [src]="logoUrl()" alt="Bike Haus Freiburg" class="brand-logo" />
+          <img [src]="logoUrl()" alt="Benlirad" class="brand-logo" />
           <span class="brand-name"
-            >Bike Haus<span class="brand-city">Freiburg</span></span
+            >Benlirad<span class="brand-city">Lahr</span></span
           >
         </a>
 

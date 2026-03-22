@@ -56,7 +56,7 @@ interface Testimonial {
               <div class="hero-radial"></div>
             </div>
             <div class="container hero-inner">
-              <span class="hero-label fade-in">Bike Haus Freiburg</span>
+              <span class="hero-label fade-in">Benlirad</span>
               <h1 id="hero-heading" class="hero-h1 fade-in d1">
                 {{ t().heroH1 }}
               </h1>
@@ -693,7 +693,7 @@ interface Testimonial {
           >
             <img
               [src]="photo"
-              [alt]="'Bike Haus Freiburg - Foto ' + (i + 1)"
+              [alt]="'Benlirad - Foto ' + (i + 1)"
               loading="lazy"
             />
             <div class="gallery-overlay">
@@ -742,7 +742,7 @@ interface Testimonial {
       </button>
       <img
         [src]="shopPhotos[lightboxIndex]"
-        [alt]="'Bike Haus Freiburg - Foto ' + (lightboxIndex + 1)"
+        [alt]="'Benlirad - Foto ' + (lightboxIndex + 1)"
         class="lightbox-img"
         (click)="$event.stopPropagation()"
       />
@@ -1425,7 +1425,7 @@ interface Testimonial {
         inset: 0;
         background: radial-gradient(
           ellipse 80% 60% at 50% 40%,
-          rgba(255, 87, 34, 0.08) 0%,
+          rgba(230, 180, 74, 0.12) 0%,
           transparent 70%
         );
       }
@@ -2429,13 +2429,13 @@ interface Testimonial {
         overflow: hidden;
       }
       .slide-repair {
-        background: linear-gradient(135deg, #1a0a02 0%, #0f0f0f 60%);
+        background: linear-gradient(135deg, #1f1a0a 0%, #0f1115 60%);
       }
       .slide-rental {
-        background: linear-gradient(135deg, #020a1a 0%, #0f0f0f 60%);
+        background: linear-gradient(135deg, #0b1526 0%, #0f1115 60%);
       }
       .slide-angebote {
-        background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+        background: linear-gradient(135deg, #0f1115 0%, #1a2030 100%);
       }
       .svc-content {
         flex: 1;
@@ -2909,21 +2909,21 @@ export class HomeComponent implements OnInit, OnDestroy {
     {
       name: 'Sandra K.',
       initials: 'SK',
-      text: 'Endlich ein Fahrradladen in Freiburg, der ehrlich berät und keine überteuerten Preise hat. Mein Sohn liebt sein neues Kinderfahrrad!',
+      text: 'Endlich ein Fahrradladen in Lahr, der ehrlich berät und keine überteuerten Preise hat. Mein Sohn liebt sein neues Kinderfahrrad!',
       detail: 'Kinderfahrrad gekauft',
       rating: 5,
     },
     {
       name: 'Michael W.',
       initials: 'MW',
-      text: 'Als Student war ich auf der Suche nach einem günstigen, zuverlässigen Fahrrad. Bei Bike Haus wurde ich fündig. Top Qualität zum fairen Preis!',
+      text: 'Als Student war ich auf der Suche nach einem günstigen, zuverlässigen Fahrrad. Bei Benlirad wurde ich fündig. Top Qualität zum fairen Preis!',
       detail: 'Cityrad gekauft',
       rating: 5,
     },
     {
       name: 'Elena B.',
       initials: 'EB',
-      text: 'Ich habe mein altes Fahrrad hier verkauft und gleich ein E-Bike mitgenommen. Unkompliziert und fair. Beste Fahrradhandlung in Freiburg!',
+      text: 'Ich habe mein altes Fahrrad hier verkauft und gleich ein E-Bike mitgenommen. Unkompliziert und fair. Beste Fahrradhandlung in Lahr!',
       detail: 'E-Bike gekauft',
       rating: 5,
     },
@@ -2958,7 +2958,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     });
     this.metaService.updateTag({
       property: 'og:url',
-      content: 'https://bikehausfreiburg.com',
+      content: 'https://benlirad.de',
     });
 
     // Add Review/Rating Schema for SEO
@@ -2993,22 +2993,22 @@ export class HomeComponent implements OnInit, OnDestroy {
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
-      '@id': 'https://bikehausfreiburg.com/#localbusiness',
-      name: 'Bike Haus Freiburg',
-      image: 'https://bikehausfreiburg.com/assets/og-image.jpg',
-      url: 'https://bikehausfreiburg.com',
-      telephone: '+49-155-66300011',
+      '@id': 'https://benlirad.de/#localbusiness',
+      name: 'Benlirad',
+      image: 'https://benlirad.de/assets/og-image.jpg',
+      url: 'https://benlirad.de',
+      telephone: '+49-1520-4930189',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Heckerstraße 27',
-        addressLocality: 'Freiburg im Breisgau',
-        postalCode: '79114',
+        streetAddress: 'Friedrichstraße 27',
+        addressLocality: 'Lahr/Schwarzwald',
+        postalCode: '77933',
         addressCountry: 'DE',
       },
       geo: {
         '@type': 'GeoCoordinates',
-        latitude: 47.999,
-        longitude: 7.8421,
+        latitude: 48.3389,
+        longitude: 7.872,
       },
       aggregateRating: {
         '@type': 'AggregateRating',
@@ -3022,15 +3022,27 @@ export class HomeComponent implements OnInit, OnDestroy {
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-          opens: '10:00',
-          closes: '18:00',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+          opens: '09:00',
+          closes: '17:00',
+        },
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: 'Friday',
+          opens: '09:00',
+          closes: '12:30',
+        },
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: 'Friday',
+          opens: '14:00',
+          closes: '17:00',
         },
         {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: 'Saturday',
-          opens: '10:00',
-          closes: '14:00',
+          opens: '09:00',
+          closes: '17:00',
         },
       ],
     };

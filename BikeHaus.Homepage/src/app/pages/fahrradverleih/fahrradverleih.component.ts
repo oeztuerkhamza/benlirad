@@ -248,7 +248,7 @@ import { TranslationService } from '../../services/translation.service';
             </div>
             <div class="wa-content">
               <h3>WhatsApp</h3>
-              <p>+49 155 6630 0011</p>
+              <p>+49 1520 4930189</p>
               <span class="wa-hint">{{ t().contactWhatsappHint }}</span>
             </div>
             <svg
@@ -759,15 +759,15 @@ export class FahrradverleihComponent implements OnInit {
   lang = this.translationService.currentLanguage;
 
   ngOnInit(): void {
-    this.titleService.setTitle('Fahrradverleih — Bike Haus Freiburg');
+    this.titleService.setTitle('Fahrradverleih — Benlirad');
     this.metaService.updateTag({
       name: 'description',
       content:
-        'Fahrradverleih bei Bike Haus Freiburg. Mieten Sie Fahrräder zu günstigen Preisen — ab 10 € pro Tag.',
+        'Fahrradverleih bei Benlirad. Mieten Sie Fahrräder zu günstigen Preisen — ab 10 € pro Tag.',
     });
   }
 
   getWhatsappLink(): string {
-    return 'https://wa.me/4915566300011';
+    return 'https://wa.me/4915204930189';
   }
 }

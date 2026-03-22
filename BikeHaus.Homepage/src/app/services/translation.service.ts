@@ -404,9 +404,9 @@ export interface Translations {
 
 const TRANSLATIONS: Record<Language, Translations> = {
   de: {
-    metaTitle: 'Bike Haus Freiburg — Neue & gebrauchte Fahrräder',
+    metaTitle: 'Benlirad — Neue & gebrauchte Fahrräder',
     metaDescription:
-      'Ihr Fahrradhändler in Freiburg. Neue und geprüfte Gebrauchträder — City, Trekking, Mountain, E-Bike. Fair, nachhaltig, persönlich.',
+      'Ihr Fahrradhändler in Lahr/Schwarzwald. Neue und geprüfte Gebrauchträder — City, Trekking, Mountain, E-Bike. Fair, nachhaltig, persönlich.',
 
     home: 'Start',
     showroom: 'Showroom',
@@ -416,7 +416,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
 
     heroH1: 'Dein nächstes Fahrrad wartet.',
     heroSub:
-      'Neue und geprüfte Gebrauchträder in Freiburg — fair bewertet, nachhaltig aufbereitet, persönlich beraten.',
+      'Neue und geprüfte Gebrauchträder in Lahr/Schwarzwald — fair bewertet, nachhaltig aufbereitet, persönlich beraten.',
     ctaPrimary: 'Neue Fahrräder entdecken',
     ctaSecondary: 'Showroom ansehen',
 
@@ -485,7 +485,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     trustLabel: 'QUALITÄT',
     trustTitle: 'Qualität, der Sie vertrauen können.',
     trustSub:
-      'Jedes Fahrrad bei Bike Haus Freiburg wird sorgfältig geprüft, bevor es in unseren Showroom kommt.',
+      'Jedes Fahrrad bei Benlirad wird sorgfältig geprüft, bevor es in unseren Showroom kommt.',
     trust1: 'Technische Inspektion aller sicherheitsrelevanten Komponenten',
     trust2: 'Professionelle Aufbereitung und gründliche Reinigung',
     trust3: 'Faire Bewertung und transparente Preisgestaltung',
@@ -494,7 +494,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     storyLabel: 'UNSERE GESCHICHTE',
     storyTitle: 'Aus Leidenschaft für das Radfahren.',
     storyText:
-      'Bike Haus Freiburg wurde aus der Überzeugung gegründet, dass gute Fahrräder nicht teuer sein müssen — und dass jedes Rad eine zweite Chance verdient.',
+      'Benlirad wurde aus der Überzeugung gegründet, dass gute Fahrräder nicht teuer sein müssen — und dass jedes Rad eine zweite Chance verdient.',
     storyValue1Title: 'Nachhaltigkeit',
     storyValue1Desc:
       'Jedes Gebrauchtrad, das wir aufbereiten, bedeutet weniger Abfall und mehr Mobilität.',
@@ -505,9 +505,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
       'Mechanik trifft Leidenschaft. Jedes Rad wird mit Sorgfalt behandelt.',
 
     galleryLabel: 'UNSER LADEN',
-    galleryTitle: 'Einblicke in unser Bike Haus.',
+    galleryTitle: 'Einblicke bei Benlirad.',
     gallerySub:
-      'Schauen Sie sich unseren Laden in Freiburg an — hier warten Ihre nächsten Räder auf Sie.',
+      'Schauen Sie sich unseren Laden in Lahr/Schwarzwald an — hier warten Ihre nächsten Räder auf Sie.',
 
     bikeCheckLabel: 'SERVICE',
     bikeCheckTitle: 'Kostenloser Fahrrad-Check!',
@@ -544,7 +544,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     aboutLabel: 'ÜBER UNS',
     aboutTitle: 'Wer wir sind.',
     aboutText:
-      'Wir sind ein unabhängiger Fahrradhändler in Freiburg im Breisgau. Unser Sortiment umfasst geprüfte Gebrauchträder und ausgewählte Neuräder — für jeden Einsatzzweck und jedes Budget.',
+      'Wir sind ein unabhängiger Fahrradhändler in Lahr/Schwarzwald. Unser Sortiment umfasst geprüfte Gebrauchträder und ausgewählte Neuräder — für jeden Einsatzzweck und jedes Budget.',
     aboutMission:
       'Unsere Mission: Hochwertige Mobilität zugänglich machen — nachhaltig, fair und persönlich.',
     openingHours: 'Öffnungszeiten',
@@ -558,7 +558,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     address: 'Adresse',
     visitUs: 'Besuchen Sie uns',
 
-    footerTagline: 'Neue & gebrauchte Fahrräder in Freiburg.',
+    footerTagline: 'Neue & gebrauchte Fahrräder in Lahr/Schwarzwald.',
     quickLinks: 'Navigation',
     legalNotice: 'Impressum',
     privacy: 'Datenschutz',
@@ -576,7 +576,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     warrantyUsedText:
       '3 Monate Garantie auf: Kette, Schaltung, Schaltwerk, Dynamo, Pedale und hydraulische Bremsen.',
     warrantyRepairNote:
-      'Reparaturen im Garantiefall dürfen ausschließlich durch Bike Haus Freiburg durchgeführt werden.',
+      'Reparaturen im Garantiefall dürfen ausschließlich durch Benlirad durchgeführt werden.',
     warrantyExcludedTitle: 'Von der Garantie ausgeschlossen',
     warrantyExcludedItems:
       'Reifen, Schläuche, Bremsbeläge, Lampen. Ebenfalls ausgeschlossen: Schäden durch Unfälle oder unsachgemäße Nutzung.',
@@ -588,7 +588,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     bikeRentalPageLabel: 'SERVICE',
     bikeRentalPageTitle: 'Fahrradverleih – Einfach und flexibel',
     bikeRentalIntro:
-      'Entdecken Sie Freiburg bequem mit dem Fahrrad. Mieten Sie bei uns Fahrräder zu günstigen Preisen und ohne Aufwand.',
+      'Entdecken Sie Lahr/Schwarzwald bequem mit dem Fahrrad. Mieten Sie bei uns Fahrräder zu günstigen Preisen und ohne Aufwand.',
     bikeRentalPricesTitle: 'Preise',
     bikeRentalDay1: '1 Tag: 10 €',
     bikeRentalDay7: '7 Tage: 50 €',
@@ -617,7 +617,8 @@ const TRANSLATIONS: Record<Language, Translations> = {
 
     testimonialsLabel: 'KUNDENSTIMMEN',
     testimonialsTitle: 'Was unsere Kunden sagen',
-    testimonialsSub: 'Über 500 zufriedene Kunden in Freiburg vertrauen uns',
+    testimonialsSub:
+      'Über 500 zufriedene Kunden in Lahr/Schwarzwald vertrauen uns',
 
     repairLabel: 'WERKSTATT',
     repairTitle: 'Unsere Reparaturen',
@@ -639,7 +640,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
       'Wir sind auf Verkauf spezialisiert. Für Reparaturen kontaktieren Sie uns bitte vorab per Telefon oder E-Mail.',
     faq5Q: 'Wo finde ich Sie?',
     faq5A:
-      'Heckerstraße 27, 79114 Freiburg. Kommen Sie einfach während der Öffnungszeiten vorbei — kein Termin nötig.',
+      'Friedrichstraße 27, 77933 Lahr/Schwarzwald. Kommen Sie einfach während der Öffnungszeiten vorbei — kein Termin nötig.',
 
     // WhatsApp Contact
     whatsappTitle: 'Verkäufer kontaktieren',
@@ -662,15 +663,15 @@ const TRANSLATIONS: Record<Language, Translations> = {
     aboutHeadline: 'Mehr als nur Fahrräder.',
     aboutHeadlineAccent: 'Eine Leidenschaft.',
     aboutIntroText:
-      'Was als bescheidene Idee begann, ist heute ein Ort geworden, an dem Menschen aller Altersgruppen ihr perfektes Fahrrad finden. Als kleines Familienunternehmen in Freiburg glauben wir daran, dass jedes Rad eine Geschichte erzählt — und jeder Mensch die Freiheit verdient, seine eigene Geschichte auf zwei Rädern zu schreiben.',
+      'Was als bescheidene Idee begann, ist heute ein Ort geworden, an dem Menschen aller Altersgruppen ihr perfektes Fahrrad finden. Als kleines Familienunternehmen in Lahr/Schwarzwald glauben wir daran, dass jedes Rad eine Geschichte erzählt — und jeder Mensch die Freiheit verdient, seine eigene Geschichte auf zwei Rädern zu schreiben.',
     aboutFeatureInvoice: 'Rechnung & Kaufvertrag',
     aboutFeatureTrust: 'Vertrauen & Qualität',
     aboutQuote:
       'Jedes Fahrrad, das wir verkaufen, bringt Freude — und das ist der schönste Lohn.',
-    aboutQuoteAuthor: '— Die Familie hinter Bike Haus',
-    aboutMetaTitle: 'Über uns — Bike Haus Freiburg | Ihr Fahrradhändler',
+    aboutQuoteAuthor: '— Die Familie hinter Benlirad',
+    aboutMetaTitle: 'Über uns — Benlirad | Ihr Fahrradhändler',
     aboutMetaDescription:
-      'Lernen Sie Bike Haus Freiburg kennen. Fair, nachhaltig, persönlich — Ihr lokaler Fahrradhändler in Freiburg im Breisgau für neue und gebrauchte Fahrräder.',
+      'Lernen Sie Benlirad kennen. Fair, nachhaltig, persönlich — Ihr lokaler Fahrradhändler in Lahr/Schwarzwald für neue und gebrauchte Fahrräder.',
 
     // Brands
     brandsLabel: 'MARKEN',
@@ -714,12 +715,12 @@ const TRANSLATIONS: Record<Language, Translations> = {
 
     // Contact extended
     contactWhatsappHint: 'Direkt schreiben',
-    contactMetaTitle: 'Kontakt — Bike Haus Freiburg | Adresse & Öffnungszeiten',
+    contactMetaTitle: 'Kontakt — Benlirad | Adresse & Öffnungszeiten',
     contactMetaDescription:
-      'Kontaktieren Sie Bike Haus Freiburg. Adresse, Öffnungszeiten, WhatsApp, Telefon. Besuchen Sie uns in 79114 Freiburg im Breisgau.',
+      'Kontaktieren Sie Benlirad. Adresse, Öffnungszeiten, WhatsApp, Telefon. Besuchen Sie uns in 77933 Lahr/Schwarzwald.',
 
     // Home trust badges
-    trustBadgeSince: 'Seit 2020 in Freiburg',
+    trustBadgeSince: 'Seit 2020 in Lahr/Schwarzwald',
     trustBadgeCustomers: '500+ zufriedene Kunden',
     ariaStarsRating: '5 von 5 Sternen',
 
@@ -730,13 +731,13 @@ const TRANSLATIONS: Record<Language, Translations> = {
     filterGears: 'Gänge',
     gearsUnit: 'Gänge',
     filterFrameSize: 'Rahmengröße (Size)',
-    showroomMetaTitle: 'Showroom — Bike Haus Freiburg | Alle Fahrräder',
+    showroomMetaTitle: 'Showroom — Benlirad | Alle Fahrräder',
     showroomMetaDescription:
       'Entdecken Sie über 100 neue und gebrauchte Fahrräder in unserem Showroom. City, Trekking, Mountain, E-Bike, Kinderfahrräder — fair bewertet, geprüft, sofort verfügbar.',
 
     // Showroom detail
     detailMetaDescSuffix:
-      'Jetzt bei Bike Haus Freiburg in 79114 Freiburg im Breisgau ansehen.',
+      'Jetzt bei Benlirad in 77933 Lahr/Schwarzwald ansehen.',
     bikeFallbackCategory: 'Fahrrad',
 
     // Footer
@@ -744,7 +745,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     languageLabel: 'Sprache',
 
     // Bike card
-    bikeAltSuffix: ' — Fahrrad bei Bike Haus Freiburg',
+    bikeAltSuffix: ' — Fahrrad bei Benlirad',
 
     // Category translations
     catDamen: 'Damen-Fahrräder',
@@ -759,9 +760,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
     catSonstige: 'Sonstige Fahrräder',
 
     // Accessories page
-    accessoriesMetaTitle: 'Zubehör — Bike Haus Freiburg',
+    accessoriesMetaTitle: 'Zubehör — Benlirad',
     accessoriesMetaDescription:
-      'Fahrradzubehör bei Bike Haus Freiburg. Taschen, Helme, Schlösser und mehr.',
+      'Fahrradzubehör bei Benlirad. Taschen, Helme, Schlösser und mehr.',
     accessoriesTitle: 'Zubehör',
     accessoriesSub: 'Taschen, Helme, Schlösser und mehr für Ihr Fahrrad.',
     accessoriesNoItems: 'Derzeit keine Zubehörartikel verfügbar.',
@@ -772,9 +773,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
 
     // Neue Fahrräder
     neueFahrraeder: 'Neue Fahrräder',
-    neueFahrraederMetaTitle: 'Neue Fahrräder — Bike Haus Freiburg',
+    neueFahrraederMetaTitle: 'Neue Fahrräder — Benlirad',
     neueFahrraederMetaDescription:
-      'Fabrikneue Fahrräder bei Bike Haus Freiburg. City, Trekking, Mountain, E-Bike — mit 2 Jahren Geschäftsgarantie.',
+      'Fabrikneue Fahrräder bei Benlirad. City, Trekking, Mountain, E-Bike — mit 2 Jahren Geschäftsgarantie.',
     neueFahrraederTitle: 'Neue Fahrräder',
     neueFahrraederSub: 'Fabrikneue Räder mit 2 Jahren Geschäftsgarantie.',
     neueFahrraederBrand: 'Marke',
@@ -815,9 +816,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
   },
 
   en: {
-    metaTitle: 'Bike Haus Freiburg — New & Used Bicycles',
+    metaTitle: 'Benlirad — New & Used Bicycles',
     metaDescription:
-      'Your bicycle shop in Freiburg. New and certified used bikes — city, trekking, mountain, e-bike. Fair, sustainable, personal.',
+      'Your bicycle shop in Lahr/Schwarzwald. New and certified used bikes — city, trekking, mountain, e-bike. Fair, sustainable, personal.',
 
     home: 'Home',
     showroom: 'Showroom',
@@ -827,7 +828,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
 
     heroH1: 'Your next bike is waiting.',
     heroSub:
-      'New and certified used bikes in Freiburg — fair prices, sustainable refurbishment, personal advice.',
+      'New and certified used bikes in Lahr/Schwarzwald — fair prices, sustainable refurbishment, personal advice.',
     ctaPrimary: 'Discover New Bikes',
     ctaSecondary: 'View Showroom',
 
@@ -894,7 +895,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     trustLabel: 'QUALITY',
     trustTitle: 'Quality you can trust.',
     trustSub:
-      'Every bike at Bike Haus Freiburg is carefully inspected before entering our showroom.',
+      'Every bike at Benlirad is carefully inspected before entering our showroom.',
     trust1: 'Technical inspection of all safety-relevant components',
     trust2: 'Professional refurbishment and thorough cleaning',
     trust3: 'Fair evaluation and transparent pricing',
@@ -903,7 +904,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     storyLabel: 'OUR STORY',
     storyTitle: 'Driven by passion for cycling.',
     storyText:
-      "Bike Haus Freiburg was founded on the belief that good bikes don't have to be expensive — and that every bike deserves a second chance.",
+      "Benlirad was founded on the belief that good bikes don't have to be expensive — and that every bike deserves a second chance.",
     storyValue1Title: 'Sustainability',
     storyValue1Desc:
       'Every used bike we refurbish means less waste and more mobility.',
@@ -914,8 +915,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
       'Mechanics meets passion. Every bike is treated with care.',
 
     galleryLabel: 'OUR SHOP',
-    galleryTitle: 'Inside our Bike Haus.',
-    gallerySub: 'Take a look at our shop in Freiburg — your next bike awaits.',
+    galleryTitle: 'Inside Benlirad.',
+    gallerySub:
+      'Take a look at our shop in Lahr/Schwarzwald — your next bike awaits.',
 
     bikeCheckLabel: 'SERVICE',
     bikeCheckTitle: 'Free Bike Check!',
@@ -950,7 +952,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     aboutLabel: 'ABOUT US',
     aboutTitle: 'Who we are.',
     aboutText:
-      'We are an independent bicycle dealer in Freiburg im Breisgau. Our range includes certified used bikes and selected new bikes — for every purpose and every budget.',
+      'We are an independent bicycle dealer in Lahr/Schwarzwald. Our range includes certified used bikes and selected new bikes — for every purpose and every budget.',
     aboutMission:
       'Our mission: Making quality mobility accessible — sustainable, fair, and personal.',
     openingHours: 'Opening Hours',
@@ -964,7 +966,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     address: 'Address',
     visitUs: 'Visit Us',
 
-    footerTagline: 'New & used bikes in Freiburg.',
+    footerTagline: 'New & used bikes in Lahr/Schwarzwald.',
     quickLinks: 'Navigation',
     legalNotice: 'Legal Notice',
     privacy: 'Privacy Policy',
@@ -982,7 +984,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     warrantyUsedText:
       '3 months warranty on: chain, gears, derailleur, dynamo, pedals and hydraulic brakes.',
     warrantyRepairNote:
-      'Warranty repairs must be carried out exclusively by Bike Haus Freiburg.',
+      'Warranty repairs must be carried out exclusively by Benlirad.',
     warrantyExcludedTitle: 'Excluded from Warranty',
     warrantyExcludedItems:
       'Tires, tubes, brake pads, lights. Also excluded: damage from accidents or improper use.',
@@ -994,7 +996,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     bikeRentalPageLabel: 'SERVICE',
     bikeRentalPageTitle: 'Bike Rental – Simple and Flexible',
     bikeRentalIntro:
-      'Discover Freiburg comfortably by bike. Rent bicycles from us at affordable prices with no hassle.',
+      'Discover Lahr/Schwarzwald comfortably by bike. Rent bicycles from us at affordable prices with no hassle.',
     bikeRentalPricesTitle: 'Prices',
     bikeRentalDay1: '1 Day: 10 €',
     bikeRentalDay7: '7 Days: 50 €',
@@ -1023,7 +1025,8 @@ const TRANSLATIONS: Record<Language, Translations> = {
 
     testimonialsLabel: 'TESTIMONIALS',
     testimonialsTitle: 'What our customers say',
-    testimonialsSub: 'Over 500 satisfied customers in Freiburg trust us',
+    testimonialsSub:
+      'Over 500 satisfied customers in Lahr/Schwarzwald trust us',
 
     repairLabel: 'WORKSHOP',
     repairTitle: 'Our Repairs',
@@ -1045,7 +1048,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
       'We specialize in sales. For repairs, please contact us in advance by phone or email.',
     faq5Q: 'Where can I find you?',
     faq5A:
-      'Heckerstraße 27, 79114 Freiburg. Just drop by during opening hours — no appointment needed.',
+      'Friedrichstraße 27, 77933 Lahr/Schwarzwald. Just drop by during opening hours — no appointment needed.',
 
     whatsappTitle: 'Contact Seller',
     whatsappPlaceholder: 'Your question or message...',
@@ -1065,15 +1068,15 @@ const TRANSLATIONS: Record<Language, Translations> = {
     aboutHeadline: 'More than just bikes.',
     aboutHeadlineAccent: 'A passion.',
     aboutIntroText:
-      'What started as a humble idea has become a place where people of all ages find their perfect bike. As a small family business in Freiburg, we believe that every bike tells a story — and everyone deserves the freedom to write their own story on two wheels.',
+      'What started as a humble idea has become a place where people of all ages find their perfect bike. As a small family business in Lahr/Schwarzwald, we believe that every bike tells a story — and everyone deserves the freedom to write their own story on two wheels.',
     aboutFeatureInvoice: 'Invoice & Purchase Contract',
     aboutFeatureTrust: 'Trust & Quality',
     aboutQuote:
       "Every bike we sell brings joy — and that's the greatest reward.",
-    aboutQuoteAuthor: '— The Family Behind Bike Haus',
-    aboutMetaTitle: 'About Us — Bike Haus Freiburg | Your Bicycle Dealer',
+    aboutQuoteAuthor: '— The Family Behind Benlirad',
+    aboutMetaTitle: 'About Us — Benlirad | Your Bicycle Dealer',
     aboutMetaDescription:
-      'Get to know Bike Haus Freiburg. Fair, sustainable, personal — your local bicycle dealer in Freiburg im Breisgau for new and used bikes.',
+      'Get to know Benlirad. Fair, sustainable, personal — your local bicycle dealer in Lahr/Schwarzwald for new and used bikes.',
 
     brandsLabel: 'BRANDS',
     brandsTitle: 'Our Brands — New & Used',
@@ -1113,11 +1116,11 @@ const TRANSLATIONS: Record<Language, Translations> = {
     sunShort: 'Sun',
 
     contactWhatsappHint: 'Write directly',
-    contactMetaTitle: 'Contact — Bike Haus Freiburg | Address & Hours',
+    contactMetaTitle: 'Contact — Benlirad | Address & Hours',
     contactMetaDescription:
-      'Contact Bike Haus Freiburg. Address, opening hours, WhatsApp, phone. Visit us at 79114 Freiburg im Breisgau.',
+      'Contact Benlirad. Address, opening hours, WhatsApp, phone. Visit us at 77933 Lahr/Schwarzwald.',
 
-    trustBadgeSince: 'In Freiburg since 2020',
+    trustBadgeSince: 'In Lahr/Schwarzwald since 2020',
     trustBadgeCustomers: '500+ satisfied customers',
     ariaStarsRating: '5 out of 5 stars',
 
@@ -1127,18 +1130,18 @@ const TRANSLATIONS: Record<Language, Translations> = {
     filterGears: 'Gears',
     gearsUnit: 'gears',
     filterFrameSize: 'Frame Size',
-    showroomMetaTitle: 'Showroom — Bike Haus Freiburg | All Bikes',
+    showroomMetaTitle: 'Showroom — Benlirad | All Bikes',
     showroomMetaDescription:
       'Discover over 100 new and used bikes in our showroom. City, trekking, mountain, e-bike, kids bikes — fairly priced, inspected, immediately available.',
 
     detailMetaDescSuffix:
-      'View now at Bike Haus Freiburg in 79114 Freiburg im Breisgau.',
+      'View now at Benlirad in 77933 Lahr/Schwarzwald.',
     bikeFallbackCategory: 'Bicycle',
 
     legalLabel: 'Legal',
     languageLabel: 'Language',
 
-    bikeAltSuffix: ' — Bike at Bike Haus Freiburg',
+    bikeAltSuffix: ' — Bike at Benlirad',
 
     catDamen: "Women's Bikes",
     catHerren: "Men's Bikes",
@@ -1151,9 +1154,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
     catRennrad: 'Road Bikes',
     catSonstige: 'Other Bikes',
 
-    accessoriesMetaTitle: 'Accessories — Bike Haus Freiburg',
+    accessoriesMetaTitle: 'Accessories — Benlirad',
     accessoriesMetaDescription:
-      'Bike accessories at Bike Haus Freiburg. Bags, helmets, locks, and more.',
+      'Bike accessories at Benlirad. Bags, helmets, locks, and more.',
     accessoriesTitle: 'Accessories',
     accessoriesSub: 'Bags, helmets, locks, and more for your bike.',
     accessoriesNoItems: 'No accessories available at the moment.',
@@ -1163,9 +1166,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
     accessoriesPriceOnRequest: 'Price on request',
 
     neueFahrraeder: 'New Bikes',
-    neueFahrraederMetaTitle: 'New Bikes — Bike Haus Freiburg',
+    neueFahrraederMetaTitle: 'New Bikes — Benlirad',
     neueFahrraederMetaDescription:
-      'Brand new bikes at Bike Haus Freiburg. City, trekking, mountain, e-bike — with 2 years shop warranty.',
+      'Brand new bikes at Benlirad. City, trekking, mountain, e-bike — with 2 years shop warranty.',
     neueFahrraederTitle: 'New Bikes',
     neueFahrraederSub: 'Brand new bikes with 2 years shop warranty.',
     neueFahrraederBrand: 'Brand',
@@ -1204,9 +1207,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
   },
 
   fr: {
-    metaTitle: "Bike Haus Freiburg — Vélos neufs & d'occasion",
+    metaTitle: "Benlirad — Vélos neufs & d'occasion",
     metaDescription:
-      "Votre marchand de vélos à Fribourg. Vélos neufs et d'occasion certifiés — ville, trekking, VTT, vélo électrique. Honnête, durable, personnel.",
+      "Votre marchand de vélos à Lahr/Schwarzwald. Vélos neufs et d'occasion certifiés — ville, trekking, VTT, vélo électrique. Honnête, durable, personnel.",
 
     home: 'Accueil',
     showroom: 'Showroom',
@@ -1216,7 +1219,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
 
     heroH1: 'Votre prochain vélo vous attend.',
     heroSub:
-      "Vélos neufs et d'occasion certifiés à Fribourg — prix transparents, remise en état durable, conseil personnalisé.",
+      "Vélos neufs et d'occasion certifiés à Lahr/Schwarzwald — prix transparents, remise en état durable, conseil personnalisé.",
     ctaPrimary: 'Découvrir les nouveaux vélos',
     ctaSecondary: 'Voir le showroom',
 
@@ -1285,7 +1288,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     trustLabel: 'QUALITÉ',
     trustTitle: 'Une qualité en laquelle vous pouvez avoir confiance.',
     trustSub:
-      "Chaque vélo chez Bike Haus Freiburg est soigneusement inspecté avant d'être proposé.",
+      "Chaque vélo chez Benlirad est soigneusement inspecté avant d'être proposé.",
     trust1: 'Inspection technique complète de tous les composants de sécurité',
     trust2: 'Remise en état professionnelle et nettoyage approfondi',
     trust3: 'Évaluation honnête et tarification transparente',
@@ -1294,7 +1297,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     storyLabel: 'NOTRE HISTOIRE',
     storyTitle: 'Par passion pour le vélo.',
     storyText:
-      'Bike Haus Freiburg est né de la conviction que les bons vélos ne doivent pas coûter cher — et que chaque vélo mérite une seconde chance.',
+      'Benlirad est né de la conviction que les bons vélos ne doivent pas coûter cher — et que chaque vélo mérite une seconde chance.',
     storyValue1Title: 'Durabilité',
     storyValue1Desc:
       "Chaque vélo d'occasion que nous remettons en état signifie moins de déchets.",
@@ -1306,9 +1309,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
       'La mécanique rencontre la passion. Chaque vélo est traité avec soin.',
 
     galleryLabel: 'NOTRE BOUTIQUE',
-    galleryTitle: 'Aperçu de notre Bike Haus.',
+    galleryTitle: 'Aperçu de Benlirad.',
     gallerySub:
-      'Découvrez notre magasin à Fribourg — vos prochains vélos vous y attendent.',
+      'Découvrez notre magasin à Lahr/Schwarzwald — vos prochains vélos vous y attendent.',
 
     bikeCheckLabel: 'SERVICE',
     bikeCheckTitle: 'Contrôle vélo gratuit !',
@@ -1345,7 +1348,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     aboutLabel: 'À PROPOS',
     aboutTitle: 'Qui nous sommes.',
     aboutText:
-      "Nous sommes un marchand de vélos indépendant à Fribourg-en-Brisgau. Notre sélection comprend des vélos d'occasion certifiés et des vélos neufs — pour chaque usage et chaque budget.",
+      "Nous sommes un marchand de vélos indépendant à Lahr/Schwarzwald. Notre sélection comprend des vélos d'occasion certifiés et des vélos neufs — pour chaque usage et chaque budget.",
     aboutMission:
       'Notre mission : rendre la mobilité de qualité accessible — de manière durable, honnête et personnelle.',
     openingHours: "Heures d'ouverture",
@@ -1360,7 +1363,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     address: 'Adresse',
     visitUs: 'Rendez-nous visite',
 
-    footerTagline: "Vélos neufs & d'occasion à Fribourg.",
+    footerTagline: "Vélos neufs & d'occasion à Lahr/Schwarzwald.",
     quickLinks: 'Navigation',
     legalNotice: 'Mentions légales',
     privacy: 'Confidentialité',
@@ -1378,7 +1381,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     warrantyUsedText:
       '3 mois de garantie sur : chaîne, vitesses, dérailleur, dynamo, pédales et freins hydrauliques.',
     warrantyRepairNote:
-      'Les réparations sous garantie doivent être effectuées exclusivement par Bike Haus Freiburg.',
+      'Les réparations sous garantie doivent être effectuées exclusivement par Benlirad.',
     warrantyExcludedTitle: 'Exclus de la garantie',
     warrantyExcludedItems:
       'Pneus, chambres à air, plaquettes de frein, lampes. Également exclus : dommages causés par des accidents ou une utilisation inappropriée.',
@@ -1390,7 +1393,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     bikeRentalPageLabel: 'SERVICE',
     bikeRentalPageTitle: 'Location de vélos – Simple et flexible',
     bikeRentalIntro:
-      'Découvrez Fribourg confortablement à vélo. Louez des vélos chez nous à des prix abordables et sans complications.',
+      'Découvrez Lahr/Schwarzwald confortablement à vélo. Louez des vélos chez nous à des prix abordables et sans complications.',
     bikeRentalPricesTitle: 'Tarifs',
     bikeRentalDay1: '1 Jour : 10 €',
     bikeRentalDay7: '7 Jours : 50 €',
@@ -1420,7 +1423,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     testimonialsLabel: 'TÉMOIGNAGES',
     testimonialsTitle: 'Ce que disent nos clients',
     testimonialsSub:
-      'Plus de 500 clients satisfaits à Fribourg nous font confiance',
+      'Plus de 500 clients satisfaits à Lahr/Schwarzwald nous font confiance',
 
     repairLabel: 'ATELIER',
     repairTitle: 'Nos réparations',
@@ -1442,7 +1445,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
       "Nous nous spécialisons dans la vente. Pour les réparations, contactez-nous à l'avance par téléphone ou e-mail.",
     faq5Q: 'Où vous trouver ?',
     faq5A:
-      "Heckerstraße 27, 79114 Fribourg. Passez simplement pendant les heures d'ouverture — pas de rendez-vous nécessaire.",
+      "Friedrichstraße 27, 77933 Lahr/Schwarzwald. Passez simplement pendant les heures d'ouverture — pas de rendez-vous nécessaire.",
 
     // WhatsApp Contact
     whatsappTitle: 'Contacter le vendeur',
@@ -1465,15 +1468,15 @@ const TRANSLATIONS: Record<Language, Translations> = {
     aboutHeadline: 'Plus que de simples vélos.',
     aboutHeadlineAccent: 'Une passion.',
     aboutIntroText:
-      "Ce qui a commencé comme une modeste idée est devenu un lieu où des personnes de tous âges trouvent leur vélo idéal. En tant que petite entreprise familiale à Fribourg, nous croyons que chaque vélo raconte une histoire — et que chacun mérite la liberté d'écrire la sienne sur deux roues.",
+      "Ce qui a commencé comme une modeste idée est devenu un lieu où des personnes de tous âges trouvent leur vélo idéal. En tant que petite entreprise familiale à Lahr/Schwarzwald, nous croyons que chaque vélo raconte une histoire — et que chacun mérite la liberté d'écrire la sienne sur deux roues.",
     aboutFeatureInvoice: 'Facture & contrat de vente',
     aboutFeatureTrust: 'Confiance & Qualité',
     aboutQuote:
       "Chaque vélo que nous vendons apporte de la joie — et c'est la plus belle récompense.",
-    aboutQuoteAuthor: '— La famille derrière Bike Haus',
-    aboutMetaTitle: 'À propos — Bike Haus Freiburg | Votre marchand de vélos',
+    aboutQuoteAuthor: '— La famille derrière Benlirad',
+    aboutMetaTitle: 'À propos — Benlirad | Votre marchand de vélos',
     aboutMetaDescription:
-      "Découvrez Bike Haus Freiburg. Honnête, durable, personnel — votre marchand de vélos local à Fribourg pour vélos neufs et d'occasion.",
+      "Découvrez Benlirad. Honnête, durable, personnel — votre marchand de vélos local à Lahr/Schwarzwald pour vélos neufs et d'occasion.",
 
     // Brands
     brandsLabel: 'MARQUES',
@@ -1517,12 +1520,12 @@ const TRANSLATIONS: Record<Language, Translations> = {
 
     // Contact extended
     contactWhatsappHint: 'Écrire directement',
-    contactMetaTitle: 'Contact — Bike Haus Freiburg | Adresse & Horaires',
+    contactMetaTitle: 'Contact — Benlirad | Adresse & Horaires',
     contactMetaDescription:
-      "Contactez Bike Haus Freiburg. Adresse, horaires d'ouverture, WhatsApp, téléphone. Rendez-nous visite à 79114 Fribourg-en-Brisgau.",
+      "Contactez Benlirad. Adresse, horaires d'ouverture, WhatsApp, téléphone. Rendez-nous visite à 77933 Lahr/Schwarzwald.",
 
     // Home trust badges
-    trustBadgeSince: 'Depuis 2020 à Fribourg',
+    trustBadgeSince: 'Depuis 2020 à Lahr/Schwarzwald',
     trustBadgeCustomers: '500+ clients satisfaits',
     ariaStarsRating: '5 étoiles sur 5',
 
@@ -1533,13 +1536,13 @@ const TRANSLATIONS: Record<Language, Translations> = {
     filterGears: 'Vitesses',
     gearsUnit: 'vitesses',
     filterFrameSize: 'Taille de cadre',
-    showroomMetaTitle: 'Showroom — Bike Haus Freiburg | Tous les vélos',
+    showroomMetaTitle: 'Showroom — Benlirad | Tous les vélos',
     showroomMetaDescription:
       "Découvrez plus de 100 vélos neufs et d'occasion dans notre showroom. Ville, trekking, VTT, vélo électrique — évalués, vérifiés, disponibles immédiatement.",
 
     // Showroom detail
     detailMetaDescSuffix:
-      'Voir maintenant chez Bike Haus Freiburg à 79114 Fribourg-en-Brisgau.',
+      'Voir maintenant chez Benlirad à 77933 Lahr/Schwarzwald.',
     bikeFallbackCategory: 'Vélo',
 
     // Footer
@@ -1547,7 +1550,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     languageLabel: 'Langue',
 
     // Bike card
-    bikeAltSuffix: ' — Vélo chez Bike Haus Freiburg',
+    bikeAltSuffix: ' — Vélo chez Benlirad',
 
     // Category translations
     catDamen: 'Vélos femmes',
@@ -1562,9 +1565,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
     catSonstige: 'Autres vélos',
 
     // Accessories page
-    accessoriesMetaTitle: 'Accessoires — Bike Haus Freiburg',
+    accessoriesMetaTitle: 'Accessoires — Benlirad',
     accessoriesMetaDescription:
-      'Accessoires vélo chez Bike Haus Freiburg. Sacoches, casques, antivols et plus.',
+      'Accessoires vélo chez Benlirad. Sacoches, casques, antivols et plus.',
     accessoriesTitle: 'Accessoires',
     accessoriesSub: 'Sacoches, casques, antivols et plus pour votre vélo.',
     accessoriesNoItems: 'Aucun accessoire disponible pour le moment.',
@@ -1575,9 +1578,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
 
     // Neue Fahrräder
     neueFahrraeder: 'Vélos neufs',
-    neueFahrraederMetaTitle: 'Vélos neufs — Bike Haus Freiburg',
+    neueFahrraederMetaTitle: 'Vélos neufs — Benlirad',
     neueFahrraederMetaDescription:
-      'Vélos neufs chez Bike Haus Freiburg. Ville, trekking, VTT, vélo électrique — avec 2 ans de garantie magasin.',
+      'Vélos neufs chez Benlirad. Ville, trekking, VTT, vélo électrique — avec 2 ans de garantie magasin.',
     neueFahrraederTitle: 'Vélos neufs',
     neueFahrraederSub: 'Vélos neufs avec 2 ans de garantie magasin.',
     neueFahrraederBrand: 'Marque',
@@ -1618,9 +1621,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
   },
 
   tr: {
-    metaTitle: 'Bike Haus Freiburg — Yeni & İkinci El Bisikletler',
+    metaTitle: 'Benlirad — Yeni & İkinci El Bisikletler',
     metaDescription:
-      "Freiburg'daki bisiklet mağazanız. Yeni ve kontrol edilmiş ikinci el bisikletler — şehir, trekking, dağ, elektrikli. Adil, sürdürülebilir, kişisel.",
+      "Lahr/Schwarzwald'daki bisiklet mağazanız. Yeni ve kontrol edilmiş ikinci el bisikletler — şehir, trekking, dağ, elektrikli. Adil, sürdürülebilir, kişisel.",
 
     home: 'Ana Sayfa',
     showroom: 'Showroom',
@@ -1630,7 +1633,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
 
     heroH1: 'Bir sonraki bisikletin seni bekliyor.',
     heroSub:
-      "Freiburg'da yeni ve kontrol edilmiş ikinci el bisikletler — adil fiyat, sürdürülebilir bakım, kişisel danışmanlık.",
+      "Lahr/Schwarzwald'da yeni ve kontrol edilmiş ikinci el bisikletler — adil fiyat, sürdürülebilir bakım, kişisel danışmanlık.",
     ctaPrimary: 'Yeni Bisikletleri Keşfet',
     ctaSecondary: "Showroom'u Gör",
 
@@ -1698,7 +1701,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     trustLabel: 'KALİTE',
     trustTitle: 'Güvenebileceğiniz kalite.',
     trustSub:
-      "Bike Haus Freiburg'daki her bisiklet, showroom'a çıkmadan önce titizlikle kontrol edilir.",
+      "Benlirad'daki her bisiklet, showroom'a çıkmadan önce titizlikle kontrol edilir.",
     trust1: 'Tüm güvenlik bileşenlerinin teknik kontrolü',
     trust2: 'Profesyonel yenileme ve kapsamlı temizlik',
     trust3: 'Adil değerleme ve şeffaf fiyatlandırma',
@@ -1707,7 +1710,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     storyLabel: 'HİKAYEMİZ',
     storyTitle: 'Bisiklet tutkusuyla.',
     storyText:
-      'Bike Haus Freiburg, iyi bisikletlerin pahalı olması gerekmediği ve her bisikletin ikinci bir şansı hak ettiği inancıyla kuruldu.',
+      'Benlirad, iyi bisikletlerin pahalı olması gerekmediği ve her bisikletin ikinci bir şansı hak ettiği inancıyla kuruldu.',
     storyValue1Title: 'Sürdürülebilirlik',
     storyValue1Desc:
       'Yenilediğimiz her ikinci el bisiklet, daha az atık ve daha fazla mobilite demek.',
@@ -1718,9 +1721,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
       'Mekanik tutku ile buluşur. Her bisiklet özenle ele alınır.',
 
     galleryLabel: 'DÜKKAN',
-    galleryTitle: "Bike Haus'tan kareler.",
+    galleryTitle: "Benlirad'dan kareler.",
     gallerySub:
-      "Freiburg'daki dükkânımıza göz atın — bir sonraki bisikletiniz sizi burada bekliyor.",
+      "Lahr/Schwarzwald'daki dükkânımıza göz atın — bir sonraki bisikletiniz sizi burada bekliyor.",
 
     bikeCheckLabel: 'SERVİS',
     bikeCheckTitle: 'Ücretsiz Bisiklet Kontrolü!',
@@ -1757,7 +1760,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     aboutLabel: 'HAKKIMIZDA',
     aboutTitle: 'Biz kimiz.',
     aboutText:
-      "Freiburg'da bağımsız bir bisiklet satıcısıyız. Seçkimiz kontrol edilmiş ikinci el bisikletler ve özenle seçilmiş yeni bisikletlerden oluşur — her kullanım amacı ve bütçe için.",
+      "Lahr/Schwarzwald'da bağımsız bir bisiklet satıcısıyız. Seçkimiz kontrol edilmiş ikinci el bisikletler ve özenle seçilmiş yeni bisikletlerden oluşur — her kullanım amacı ve bütçe için.",
     aboutMission:
       'Misyonumuz: Kaliteli mobiliteyi erişilebilir kılmak — sürdürülebilir, adil ve kişisel.',
     openingHours: 'Çalışma Saatleri',
@@ -1772,7 +1775,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     address: 'Adres',
     visitUs: 'Bizi Ziyaret Edin',
 
-    footerTagline: "Freiburg'da yeni & ikinci el bisikletler.",
+    footerTagline: "Lahr/Schwarzwald'da yeni & ikinci el bisikletler.",
     quickLinks: 'Navigasyon',
     legalNotice: 'Yasal Bildirim',
     privacy: 'Gizlilik',
@@ -1790,7 +1793,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     warrantyUsedText:
       '3 ay garanti: zincir, vites, aktarıcı, dinamo, pedallar ve hidrolik frenler.',
     warrantyRepairNote:
-      'Garanti kapsamındaki onarımlar yalnızca Bike Haus Freiburg tarafından yapılmalıdır.',
+      'Garanti kapsamındaki onarımlar yalnızca Benlirad tarafından yapılmalıdır.',
     warrantyExcludedTitle: 'Garanti Dışı',
     warrantyExcludedItems:
       'Lastikler, iç lastikler, fren balataları, lambalar. Ayrıca kapsam dışı: kaza veya uygunsuz kullanımdan kaynaklanan hasarlar.',
@@ -1802,7 +1805,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     bikeRentalPageLabel: 'HİZMET',
     bikeRentalPageTitle: 'Bisiklet Kiralama – Kolay ve Esnek',
     bikeRentalIntro:
-      "Freiburg'u bisikletle keşfedin. Bizden uygun fiyatlı ve kolay bir şekilde bisiklet kiralayabilirsiniz.",
+      "Lahr/Schwarzwald'u bisikletle keşfedin. Bizden uygun fiyatlı ve kolay bir şekilde bisiklet kiralayabilirsiniz.",
     bikeRentalPricesTitle: 'Fiyatlar',
     bikeRentalDay1: '1 Gün: 10 €',
     bikeRentalDay7: '7 Gün: 50 €',
@@ -1831,7 +1834,8 @@ const TRANSLATIONS: Record<Language, Translations> = {
 
     testimonialsLabel: 'MÜŞTERİ YORUMLARI',
     testimonialsTitle: 'Müşterilerimiz ne diyor',
-    testimonialsSub: "Freiburg'da 500'den fazla memnun müşteri bize güveniyor",
+    testimonialsSub:
+      "Lahr/Schwarzwald'da 500'den fazla memnun müşteri bize güveniyor",
 
     repairLabel: 'ATÖLYE',
     repairTitle: 'Tamir Çalışmalarımız',
@@ -1852,7 +1856,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
       'Satış konusunda uzmanız. Tamir için önceden telefon veya e-posta ile iletişime geçin.',
     faq5Q: 'Sizi nerede bulabilirim?',
     faq5A:
-      'Heckerstraße 27, 79114 Freiburg. Açılış saatlerinde gelin — randevu gerekmiyor.',
+      'Friedrichstraße 27, 77933 Lahr/Schwarzwald. Açılış saatlerinde gelin — randevu gerekmiyor.',
 
     // WhatsApp Contact
     whatsappTitle: 'Satıcıyla İletişime Geç',
@@ -1875,15 +1879,15 @@ const TRANSLATIONS: Record<Language, Translations> = {
     aboutHeadline: 'Bisikletten fazlası.',
     aboutHeadlineAccent: 'Bir tutku.',
     aboutIntroText:
-      "Mütevazı bir fikirle başlayan şey, bugün her yaştan insanın mükemmel bisikletini bulduğu bir yer haline geldi. Freiburg'daki küçük bir aile işletmesi olarak, her bisikletin bir hikaye anlattığına ve herkesin iki tekerlek üzerinde kendi hikayesini yazma özgürlüğünü hak ettiğine inanıyoruz.",
+      "Mütevazı bir fikirle başlayan şey, bugün her yaştan insanın mükemmel bisikletini bulduğu bir yer haline geldi. Lahr/Schwarzwald'daki küçük bir aile işletmesi olarak, her bisikletin bir hikaye anlattığına ve herkesin iki tekerlek üzerinde kendi hikayesini yazma özgürlüğünü hak ettiğine inanıyoruz.",
     aboutFeatureInvoice: 'Fatura & Satış Sözleşmesi',
     aboutFeatureTrust: 'Güven & Kalite',
     aboutQuote:
       'Sattığımız her bisiklet mutluluk getiriyor — ve bu en güzel ödül.',
-    aboutQuoteAuthor: "— Bike Haus'un arkasındaki aile",
-    aboutMetaTitle: 'Hakkımızda — Bike Haus Freiburg | Bisiklet Mağazanız',
+    aboutQuoteAuthor: "— Benlirad'ın arkasındaki aile",
+    aboutMetaTitle: 'Hakkımızda — Benlirad | Bisiklet Mağazanız',
     aboutMetaDescription:
-      "Bike Haus Freiburg'u tanıyın. Adil, sürdürülebilir, kişisel — Freiburg'daki yerel bisiklet mağazanız.",
+      "Benlirad'ı tanıyın. Adil, sürdürülebilir, kişisel — Lahr/Schwarzwald'daki yerel bisiklet mağazanız.",
 
     // Brands
     brandsLabel: 'MARKALAR',
@@ -1928,12 +1932,12 @@ const TRANSLATIONS: Record<Language, Translations> = {
     // Contact extended
     contactWhatsappHint: 'Doğrudan yaz',
     contactMetaTitle:
-      'İletişim — Bike Haus Freiburg | Adres & Çalışma Saatleri',
+      'İletişim — Benlirad | Adres & Çalışma Saatleri',
     contactMetaDescription:
-      "Bike Haus Freiburg ile iletişime geçin. Adres, çalışma saatleri, WhatsApp, telefon. 79114 Freiburg'da bizi ziyaret edin.",
+      "Benlirad ile iletişime geçin. Adres, çalışma saatleri, WhatsApp, telefon. 77933 Lahr/Schwarzwald'da bizi ziyaret edin.",
 
     // Home trust badges
-    trustBadgeSince: "2020'den beri Freiburg'da",
+    trustBadgeSince: "2020'den beri Lahr/Schwarzwald'da",
     trustBadgeCustomers: '500+ memnun müşteri',
     ariaStarsRating: '5 üzerinden 5 yıldız',
 
@@ -1944,13 +1948,13 @@ const TRANSLATIONS: Record<Language, Translations> = {
     filterGears: 'Vites',
     gearsUnit: 'Vites',
     filterFrameSize: 'Kadro Boyutu',
-    showroomMetaTitle: 'Showroom — Bike Haus Freiburg | Tüm Bisikletler',
+    showroomMetaTitle: 'Showroom — Benlirad | Tüm Bisikletler',
     showroomMetaDescription:
       "Showroom'umuzda 100'den fazla yeni ve ikinci el bisikleti keşfedin. Şehir, trekking, dağ, elektrikli bisiklet — değerlendi, kontrol edildi, hemen mevcut.",
 
     // Showroom detail
     detailMetaDescSuffix:
-      "Şimdi 79114 Freiburg'daki Bike Haus Freiburg'da görün.",
+      "Şimdi 77933 Lahr/Schwarzwald'daki Benlirad'da görün.",
     bikeFallbackCategory: 'Bisiklet',
 
     // Footer
@@ -1958,7 +1962,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     languageLabel: 'Dil',
 
     // Bike card
-    bikeAltSuffix: " — Bike Haus Freiburg'da Bisiklet",
+    bikeAltSuffix: " — Benlirad'da Bisiklet",
 
     // Category translations
     catDamen: 'Kadın Bisikletleri',
@@ -1973,9 +1977,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
     catSonstige: 'Diğer Bisikletler',
 
     // Accessories page
-    accessoriesMetaTitle: 'Aksesuar — Bike Haus Freiburg',
+    accessoriesMetaTitle: 'Aksesuar — Benlirad',
     accessoriesMetaDescription:
-      "Bike Haus Freiburg'da bisiklet aksesuarları. Çanta, kask, kilit ve daha fazlası.",
+      "Benlirad'da bisiklet aksesuarları. Çanta, kask, kilit ve daha fazlası.",
     accessoriesTitle: 'Aksesuar',
     accessoriesSub: 'Bisikletiniz için çanta, kask, kilit ve daha fazlası.',
     accessoriesNoItems: 'Şu anda mevcut aksesuar bulunmamaktadır.',
@@ -1986,9 +1990,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
 
     // Neue Fahrräder
     neueFahrraeder: 'Yeni Bisikletler',
-    neueFahrraederMetaTitle: 'Yeni Bisikletler — Bike Haus Freiburg',
+    neueFahrraederMetaTitle: 'Yeni Bisikletler — Benlirad',
     neueFahrraederMetaDescription:
-      "Bike Haus Freiburg'da sıfır bisikletler. Şehir, trekking, dağ, elektrikli — 2 yıl mağaza garantili.",
+      "Benlirad'da sıfır bisikletler. Şehir, trekking, dağ, elektrikli — 2 yıl mağaza garantili.",
     neueFahrraederTitle: 'Yeni Bisikletler',
     neueFahrraederSub: '2 yıl mağaza garantili sıfır bisikletler.',
     neueFahrraederBrand: 'Marka',

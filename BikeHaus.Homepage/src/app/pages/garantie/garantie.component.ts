@@ -217,11 +217,11 @@ export class GarantieComponent implements OnInit {
   lang = this.translationService.currentLanguage;
 
   ngOnInit(): void {
-    this.titleService.setTitle('Garantiebedingungen — Bike Haus Freiburg');
+    this.titleService.setTitle('Garantiebedingungen — Benlirad');
     this.metaService.updateTag({
       name: 'description',
       content:
-        'Garantiebedingungen für neue und gebrauchte Fahrräder bei Bike Haus Freiburg. 2 Jahre Garantie für Neuräder, 3 Monate für Gebrauchträder.',
+        'Garantiebedingungen für neue und gebrauchte Fahrräder bei Benlirad. 2 Jahre Garantie für Neuräder, 3 Monate für Gebrauchträder.',
     });
     this.metaService.updateTag({ name: 'robots', content: 'noindex, follow' });
   }

@@ -268,27 +268,27 @@ import { PublicShopInfo } from '../../models/models';
               <div class="hours-table">
                 <div class="hour-row">
                   <span>{{ t().monday }}</span
-                  ><span>11:00 – 17:00</span>
+                  ><span>09:00 – 17:00</span>
                 </div>
                 <div class="hour-row">
                   <span>{{ t().tuesday }}</span
-                  ><span>11:00 – 17:00</span>
+                  ><span>09:00 – 17:00</span>
                 </div>
-                <div class="hour-row closed">
+                <div class="hour-row">
                   <span>{{ t().wednesday }}</span
-                  ><span>{{ t().closed }}</span>
+                  ><span>09:00 – 17:00</span>
                 </div>
                 <div class="hour-row">
                   <span>{{ t().thursday }}</span
-                  ><span>11:00 – 17:00</span>
+                  ><span>09:00 – 17:00</span>
                 </div>
                 <div class="hour-row">
                   <span>{{ t().friday }}</span
-                  ><span>14:00 – 18:00</span>
+                  ><span>09:00 – 12:30, 14:00 – 17:00</span>
                 </div>
                 <div class="hour-row">
                   <span>{{ t().saturday }}</span
-                  ><span>11:30 – 17:00</span>
+                  ><span>09:00 – 17:00</span>
                 </div>
                 <div class="hour-row closed">
                   <span>{{ t().sunday }}</span
@@ -312,12 +312,12 @@ import { PublicShopInfo } from '../../models/models';
                 </svg>
               </div>
               <h3>{{ t().findUs }}</h3>
-              <p class="address-line">Heckerstraße 27</p>
-              <p class="address-line">79114 Freiburg im Breisgau</p>
-              <p class="address-line">Stadtteil Haslach</p>
+              <p class="address-line">Friedrichstraße 27</p>
+              <p class="address-line">77933 Lahr/Schwarzwald</p>
+              <p class="address-line">Baden-Württemberg</p>
               <p class="address-line muted">Deutschland</p>
               <a
-                href="https://maps.google.com/?q=Heckerstra%C3%9Fe+27+Freiburg+im+Breisgau"
+                href="https://maps.google.com/?q=Friedrichstra%C3%9Fe+27+77933+Lahr%2FSchwarzwald"
                 target="_blank"
                 rel="noopener"
                 class="map-link"
@@ -1033,7 +1033,7 @@ export class AboutComponent implements OnInit {
     });
     this.metaService.updateTag({
       property: 'og:url',
-      content: 'https://bikehausfreiburg.com/about',
+      content: 'https://benlirad.de/about',
     });
 
     this.apiService.getShopInfo().subscribe({

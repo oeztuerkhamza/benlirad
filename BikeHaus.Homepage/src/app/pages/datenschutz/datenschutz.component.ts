@@ -41,10 +41,10 @@ import { TranslationService } from '../../services/translation.service';
               Websitebetreiber:
             </p>
             <p>
-              Bike Haus Freiburg<br />
-              Heckerstraße 27<br />
-              79114 Freiburg im Breisgau<br />
-              E-Mail: bikehausfreiburg&#64;gmail.com
+              Benlirad<br />
+              Friedrichstraße 27<br />
+              77933 Lahr/Schwarzwald<br />
+              E-Mail: sbenlilahr&#64;gmail.com
             </p>
           </section>
 
@@ -96,11 +96,11 @@ import { TranslationService } from '../../services/translation.service';
               Website ist:
             </p>
             <p>
-              Bike Haus Freiburg<br />
-              Heckerstraße 27<br />
-              79114 Freiburg im Breisgau<br />
-              E-Mail: bikehausfreiburg&#64;gmail.com<br />
-              WhatsApp: +49 155 6630 0011
+              Benlirad<br />
+              Friedrichstraße 27<br />
+              77933 Lahr/Schwarzwald<br />
+              E-Mail: sbenlilahr&#64;gmail.com<br />
+              WhatsApp: +49 1520 4930189
             </p>
             <p>
               Verantwortliche Stelle ist die natürliche oder juristische Person,
@@ -355,11 +355,11 @@ export class DatenschutzComponent implements OnInit {
   lang = this.translationService.currentLanguage;
 
   ngOnInit(): void {
-    this.titleService.setTitle('Datenschutz — Bike Haus Freiburg');
+    this.titleService.setTitle('Datenschutz — Benlirad');
     this.metaService.updateTag({
       name: 'description',
       content:
-        'Datenschutzerklärung von Bike Haus Freiburg. Informationen zur Verarbeitung Ihrer personenbezogenen Daten.',
+        'Datenschutzerklärung von Benlirad. Informationen zur Verarbeitung Ihrer personenbezogenen Daten.',
     });
     this.metaService.updateTag({ name: 'robots', content: 'noindex, follow' });
   }

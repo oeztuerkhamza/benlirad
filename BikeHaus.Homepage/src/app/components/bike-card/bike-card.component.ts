@@ -18,7 +18,7 @@ import { TranslationService } from '../../services/translation.service';
         <img
           *ngIf="listing.images.length"
           [src]="listing.images[0].imageUrl"
-          [alt]="listing.title + t().bikeAltSuffix"
+            [alt]="listing.title + t().bikeAltSuffix"
           loading="lazy"
           (error)="onImageError($event)"
         />
@@ -330,7 +330,7 @@ export class BikeCardComponent {
 
   private static readonly NEW_PATTERN =
     /\b(neue?[smrn]?|nagelneu|brandneu|unbenutzt|originalverpackt|\bovp\b)\b/i;
-  private static readonly HIDDEN_CAT = /kleinanzeigen|freiburg/i;
+  private static readonly HIDDEN_CAT = /kleinanzeigen|lahr/i;
 
   get isNew(): boolean {
     return BikeCardComponent.NEW_PATTERN.test(this.listing.title || '');
@@ -365,9 +365,9 @@ export class BikeCardComponent {
   }
 
   simplifyLocation(location: string): string {
-    // Always show just "Freiburg" for consistency
-    if (location.toLowerCase().includes('freiburg')) {
-      return 'Freiburg im Breisgau';
+    // Always show just "Lahr" for consistency
+    if (location.toLowerCase().includes('lahr')) {
+      return 'Lahr/Schwarzwald';
     }
     return location;
   }

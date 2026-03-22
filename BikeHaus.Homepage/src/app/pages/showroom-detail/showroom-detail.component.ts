@@ -208,7 +208,7 @@ import { environment } from '../../../environments/environment';
 
               <!-- Google Maps -->
               <a
-                href="https://maps.google.com/?q=Heckerstra%C3%9Fe+27+Freiburg+im+Breisgau"
+                href="https://maps.google.com/?q=Friedrichstra%C3%9Fe+27+77933+Lahr%2FSchwarzwald"
                 target="_blank"
                 rel="noopener"
                 class="btn-maps"
@@ -845,7 +845,7 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
   loading = signal(true);
   selectedImage = signal(0);
   userWhatsappMessage = '';
-  private whatsappPhone = '4915566300011';
+  private whatsappPhone = '4915204930189';
 
   private static readonly NEW_PATTERN =
     /\b(neue?[smrn]?|nagelneu|brandneu|unbenutzt|originalverpackt|\bovp\b)\b/i;
@@ -855,7 +855,7 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
 
   displayCategory(): string | null {
     const cat = this.listing()?.category;
-    if (!cat || /kleinanzeigen|freiburg/i.test(cat)) return null;
+    if (!cat || /kleinanzeigen|lahr/i.test(cat)) return null;
     return cat;
   }
 
@@ -865,7 +865,7 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
 
     const t = this.t();
     const priceText = listing.price ? ` - ${listing.price}€` : '';
-    const listingUrl = `https://bikehausfreiburg.com/showroom/${listing.id}`;
+     const listingUrl = `https://benlirad.de/showroom/${listing.id}`;
     const baseText = `${listingUrl}\n\n${t.whatsappInterested}\n${listing.title}${priceText}\n\n`;
     const userMsg = this.userWhatsappMessage.trim();
     const fullText =
@@ -940,7 +940,7 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
       price: bike.preis || undefined,
       priceText: bike.preis ? `${bike.preis} €` : 'VB',
       category: this.mapArtToCategory(bike.art),
-      location: 'Freiburg',
+      location: 'Lahr/Schwarzwald',
       externalUrl: '',
       isActive: true,
       firstScrapedAt: bike.createdAt,
@@ -967,7 +967,7 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
 
   private updateSeoMeta(data: KleinanzeigenListing, id: number): void {
     if (data) {
-      const title = `${data.title} — Bike Haus Freiburg`;
+      const title = `${data.title} — Benlirad`;
       const price = data.price ? `${data.price}€` : '';
       const desc = `${data.title} ${price}. ${this.t().detailMetaDescSuffix}`;
 
@@ -978,10 +978,10 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
         property: 'og:description',
         content: desc,
       });
-      this.metaService.updateTag({
-        property: 'og:url',
-        content: `https://bikehausfreiburg.com/showroom/${id}`,
-      });
+       this.metaService.updateTag({
+         property: 'og:url',
+         content: `https://benlirad.de/showroom/${id}`,
+       });
       if (data.images?.length) {
         this.metaService.updateTag({
           property: 'og:image',
@@ -1001,23 +1001,23 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'Product',
-      '@id': `https://bikehausfreiburg.com/showroom/${id}#product`,
+       '@id': `https://benlirad.de/showroom/${id}#product`,
       name: data.title,
       description: data.description || data.title,
       image: data.images?.map((img) => img.imageUrl) || [],
-      url: `https://bikehausfreiburg.com/showroom/${id}`,
+       url: `https://benlirad.de/showroom/${id}`,
       brand: {
         '@type': 'Brand',
-        name: 'Bike Haus Freiburg',
+        name: 'Benlirad',
       },
       seller: {
         '@type': 'LocalBusiness',
-        name: 'Bike Haus Freiburg',
-        url: 'https://bikehausfreiburg.com',
+        name: 'Benlirad',
+         url: 'https://benlirad.de',
       },
       offers: {
         '@type': 'Offer',
-        url: `https://bikehausfreiburg.com/showroom/${id}`,
+         url: `https://benlirad.de/showroom/${id}`,
         priceCurrency: 'EUR',
         price: data.price || 0,
         priceValidUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
@@ -1029,7 +1029,7 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
           : 'https://schema.org/UsedCondition',
         seller: {
           '@type': 'LocalBusiness',
-          name: 'Bike Haus Freiburg',
+          name: 'Benlirad',
         },
       },
       category: data.category || this.t().bikeFallbackCategory,

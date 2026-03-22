@@ -24,7 +24,7 @@ import { PublicShopInfo } from '../../models/models';
           <section>
             <h2>Angaben gemäß § 5 TMG</h2>
             <p>
-              <strong>{{ shopInfo()?.shopName || 'Bike Haus Freiburg' }}</strong
+              <strong>{{ shopInfo()?.shopName || 'Benlirad' }}</strong
               ><br />
               {{ shopInfo()?.strasse }} {{ shopInfo()?.hausnummer }}<br />
               {{ shopInfo()?.plz }} {{ shopInfo()?.stadt }}<br />
@@ -35,10 +35,10 @@ import { PublicShopInfo } from '../../models/models';
           <section>
             <h2>Kontakt</h2>
             <p>
-              E-Mail: {{ shopInfo()?.email || 'bikehausfreiburg@gmail.com'
+              E-Mail: {{ shopInfo()?.email || 'sbenlilahr@gmail.com'
               }}<br />
               Telefon / WhatsApp:
-              {{ shopInfo()?.telefon || '+49 155 6630 0011' }}
+              {{ shopInfo()?.telefon || '+49 1520 4930189' }}
             </p>
           </section>
 
@@ -63,7 +63,7 @@ import { PublicShopInfo } from '../../models/models';
           <section>
             <h2>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
             <p>
-              {{ shopInfo()?.shopName || 'Bike Haus Freiburg' }}<br />
+              {{ shopInfo()?.shopName || 'Benlirad' }}<br />
               {{ shopInfo()?.strasse }} {{ shopInfo()?.hausnummer }}<br />
               {{ shopInfo()?.plz }} {{ shopInfo()?.stadt }}
             </p>
@@ -301,11 +301,11 @@ export class ImpressumComponent implements OnInit {
     this.apiService.getShopInfo().subscribe({
       next: (data) => this.shopInfo.set(data),
     });
-    this.titleService.setTitle('Impressum — Bike Haus Freiburg');
+    this.titleService.setTitle('Impressum — Benlirad');
     this.metaService.updateTag({
       name: 'description',
       content:
-        'Impressum und rechtliche Angaben von Bike Haus Freiburg gemäß § 5 TMG.',
+        'Impressum und rechtliche Angaben von Benlirad gemäß § 5 TMG.',
     });
     this.metaService.updateTag({ name: 'robots', content: 'noindex, follow' });
   }

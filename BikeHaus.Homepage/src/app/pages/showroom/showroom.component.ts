@@ -1259,7 +1259,7 @@ export class ShowroomComponent implements OnInit, OnDestroy {
   // Available categories (dynamically computed from data)
   availableCategories = computed(() => {
     const counts = new Map<string, number>();
-    const hiddenPattern = /kleinanzeigen|freiburg/i;
+    const hiddenPattern = /kleinanzeigen|lahr/i;
     this.allListings().forEach((l) => {
       if (l.category && !hiddenPattern.test(l.category)) {
         counts.set(l.category, (counts.get(l.category) || 0) + 1);
@@ -1417,8 +1417,8 @@ export class ShowroomComponent implements OnInit, OnDestroy {
       ? this.t().accessoriesMetaDescription
       : this.t().showroomMetaDescription;
     const ogUrl = this.isAccessoriesMode()
-      ? 'https://bikehausfreiburg.com/zubehoer'
-      : 'https://bikehausfreiburg.com/showroom';
+      ? 'https://benlirad.de/zubehoer'
+      : 'https://benlirad.de/showroom';
 
     this.titleService.setTitle(metaTitle);
     this.metaService.updateTag({ name: 'description', content: metaDesc });
@@ -1518,7 +1518,7 @@ export class ShowroomComponent implements OnInit, OnDestroy {
       price: bike.preis || undefined,
       priceText: bike.preis ? `${bike.preis} €` : 'VB',
       category: this.mapArtToCategory(bike.art),
-      location: 'Freiburg',
+      location: 'Lahr/Schwarzwald',
       externalUrl: '',
       isActive: true,
       firstScrapedAt: bike.createdAt,
@@ -1544,7 +1544,7 @@ export class ShowroomComponent implements OnInit, OnDestroy {
       item: {
         '@type': 'Product',
         name: listing.title,
-        url: `https://bikehausfreiburg.com/showroom/${listing.id}`,
+        url: `https://benlirad.de/showroom/${listing.id}`,
         image: listing.images?.[0]?.imageUrl || '',
         offers: {
           '@type': 'Offer',
