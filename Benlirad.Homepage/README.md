@@ -1,6 +1,6 @@
 # Benlirad - Public Homepage
 
-Public website for Benlirad, serving the customer-facing storefront at `Benlirad.com`.
+Public website for Benlirad, serving the customer-facing storefront at `benlirad.de`.
 
 ## Tech Stack
 
@@ -68,3 +68,4 @@ src/
 ## Related Repositories
 
 - [Benlirad](https://github.com/YOUR_USERNAME/Benlirad) - API + Admin Panel
+

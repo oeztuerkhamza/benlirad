@@ -1,11 +1,11 @@
 # Robots.txt for Benlirad
-# https://Benlirad.com
+# https://benlirad.de
 
 User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://Benlirad.com/sitemap.xml
+Sitemap: https://benlirad.de/sitemap.xml
 
 # Crawl-delay (optional, be friendly to search engines)
 Crawl-delay: 1
@@ -18,4 +18,5 @@ Disallow: /assets/icons/
 # Allow important assets
 Allow: /assets/logo.svg
 Allow: /assets/og-image.jpg
+
 

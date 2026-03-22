@@ -7,8 +7,8 @@
 
 set -e
 
-DOMAIN="Benlirad.com"
-EMAIL="${1:-info@Benlirad.com}"
+DOMAIN="benlirad.de"
+EMAIL="${1:-info@benlirad.de}"
 
 echo "=== Setting up SSL for Benlirad Freiburg ==="
 echo "Domains: $DOMAIN, admin.$DOMAIN, api.$DOMAIN"
@@ -47,8 +47,9 @@ echo "Certificates are stored in Docker volume 'certbot-etc'"
 echo "Auto-renewal is handled by certbot container"
 echo ""
 echo "Verify SSL:"
-echo "  curl -I https://Benlirad.com"
-echo "  curl -I https://admin.Benlirad.com"
-echo "  curl -I https://api.Benlirad.com"
+echo "  curl -I https://benlirad.de"
+echo "  curl -I https://admin.benlirad.de"
+echo "  curl -I https://api.benlirad.de"
 echo ""
+
 

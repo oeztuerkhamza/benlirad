@@ -12,7 +12,7 @@
 │  └──────────┬──────────────────┬──────────────────┬────┘   │
 │             │                  │                  │         │
 │             ▼                  ▼                  ▼         │
-│   Benlirad.com   admin.xxx.com     api.xxx.com     │
+│   benlirad.de   admin.benlirad.de     api.benlirad.de     │
 │   (Static Homepage)      (Admin Panel)     (Public API)    │
 │         │                      │                  │         │
 │         ▼                      └──────┬──────────┘         │
@@ -64,10 +64,10 @@ cd /opt/Benlirad
 
 Add these A records pointing to your server IP:
 
-- `Benlirad.com` → 152.53.138.135
-- `www.Benlirad.com` → 152.53.138.135
-- `admin.Benlirad.com` → 152.53.138.135
-- `api.Benlirad.com` → 152.53.138.135
+- `benlirad.de` → 152.53.138.135
+- `www.benlirad.de` → 152.53.138.135
+- `admin.benlirad.de` → 152.53.138.135
+- `api.benlirad.de` → 152.53.138.135
 
 ### 4. Initial Start (HTTP only)
 
@@ -222,4 +222,5 @@ docker compose logs Benlirad
 # Restart API
 docker compose restart Benlirad
 ```
+
 

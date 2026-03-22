@@ -35,7 +35,7 @@ jobs:
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
             set -e
-            cd /opt/benlirad
+            cd /opt/Benlirad
             echo "Current server commit: $(git rev-parse --short HEAD || echo unknown)"
             git fetch --prune origin master
             git checkout master
@@ -78,8 +78,8 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
-            mkdir -p /opt/benlirad/homepage-dist
-            find /opt/benlirad/homepage-dist -mindepth 1 -delete
+            mkdir -p /opt/Benlirad/homepage-dist
+            find /opt/Benlirad/homepage-dist -mindepth 1 -delete
 
       - name: Deploy to server
         uses: appleboy/scp-action@v0.1.7
@@ -88,7 +88,7 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           source: 'Benlirad.Homepage/dist/benlirad.homepage/browser/'
-          target: '/opt/benlirad/homepage-dist'
+          target: '/opt/Benlirad/homepage-dist'
           strip_components: 4
           rm: false
 
@@ -99,8 +99,8 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
-            chmod -R 755 /opt/benlirad/homepage-dist
-            find /opt/benlirad/homepage-dist -type f -exec chmod 644 {} \;
+            chmod -R 755 /opt/Benlirad/homepage-dist
+            find /opt/Benlirad/homepage-dist -type f -exec chmod 644 {} \;
             docker restart Benlirad-nginx
             echo "Homepage deployed successfully!"
 
