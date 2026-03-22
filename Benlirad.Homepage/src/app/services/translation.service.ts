@@ -216,10 +216,18 @@ export interface Translations {
   bikeRentalPageTitle: string;
   bikeRentalIntro: string;
   bikeRentalPricesTitle: string;
+  bikeRentalShortTerm: string;
   bikeRentalDay1: string;
+  bikeRentalPopular: string;
+  bikeRentalDay3: string;
   bikeRentalDay7: string;
-  bikeRentalDay8Plus: string;
-  bikeRentalMonth: string;
+  bikeRentalDay7Badge: string;
+  bikeRentalLongTerm: string;
+  bikeRentalDay14: string;
+  bikeRentalDay30: string;
+  bikeRentalDay30Badge: string;
+  bikeRentalExtra: string;
+  bikeRentalDay10Plus: string;
   bikeRentalDepositTitle: string;
   bikeRentalDepositText: string;
   bikeRentalNoteTitle: string;
@@ -589,11 +597,19 @@ const TRANSLATIONS: Record<Language, Translations> = {
     bikeRentalPageTitle: 'Fahrradverleih – Einfach und flexibel',
     bikeRentalIntro:
       'Entdecken Sie Lahr/Schwarzwald bequem mit dem Fahrrad. Mieten Sie bei uns Fahrräder zu günstigen Preisen und ohne Aufwand.',
-    bikeRentalPricesTitle: 'Preise',
-    bikeRentalDay1: '1 Tag: 10 €',
-    bikeRentalDay7: '7 Tage: 50 €',
-    bikeRentalDay8Plus: 'Ab dem 8. Tag: 5 € pro Tag',
-    bikeRentalMonth: '1 Monat: 120 €',
+    bikeRentalPricesTitle: 'Fahrradmiete Preise',
+    bikeRentalShortTerm: '⚡ Kurzzeit',
+    bikeRentalDay1: '1 Tag → 12 €',
+    bikeRentalPopular: '⭐ Beliebt',
+    bikeRentalDay3: '3 Tage → 30 €',
+    bikeRentalDay7: '7 Tage → 55 €',
+    bikeRentalDay7Badge: '⭐ Am beliebtesten',
+    bikeRentalLongTerm: '💼 Langzeit',
+    bikeRentalDay14: '14 Tage → 95 €',
+    bikeRentalDay30: '30 Tage → 160 €',
+    bikeRentalDay30Badge: '💸 Bestes Angebot',
+    bikeRentalExtra: '🧠 Zusatz',
+    bikeRentalDay10Plus: 'Ab 10 Tagen: 6,50 € / Tag',
     bikeRentalDepositTitle: 'Kaution',
     bikeRentalDepositText:
       'Der Kaufpreis des Fahrrads wird vorab als Kaution hinterlegt. Bei Rückgabe wird der Mietpreis abgezogen und der Restbetrag erstattet.',
@@ -997,11 +1013,19 @@ const TRANSLATIONS: Record<Language, Translations> = {
     bikeRentalPageTitle: 'Bike Rental – Simple and Flexible',
     bikeRentalIntro:
       'Discover Lahr/Schwarzwald comfortably by bike. Rent bicycles from us at affordable prices with no hassle.',
-    bikeRentalPricesTitle: 'Prices',
-    bikeRentalDay1: '1 Day: 10 €',
-    bikeRentalDay7: '7 Days: 50 €',
-    bikeRentalDay8Plus: 'From day 8: 5 € per day',
-    bikeRentalMonth: '1 Month: 120 €',
+    bikeRentalPricesTitle: 'Bike Rental Prices',
+    bikeRentalShortTerm: '⚡ Short-term',
+    bikeRentalDay1: '1 Day → 12 €',
+    bikeRentalPopular: '⭐ Popular',
+    bikeRentalDay3: '3 Days → 30 €',
+    bikeRentalDay7: '7 Days → 55 €',
+    bikeRentalDay7Badge: '⭐ Most popular',
+    bikeRentalLongTerm: '💼 Long-term',
+    bikeRentalDay14: '14 Days → 95 €',
+    bikeRentalDay30: '30 Days → 160 €',
+    bikeRentalDay30Badge: '💸 Best deal',
+    bikeRentalExtra: '🧠 Extra',
+    bikeRentalDay10Plus: 'From 10 days: 6.50 € / day',
     bikeRentalDepositTitle: 'Deposit',
     bikeRentalDepositText:
       'The purchase price of the bicycle is deposited as a security deposit in advance. Upon return, the rental fee is deducted and the remaining amount is refunded.',
@@ -1394,11 +1418,19 @@ const TRANSLATIONS: Record<Language, Translations> = {
     bikeRentalPageTitle: 'Location de vélos – Simple et flexible',
     bikeRentalIntro:
       'Découvrez Lahr/Schwarzwald confortablement à vélo. Louez des vélos chez nous à des prix abordables et sans complications.',
-    bikeRentalPricesTitle: 'Tarifs',
-    bikeRentalDay1: '1 Jour : 10 €',
-    bikeRentalDay7: '7 Jours : 50 €',
-    bikeRentalDay8Plus: 'À partir du 8e jour : 5 € par jour',
-    bikeRentalMonth: '1 Mois : 120 €',
+    bikeRentalPricesTitle: 'Tarifs de location de vélos',
+    bikeRentalShortTerm: '⚡ Court terme',
+    bikeRentalDay1: '1 Jour → 12 €',
+    bikeRentalPopular: '⭐ Populaire',
+    bikeRentalDay3: '3 Jours → 30 €',
+    bikeRentalDay7: '7 Jours → 55 €',
+    bikeRentalDay7Badge: '⭐ Le plus populaire',
+    bikeRentalLongTerm: '💼 Long terme',
+    bikeRentalDay14: '14 Jours → 95 €',
+    bikeRentalDay30: '30 Jours → 160 €',
+    bikeRentalDay30Badge: '💸 Meilleure offre',
+    bikeRentalExtra: '🧠 Supplément',
+    bikeRentalDay10Plus: 'À partir de 10 jours : 6,50 € / jour',
     bikeRentalDepositTitle: 'Caution',
     bikeRentalDepositText:
       "Le prix d'achat du vélo est déposé en avance comme caution. Lors du retour, le prix de location est déduit et le montant restant est remboursé.",
@@ -1806,11 +1838,19 @@ const TRANSLATIONS: Record<Language, Translations> = {
     bikeRentalPageTitle: 'Bisiklet Kiralama – Kolay ve Esnek',
     bikeRentalIntro:
       "Lahr/Schwarzwald'u bisikletle keşfedin. Bizden uygun fiyatlı ve kolay bir şekilde bisiklet kiralayabilirsiniz.",
-    bikeRentalPricesTitle: 'Fiyatlar',
-    bikeRentalDay1: '1 Gün: 10 €',
-    bikeRentalDay7: '7 Gün: 50 €',
-    bikeRentalDay8Plus: '8. günden itibaren: günlük 5 €',
-    bikeRentalMonth: '1 Ay: 120 €',
+    bikeRentalPricesTitle: 'Bisiklet Kiralama Fiyatları',
+    bikeRentalShortTerm: '⚡ Kısa Süreli',
+    bikeRentalDay1: '1 Gün → 12 €',
+    bikeRentalPopular: '⭐ Popüler',
+    bikeRentalDay3: '3 Gün → 30 €',
+    bikeRentalDay7: '7 Gün → 55 €',
+    bikeRentalDay7Badge: '⭐ En popüler',
+    bikeRentalLongTerm: '💼 Uzun Süreli',
+    bikeRentalDay14: '14 Gün → 95 €',
+    bikeRentalDay30: '30 Gün → 160 €',
+    bikeRentalDay30Badge: '💸 En iyi fırsat',
+    bikeRentalExtra: '🧠 Ek Bilgi',
+    bikeRentalDay10Plus: '10 günden itibaren: günlük 6,50 €',
     bikeRentalDepositTitle: 'Depozito',
     bikeRentalDepositText:
       'Bisikletin satın alma fiyatı peşin olarak depozito olarak bırakılır. Bisiklet iade edildiğinde kiralama bedeli düşülür ve kalan tutar geri ödenir.',

@@ -43,7 +43,7 @@ import { TranslationService } from '../../services/translation.service';
           </div>
           <div class="intro-visual">
             <div class="visual-card">
-              <div class="visual-price">10€</div>
+              <div class="visual-price">12€</div>
               <div class="visual-content">
                 <p class="visual-tagline">{{ t().bikeRentalDay1 }}</p>
               </div>
@@ -54,85 +54,56 @@ import { TranslationService } from '../../services/translation.service';
         <!-- Prices Section -->
         <section class="prices-section">
           <div class="section-header">
-            <span class="section-label">{{ t().bikeRentalPricesTitle }}</span>
+            <span class="section-label">🚲 {{ t().bikeRentalPricesTitle }}</span>
           </div>
-          <div class="prices-grid">
-            <div class="price-card">
-              <div class="price-icon">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
+
+          <!-- Short-term -->
+          <div class="price-category">
+            <h3 class="category-title">{{ t().bikeRentalShortTerm }}</h3>
+            <div class="prices-grid">
+              <div class="price-card">
+                <span class="price-duration">1</span>
+                <span class="price-amount">12 €</span>
               </div>
-              <span class="price-duration">1</span>
-              <span class="price-amount">10 €</span>
             </div>
-            <div class="price-card featured">
-              <div class="price-icon">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
+          </div>
+
+          <!-- Popular -->
+          <div class="price-category">
+            <h3 class="category-title">{{ t().bikeRentalPopular }}</h3>
+            <div class="prices-grid">
+              <div class="price-card">
+                <span class="price-duration">3</span>
+                <span class="price-amount">30 €</span>
               </div>
-              <span class="price-duration">7</span>
-              <span class="price-amount">50 €</span>
-            </div>
-            <div class="price-card">
-              <div class="price-icon">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
+              <div class="price-card featured">
+                <div class="price-badge">{{ t().bikeRentalDay7Badge }}</div>
+                <span class="price-duration">7</span>
+                <span class="price-amount">55 €</span>
               </div>
-              <span class="price-duration">8+</span>
-              <span class="price-amount">5 € / Tag</span>
             </div>
-            <div class="price-card">
-              <div class="price-icon">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
+          </div>
+
+          <!-- Long-term -->
+          <div class="price-category">
+            <h3 class="category-title">{{ t().bikeRentalLongTerm }}</h3>
+            <div class="prices-grid">
+              <div class="price-card">
+                <span class="price-duration">14</span>
+                <span class="price-amount">95 €</span>
               </div>
-              <span class="price-duration">30</span>
-              <span class="price-amount">120 €</span>
+              <div class="price-card featured">
+                <div class="price-badge">{{ t().bikeRentalDay30Badge }}</div>
+                <span class="price-duration">30</span>
+                <span class="price-amount">160 €</span>
+              </div>
             </div>
+          </div>
+
+          <!-- Extra info -->
+          <div class="price-extra">
+            <span class="extra-label">{{ t().bikeRentalExtra }}</span>
+            <span class="extra-text">{{ t().bikeRentalDay10Plus }}</span>
           </div>
         </section>
 
@@ -417,20 +388,32 @@ import { TranslationService } from '../../services/translation.service';
 
       .section-label {
         display: block;
-        font-size: 0.75rem;
+        font-size: 0.85rem;
         font-weight: 700;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
+        letter-spacing: 0.1em;
         color: var(--color-accent);
+      }
+
+      .price-category {
+        margin-bottom: 1.5rem;
+      }
+
+      .category-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--color-text-secondary);
+        margin-bottom: 0.75rem;
+        padding-left: 0.25rem;
       }
 
       .prices-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
         gap: 1.25rem;
       }
 
       .price-card {
+        position: relative;
         background: var(--color-surface);
         border: 1px solid var(--color-border);
         border-radius: 16px;
@@ -455,16 +438,19 @@ import { TranslationService } from '../../services/translation.service';
         );
       }
 
-      .price-icon {
-        width: 44px;
-        height: 44px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 10px;
-        background: rgba(255, 87, 34, 0.1);
-        color: var(--color-accent);
-        margin: 0 auto 1rem;
+      .price-badge {
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--color-accent);
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 0.2rem 0.6rem;
+        border-radius: 50px;
+        white-space: nowrap;
+        letter-spacing: 0.02em;
       }
 
       .price-duration {
@@ -485,6 +471,30 @@ import { TranslationService } from '../../services/translation.service';
         font-size: 0.9rem;
         font-weight: 600;
         color: var(--color-text-secondary);
+      }
+
+      .price-extra {
+        margin-top: 1rem;
+        padding: 1rem 1.25rem;
+        background: rgba(255, 87, 34, 0.06);
+        border: 1px dashed var(--color-accent);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .extra-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--color-accent);
+        white-space: nowrap;
+      }
+
+      .extra-text {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--color-text);
       }
 
       /* ── Info Cards ── */
@@ -763,7 +773,7 @@ export class FahrradverleihComponent implements OnInit {
     this.metaService.updateTag({
       name: 'description',
       content:
-        'Fahrradverleih bei Benlirad. Mieten Sie Fahrräder zu günstigen Preisen — ab 10 € pro Tag.',
+        'Fahrradverleih bei Benlirad. Mieten Sie Fahrräder zu günstigen Preisen — ab 12 € pro Tag.',
     });
   }
 
