@@ -62,5 +62,3 @@ jobs:
             find /opt/Benlirad/homepage-dist -type f -exec chmod 644 {} \;
             docker restart benlirad-nginx
             echo "Homepage deployed successfully!"
-
-

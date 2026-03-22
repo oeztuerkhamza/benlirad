@@ -34,8 +34,8 @@
 
 ## Repositories
 
-| Repository                  | Content                            | CI/CD Trigger  |
-| --------------------------- | ---------------------------------- | -------------- |
+| Repository          | Content                            | CI/CD Trigger  |
+| ------------------- | ---------------------------------- | -------------- |
 | `Benlirad`          | API + Admin Panel + Deploy configs | Push to `main` |
 | `Benlirad-homepage` | Public Homepage (Angular)          | Push to `main` |
 
@@ -222,5 +222,3 @@ docker compose logs benlirad
 # Restart API
 docker compose restart benlirad
 ```
-
-
