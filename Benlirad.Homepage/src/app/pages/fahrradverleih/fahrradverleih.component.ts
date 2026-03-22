@@ -54,7 +54,9 @@ import { TranslationService } from '../../services/translation.service';
         <!-- Prices Section -->
         <section class="prices-section">
           <div class="section-header">
-            <span class="section-label">🚲 {{ t().bikeRentalPricesTitle }}</span>
+            <span class="section-label"
+              >🚲 {{ t().bikeRentalPricesTitle }}</span
+            >
           </div>
 
           <!-- Short-term -->

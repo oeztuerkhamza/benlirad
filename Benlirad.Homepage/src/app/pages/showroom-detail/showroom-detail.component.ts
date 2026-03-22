@@ -865,7 +865,7 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
 
     const t = this.t();
     const priceText = listing.price ? ` - ${listing.price}€` : '';
-     const listingUrl = `https://benlirad.de/showroom/${listing.id}`;
+    const listingUrl = `https://benlirad.de/showroom/${listing.id}`;
     const baseText = `${listingUrl}\n\n${t.whatsappInterested}\n${listing.title}${priceText}\n\n`;
     const userMsg = this.userWhatsappMessage.trim();
     const fullText =
@@ -986,10 +986,10 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
         property: 'og:description',
         content: desc,
       });
-       this.metaService.updateTag({
-         property: 'og:url',
-         content: `https://benlirad.de/showroom/${id}`,
-       });
+      this.metaService.updateTag({
+        property: 'og:url',
+        content: `https://benlirad.de/showroom/${id}`,
+      });
       if (data.images?.length) {
         this.metaService.updateTag({
           property: 'og:image',
@@ -1009,11 +1009,11 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'Product',
-       '@id': `https://benlirad.de/showroom/${id}#product`,
+      '@id': `https://benlirad.de/showroom/${id}#product`,
       name: data.title,
       description: data.description || data.title,
       image: data.images?.map((img) => img.imageUrl) || [],
-       url: `https://benlirad.de/showroom/${id}`,
+      url: `https://benlirad.de/showroom/${id}`,
       brand: {
         '@type': 'Brand',
         name: 'Benlirad',
@@ -1021,11 +1021,11 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
       seller: {
         '@type': 'LocalBusiness',
         name: 'Benlirad',
-         url: 'https://benlirad.de',
+        url: 'https://benlirad.de',
       },
       offers: {
         '@type': 'Offer',
-         url: `https://benlirad.de/showroom/${id}`,
+        url: `https://benlirad.de/showroom/${id}`,
         priceCurrency: 'EUR',
         price: data.price || 0,
         priceValidUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
@@ -1083,4 +1083,3 @@ export class ShowroomDetailComponent implements OnInit, OnDestroy {
     img.style.display = 'none';
   }
 }
-

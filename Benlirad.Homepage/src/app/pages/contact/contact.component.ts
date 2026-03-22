@@ -118,9 +118,7 @@ import { PublicShopInfo } from '../../models/models';
             <div class="card-content">
               <h3>{{ t().address }}</h3>
               <p>Friedrichstraße 27</p>
-              <p class="sub">
-                77933 Lahr/Schwarzwald
-              </p>
+              <p class="sub">77933 Lahr/Schwarzwald</p>
             </div>
             <svg
               class="card-arrow"

@@ -1158,8 +1158,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     showroomMetaDescription:
       'Discover over 100 new and used bikes in our showroom. City, trekking, mountain, e-bike, kids bikes — fairly priced, inspected, immediately available.',
 
-    detailMetaDescSuffix:
-      'View now at Benlirad in 77933 Lahr/Schwarzwald.',
+    detailMetaDescSuffix: 'View now at Benlirad in 77933 Lahr/Schwarzwald.',
     bikeFallbackCategory: 'Bicycle',
 
     legalLabel: 'Legal',
@@ -1971,8 +1970,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
 
     // Contact extended
     contactWhatsappHint: 'Doğrudan yaz',
-    contactMetaTitle:
-      'İletişim — Benlirad | Adres & Çalışma Saatleri',
+    contactMetaTitle: 'İletişim — Benlirad | Adres & Çalışma Saatleri',
     contactMetaDescription:
       "Benlirad ile iletişime geçin. Adres, çalışma saatleri, WhatsApp, telefon. 77933 Lahr/Schwarzwald'da bizi ziyaret edin.",
 
@@ -2105,4 +2103,3 @@ export class TranslationService {
     return 'de';
   }
 }
-

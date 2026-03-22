@@ -1265,13 +1265,13 @@ public class PdfService : IPdfService
             {
                 // Fix percentage-based width/height that QuestPDF can't resolve
                 var fixedSvg = System.Text.RegularExpressions.Regex.Replace(
-                    logoText, 
-                    @"(<svg[^>]*)\s+width\s*=\s*""[\d.]+%""", 
+                    logoText,
+                    @"(<svg[^>]*)\s+width\s*=\s*""[\d.]+%""",
                     "$1",
                     System.Text.RegularExpressions.RegexOptions.IgnoreCase);
                 fixedSvg = System.Text.RegularExpressions.Regex.Replace(
-                    fixedSvg, 
-                    @"(<svg[^>]*)\s+height\s*=\s*""[\d.]+%""", 
+                    fixedSvg,
+                    @"(<svg[^>]*)\s+height\s*=\s*""[\d.]+%""",
                     "$1",
                     System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 

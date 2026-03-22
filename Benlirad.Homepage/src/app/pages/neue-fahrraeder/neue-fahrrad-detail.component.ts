@@ -151,14 +151,29 @@ import { environment } from '../../../environments/environment';
                 class="price-card"
                 *ngIf="bike()!.preisText || bike()!.preis"
               >
-                <ng-container *ngIf="bike()!.angebot && bike()!.angebot! > 0; else normalDetailPrice">
-                  <span class="price-old">{{ bike()!.preis | number: '1.0-0' }} €</span>
-                  <span class="price-value price-sale">{{ bike()!.preis - bike()!.angebot! | number: '1.0-0' }} €</span>
-                  <span class="price-save">Sie sparen {{ bike()!.angebot | number: '1.0-0' }} €</span>
+                <ng-container
+                  *ngIf="
+                    bike()!.angebot && bike()!.angebot! > 0;
+                    else normalDetailPrice
+                  "
+                >
+                  <span class="price-old"
+                    >{{ bike()!.preis | number: '1.0-0' }} €</span
+                  >
+                  <span class="price-value price-sale"
+                    >{{
+                      bike()!.preis - bike()!.angebot! | number: '1.0-0'
+                    }}
+                    €</span
+                  >
+                  <span class="price-save"
+                    >Sie sparen {{ bike()!.angebot | number: '1.0-0' }} €</span
+                  >
                 </ng-container>
                 <ng-template #normalDetailPrice>
                   <span class="price-value">{{
-                    bike()!.preisText || (bike()!.preis | number: '1.0-0') + ' €'
+                    bike()!.preisText ||
+                      (bike()!.preis | number: '1.0-0') + ' €'
                   }}</span>
                 </ng-template>
               </div>
