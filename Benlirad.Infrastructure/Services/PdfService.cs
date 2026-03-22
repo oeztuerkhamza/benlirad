@@ -1263,8 +1263,20 @@ public class PdfService : IPdfService
             if (logoText.TrimStart().StartsWith("<svg", StringComparison.OrdinalIgnoreCase) ||
                 logoText.TrimStart().StartsWith("<?xml", StringComparison.OrdinalIgnoreCase))
             {
-                var svgImage = SvgImage.FromText(logoText);
-                logoCol.Item().Height(84).Svg(svgImage);
+                // Fix percentage-based width/height that QuestPDF can't resolve
+                var fixedSvg = System.Text.RegularExpressions.Regex.Replace(
+                    logoText, 
+                    @"(<svg[^>]*)\s+width\s*=\s*""[\d.]+%""", 
+                    "$1",
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                fixedSvg = System.Text.RegularExpressions.Regex.Replace(
+                    fixedSvg, 
+                    @"(<svg[^>]*)\s+height\s*=\s*""[\d.]+%""", 
+                    "$1",
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+                var svgImage = SvgImage.FromText(fixedSvg);
+                logoCol.Item().Width(84).Height(84).Svg(svgImage);
             }
             else
             {
