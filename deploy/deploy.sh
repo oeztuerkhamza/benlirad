@@ -35,7 +35,7 @@ echo ">> Running health checks..."
 if curl -sf http://localhost:5000/api/settings > /dev/null 2>&1; then
     echo "   ✓ API is running!"
 else
-    echo "   ✗ API health check failed. Check logs: docker compose logs Benlirad"
+    echo "   ✗ API health check failed. Check logs: docker compose logs benlirad"
 fi
 
 # Public API check

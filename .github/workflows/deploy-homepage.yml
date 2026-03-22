@@ -60,7 +60,7 @@ jobs:
           script: |
             chmod -R 755 /opt/Benlirad/homepage-dist
             find /opt/Benlirad/homepage-dist -type f -exec chmod 644 {} \;
-            docker restart Benlirad-nginx
+            docker restart benlirad-nginx
             echo "Homepage deployed successfully!"
 
 

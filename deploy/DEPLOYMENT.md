@@ -160,7 +160,7 @@ cat ~/.ssh/github-deploy
 docker compose logs -f
 
 # View specific service logs
-docker compose logs -f Benlirad
+docker compose logs -f benlirad
 docker compose logs -f nginx
 
 # Restart all services
@@ -179,10 +179,10 @@ docker system df
 docker image prune -f
 
 # Access SQLite database
-docker exec -it Benlirad-app sqlite3 /app/data/Benlirad.db
+docker exec -it benlirad-app sqlite3 /app/data/Benlirad.db
 
 # Backup database
-docker cp Benlirad-app:/app/data/Benlirad.db ./backup.db
+docker cp benlirad-app:/app/data/Benlirad.db ./backup.db
 ```
 
 ---
@@ -217,10 +217,10 @@ docker compose logs nginx | grep error
 docker compose ps
 
 # Check API logs
-docker compose logs Benlirad
+docker compose logs benlirad
 
 # Restart API
-docker compose restart Benlirad
+docker compose restart benlirad
 ```
 
 

@@ -49,7 +49,7 @@ Push to `main` branch triggers:
 ```bash
 npm run build -- --configuration production
 scp -r dist/benlirad.homepage/browser/* root@YOUR_SERVER:/opt/Benlirad/homepage-dist/
-ssh root@YOUR_SERVER "docker exec Benlirad-nginx nginx -s reload"
+ssh root@YOUR_SERVER "docker exec benlirad-nginx nginx -s reload"
 ```
 
 ## Project Structure

@@ -1,24 +1,24 @@
 services:
-  Benlirad:
+  benlirad:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: Benlirad-app
+    container_name: benlirad-app
     restart: unless-stopped
     ports:
       - '5000:5000'
     volumes:
-      - Benlirad-data:/app/data
+      - benlirad-data:/app/data
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       - Jwt__Key=${JWT_SECRET_KEY:-BenliradProductionKey2024SuperSecret!@#}
       - PLAYWRIGHT_BROWSERS_PATH=/app/.playwright
     networks:
-      - Benlirad-network
+      - benlirad-network
 
   nginx:
     image: nginx:alpine
-    container_name: Benlirad-nginx
+    container_name: benlirad-nginx
     restart: unless-stopped
     ports:
       - '80:80'
@@ -30,14 +30,14 @@ services:
       - certbot-var:/var/lib/letsencrypt
       - ./homepage-dist:/usr/share/nginx/html/homepage:ro
     depends_on:
-      - Benlirad
+      - benlirad
     networks:
-      - Benlirad-network
+      - benlirad-network
 
   # Certbot for Let's Encrypt SSL
   certbot:
     image: certbot/certbot
-    container_name: Benlirad-certbot
+    container_name: benlirad-certbot
     volumes:
       - certbot-etc:/etc/letsencrypt
       - certbot-var:/var/lib/letsencrypt
@@ -46,7 +46,7 @@ services:
     entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
 
 volumes:
-  Benlirad-data:
+  benlirad-data:
     driver: local
   certbot-etc:
     driver: local
@@ -54,6 +54,6 @@ volumes:
     driver: local
 
 networks:
-  Benlirad-network:
+  benlirad-network:
     driver: bridge
 

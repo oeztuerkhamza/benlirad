@@ -41,8 +41,8 @@ jobs:
             git checkout master
             git reset --hard origin/master
             echo "Deploying commit: $(git rev-parse --short HEAD)"
-            docker compose build --pull Benlirad
-            docker compose up -d --force-recreate Benlirad nginx
+            docker compose build --pull benlirad
+            docker compose up -d --force-recreate benlirad nginx
             docker compose ps
             docker image prune -f
             echo "Deploy complete!"
@@ -101,7 +101,7 @@ jobs:
           script: |
             chmod -R 755 /opt/Benlirad/homepage-dist
             find /opt/Benlirad/homepage-dist -type f -exec chmod 644 {} \;
-            docker restart Benlirad-nginx
+            docker restart benlirad-nginx
             echo "Homepage deployed successfully!"
 
   healthcheck:
