@@ -48,7 +48,7 @@ import { DialogComponent } from './components/dialog/dialog.component';
           </div>
           <div class="brand-info">
             <span class="brand-name">Benlirad</span>
-            <span class="brand-sub">Freiburg</span>
+            <span class="brand-sub">Lahr</span>
           </div>
         </div>
 
@@ -972,4 +972,3 @@ export class AppComponent implements OnInit {
     this.authService.logout();
   }
 }
-
