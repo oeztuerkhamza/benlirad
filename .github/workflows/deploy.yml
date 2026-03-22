@@ -36,6 +36,12 @@ jobs:
           script: |
             set -e
             cd /opt/Benlirad
+            if [ -f /root/.ssh/server-deploy ]; then
+              export GIT_SSH_COMMAND='ssh -i /root/.ssh/server-deploy -o IdentitiesOnly=yes'
+            else
+              echo "Missing deploy key at /root/.ssh/server-deploy"
+              exit 1
+            fi
             echo "Current server commit: $(git rev-parse --short HEAD || echo unknown)"
             git fetch --prune origin master
             git checkout master
