@@ -27,7 +27,7 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
         <h1>{{ t.bicycles }}</h1>
         <div class="header-actions">
           <button class="btn btn-outline" (click)="exportExcel()">
-            ?? {{ t.excelExport }}
+            ğŸ“¥ {{ t.excelExport }}
           </button>
           <a routerLink="/purchases/new" class="btn btn-primary"
             >+ {{ t.newPurchase }}</a
@@ -48,7 +48,20 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
           [class.active]="showFilters"
           (click)="showFilters = !showFilters"
         >
-          ?? {{ t.filters }}
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <polygon
+              points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"
+            ></polygon>
+          </svg>
+          {{ t.filters }}
           <span class="filter-badge" *ngIf="activeFilterCount > 0">{{
             activeFilterCount
           }}</span>
@@ -58,7 +71,7 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
           class="btn btn-outline btn-clear"
           (click)="clearFilters()"
         >
-          ? {{ t.clearFilters }}
+          âœ• {{ t.clearFilters }}
         </button>
       </div>
 
@@ -146,10 +159,10 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
               <td>{{ b.marke }}</td>
               <td>{{ b.modell }}</td>
               <td class="mono" style="text-transform: uppercase">
-                {{ b.rahmennummer || '–' }}
+                {{ b.rahmennummer || 'ï¿½' }}
               </td>
-              <td>{{ b.reifengroesse ? b.reifengroesse + '"' : '–' }}</td>
-              <td>{{ b.fahrradtyp || '–' }}</td>
+              <td>{{ b.reifengroesse ? b.reifengroesse + '"' : 'ï¿½' }}</td>
+              <td>{{ b.fahrradtyp || 'ï¿½' }}</td>
               <td>
                 <span
                   class="badge"
@@ -166,30 +179,30 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
                   class="publish-icon"
                   *ngIf="b.isPublishedOnWebsite"
                   title="Website"
-                  >??</span
+                  >ğŸŒ</span
                 >
                 <span
                   class="publish-icon"
                   *ngIf="b.isPublishedOnKleinanzeigen"
                   title="Kleinanzeigen"
-                  >??</span
+                  >ğŸ“¢</span
                 >
                 <span
                   class="publish-icon ka-nr"
                   *ngIf="b.kleinanzeigenAnzeigeNr"
                   [title]="'KA: ' + b.kleinanzeigenAnzeigeNr"
-                  >??</span
+                  >#ï¸âƒ£</span
                 >
               </td>
               <td class="actions-cell">
-                <span class="action-icon">?</span>
+                <span class="action-icon">â‹®</span>
                 <div
                   *ngIf="activeMenuId === b.id"
                   class="popup-menu"
                   (click)="$event.stopPropagation()"
                 >
                   <button class="popup-item" (click)="goToDetail(b)">
-                    <span class="popup-icon">??</span>
+                    <span class="popup-icon">ğŸ‘ï¸</span>
                     {{ t.details }}
                   </button>
                   <button
@@ -197,7 +210,7 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
                     class="popup-item popup-item-primary"
                     (click)="goToSale(b)"
                   >
-                    <span class="popup-icon">??</span>
+                    <span class="popup-icon">ğŸ’°</span>
                     {{ t.sell }}
                   </button>
                   <!-- <button
@@ -221,15 +234,15 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
                     class="popup-item popup-item-danger"
                     (click)="deleteKleinanzeigenAd(b)"
                   >
-                    <span class="popup-icon">???</span>
-                    KA-Anzeige löschen
+                    <span class="popup-icon">ğŸ—‘ï¸</span>
+                    KA-Anzeige lï¿½schen
                   </button>
                   <div class="popup-divider"></div>
                   <button
                     class="popup-item popup-item-danger"
                     (click)="deleteBicycle(b)"
                   >
-                    <span class="popup-icon">???</span>
+                    <span class="popup-icon">ğŸ—‘ï¸</span>
                     {{ t.delete }}
                   </button>
                 </div>
@@ -821,7 +834,7 @@ export class BicycleListComponent implements OnInit, OnDestroy {
       { key: 'modell', header: 'Modell' },
       { key: 'rahmennummer', header: 'Rahmennummer' },
       { key: 'farbe', header: 'Farbe' },
-      { key: 'reifengroesse', header: 'Reifengröße' },
+      { key: 'reifengroesse', header: 'Reifengrï¿½ï¿½e' },
       { key: 'fahrradtyp', header: 'Fahrradtyp' },
       { key: 'zustand', header: 'Zustand' },
       { key: 'status', header: 'Status' },
@@ -854,8 +867,8 @@ export class BicycleListComponent implements OnInit, OnDestroy {
     if (!b.kleinanzeigenAnzeigeNr) return;
     this.dialogService
       .danger(
-        'KA-Anzeige löschen',
-        `Anzeige ${b.kleinanzeigenAnzeigeNr} auf Kleinanzeigen löschen?`,
+        'KA-Anzeige lï¿½schen',
+        `Anzeige ${b.kleinanzeigenAnzeigeNr} auf Kleinanzeigen lï¿½schen?`,
       )
       .then((confirmed) => {
         if (confirmed) {
@@ -876,7 +889,7 @@ export class BicycleListComponent implements OnInit, OnDestroy {
                 this.bicycleService.togglePublishKleinanzeigen(b.id).subscribe({
                   next: () => {
                     this.notificationService.success(
-                      'KA-Anzeige gelöscht & Veröffentlichung aufgehoben',
+                      'KA-Anzeige gelï¿½scht & Verï¿½ffentlichung aufgehoben',
                     );
                     this.load();
                   },
@@ -896,4 +909,3 @@ export class BicycleListComponent implements OnInit, OnDestroy {
       });
   }
 }
-
