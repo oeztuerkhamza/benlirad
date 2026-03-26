@@ -736,10 +736,6 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Property<decimal>("Kaution")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<string>("KautionInWorten")
-                        .HasMaxLength(200)
-                        .HasColumnType("TEXT");
-
                     b.Property<bool>("KautionZurueckgegeben")
                         .HasColumnType("INTEGER");
 
@@ -752,6 +748,9 @@ namespace BikeHaus.Infrastructure.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("TEXT");
 
+                    b.Property<decimal>("Rabatt")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<DateTime>("StartDatum")
                         .HasColumnType("TEXT");
 
@@ -760,6 +759,9 @@ namespace BikeHaus.Infrastructure.Migrations
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("Zahlungsart")
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("ZustandBeiUebergabe")
                         .HasColumnType("INTEGER");
