@@ -1,5 +1,6 @@
 using Benlirad.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using System.Text;
 
 namespace Benlirad.API.Controllers;
 
@@ -228,6 +229,81 @@ public class PublicController : ControllerBase
     {
         var categories = await _homepageAccessoryService.GetCategoriesAsync();
         return Ok(categories);
+    }
+
+    /// <summary>
+    /// Dynamic sitemap with all product detail URLs for SEO.
+    /// </summary>
+    [HttpGet("sitemap-products.xml")]
+    [Produces("application/xml")]
+    public async Task<IActionResult> GetProductSitemap()
+    {
+        var baseUrl = "https://benlirad.de";
+        var now = DateTime.UtcNow.ToString("yyyy-MM-dd");
+        var langs = new[] { "de", "en", "fr", "tr" };
+
+        var sb = new StringBuilder();
+        sb.AppendLine("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+        sb.AppendLine("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"");
+        sb.AppendLine("        xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">");
+
+        var usedBikes = await _bicycleService.GetPublishedOnWebsiteAsync();
+        foreach (var bike in usedBikes)
+        {
+            foreach (var lang in langs)
+            {
+                sb.AppendLine("  <url>");
+                sb.AppendLine($"    <loc>{baseUrl}/{lang}/showroom/{bike.Id}</loc>");
+                foreach (var altLang in langs)
+                {
+                    sb.AppendLine($"    <xhtml:link rel=\"alternate\" hreflang=\"{altLang}\" href=\"{baseUrl}/{altLang}/showroom/{bike.Id}\"/>");
+                }
+                sb.AppendLine($"    <lastmod>{now}</lastmod>");
+                sb.AppendLine("    <changefreq>weekly</changefreq>");
+                sb.AppendLine("    <priority>0.8</priority>");
+                sb.AppendLine("  </url>");
+            }
+        }
+
+        var newBikes = await _neueFahrradService.GetAllActiveAsync();
+        foreach (var bike in newBikes)
+        {
+            foreach (var lang in langs)
+            {
+                sb.AppendLine("  <url>");
+                sb.AppendLine($"    <loc>{baseUrl}/{lang}/neue-fahrraeder/{bike.Id}</loc>");
+                foreach (var altLang in langs)
+                {
+                    sb.AppendLine($"    <xhtml:link rel=\"alternate\" hreflang=\"{altLang}\" href=\"{baseUrl}/{altLang}/neue-fahrraeder/{bike.Id}\"/>");
+                }
+                sb.AppendLine($"    <lastmod>{now}</lastmod>");
+                sb.AppendLine("    <changefreq>weekly</changefreq>");
+                sb.AppendLine("    <priority>0.75</priority>");
+                sb.AppendLine("  </url>");
+            }
+        }
+
+        var accessories = await _homepageAccessoryService.GetAllActiveAsync();
+        foreach (var accessory in accessories)
+        {
+            foreach (var lang in langs)
+            {
+                sb.AppendLine("  <url>");
+                sb.AppendLine($"    <loc>{baseUrl}/{lang}/zubehoer/{accessory.Id}</loc>");
+                foreach (var altLang in langs)
+                {
+                    sb.AppendLine($"    <xhtml:link rel=\"alternate\" hreflang=\"{altLang}\" href=\"{baseUrl}/{altLang}/zubehoer/{accessory.Id}\"/>");
+                }
+                sb.AppendLine($"    <lastmod>{now}</lastmod>");
+                sb.AppendLine("    <changefreq>weekly</changefreq>");
+                sb.AppendLine("    <priority>0.65</priority>");
+                sb.AppendLine("  </url>");
+            }
+        }
+
+        sb.AppendLine("</urlset>");
+
+        return Content(sb.ToString(), "application/xml; charset=utf-8");
     }
 
     /// <summary>

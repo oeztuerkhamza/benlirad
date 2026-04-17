@@ -10,7 +10,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { BicycleService } from '../../services/bicycle.service';
-import { ExcelExportService } from '../../services/excel-export.service';
 import { TranslationService } from '../../services/translation.service';
 import { NotificationService } from '../../services/notification.service';
 import { DialogService } from '../../services/dialog.service';
@@ -26,9 +25,6 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
       <div class="page-header">
         <h1>{{ t.bicycles }}</h1>
         <div class="header-actions">
-          <button class="btn btn-outline" (click)="exportExcel()">
-            📥 {{ t.excelExport }}
-          </button>
           <a routerLink="/purchases/new" class="btn btn-primary"
             >+ {{ t.newPurchase }}</a
           >
@@ -632,7 +628,6 @@ export class BicycleListComponent implements OnInit, OnDestroy {
     private bicycleService: BicycleService,
     private router: Router,
     private elementRef: ElementRef,
-    private excelExportService: ExcelExportService,
   ) {}
 
   @HostListener('document:click', ['$event'])
@@ -825,20 +820,6 @@ export class BicycleListComponent implements OnInit, OnDestroy {
         this.notificationService.error(this.t.saveChangesError);
       },
     });
-  }
-
-  exportExcel() {
-    const data = this.paginatedResult?.items || [];
-    this.excelExportService.exportToExcel(data, 'Fahrraeder', [
-      { key: 'marke', header: 'Marke' },
-      { key: 'modell', header: 'Modell' },
-      { key: 'rahmennummer', header: 'Rahmennummer' },
-      { key: 'farbe', header: 'Farbe' },
-      { key: 'reifengroesse', header: 'Reifengr��e' },
-      { key: 'fahrradtyp', header: 'Fahrradtyp' },
-      { key: 'zustand', header: 'Zustand' },
-      { key: 'status', header: 'Status' },
-    ]);
   }
 
   deleteBicycle(b: Bicycle) {

@@ -4,6 +4,7 @@ public enum PaymentMethod
 {
     Bar,       // Cash
     PayPal,
-    Karte // Card
+    Karte, // Card
+    Überweisung // Bank transfer
 }
 

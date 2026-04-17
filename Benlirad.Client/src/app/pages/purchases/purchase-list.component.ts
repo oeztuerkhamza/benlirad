@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { PurchaseService } from '../../services/purchase.service';
-import { ExcelExportService } from '../../services/excel-export.service';
 import { TranslationService } from '../../services/translation.service';
 import { NotificationService } from '../../services/notification.service';
 import { DialogService } from '../../services/dialog.service';
@@ -32,9 +31,6 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
           >
             ⚠️ {{ t.missingPurchases }} ({{ missingCount }})
           </a>
-          <button class="btn btn-outline" (click)="exportExcel()">
-            📥 {{ t.excelExport }}
-          </button>
           <a routerLink="/purchases/new" class="btn btn-primary"
             >+ {{ t.newPurchase }}</a
           >
@@ -78,6 +74,7 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
             <option value="Bar">{{ t.cash }}</option>
             <option value="Karte">{{ t.bankTransfer }}</option>
             <option value="PayPal">{{ t.paypal }}</option>
+            <option value="Überweisung">{{ t.wireTransfer }}</option>
           </select>
         </div>
         <div class="filter-item">
@@ -132,11 +129,14 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
             <tr
               *ngFor="let p of paginatedResult?.items"
               class="clickable-row"
+              [class.row-with-sale]="p.hasSale"
               (click)="toggleMenu($event, p)"
             >
               <td class="mono">{{ p.belegNummer }}</td>
               <td>{{ p.bikeInfo }}</td>
-              <td class="mono" style="text-transform: uppercase">{{ p.rahmennummer || '–' }}</td>
+              <td class="mono" style="text-transform: uppercase">
+                {{ p.rahmennummer || '–' }}
+              </td>
               <td>{{ p.sellerName }}</td>
               <td>{{ p.preis | number: '1.2-2' }} €</td>
               <td>{{ p.kaufdatum | date: 'dd.MM.yyyy' }}</td>
@@ -347,10 +347,13 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
         border: 1px solid var(--border-light);
         padding: 0;
         box-shadow: var(--shadow-sm);
-        overflow: visible;
+        overflow-x: auto;
+        overflow-y: visible;
+        -webkit-overflow-scrolling: touch;
       }
       table {
         width: 100%;
+        min-width: 700px;
         border-collapse: collapse;
       }
       th {
@@ -391,6 +394,12 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
       }
       .clickable-row:hover td {
         background: var(--table-hover, #f1f5f9);
+      }
+      .row-with-sale td {
+        background: rgba(236, 72, 153, 0.22);
+      }
+      .row-with-sale:hover td {
+        background: rgba(236, 72, 153, 0.32);
       }
       .actions-cell {
         position: relative;
@@ -474,6 +483,10 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
         background: var(--accent-warning-light, rgba(245, 158, 11, 0.08));
         color: var(--accent-warning, #f59e0b);
       }
+      .badge-Überweisung {
+        background: rgba(139, 92, 246, 0.08);
+        color: #8b5cf6;
+      }
       .planned-price {
         color: var(--accent-primary);
         font-weight: 600;
@@ -496,7 +509,6 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
 })
 export class PurchaseListComponent implements OnInit {
   private purchaseService = inject(PurchaseService);
-  private excelExportService = inject(ExcelExportService);
   private translationService = inject(TranslationService);
   private notificationService = inject(NotificationService);
   private dialogService = inject(DialogService);
@@ -597,6 +609,8 @@ export class PurchaseListComponent implements OnInit {
         return this.t.bankTransfer;
       case 'PayPal':
         return this.t.paypal;
+      case 'Überweisung':
+        return this.t.wireTransfer;
       default:
         return method;
     }
@@ -647,22 +661,6 @@ export class PurchaseListComponent implements OnInit {
   goToEdit(p: PurchaseList) {
     this.closeMenu();
     this.router.navigate(['/purchases/edit', p.id]);
-  }
-
-  exportExcel() {
-    this.excelExportService.exportToExcel(
-      this.paginatedResult?.items || [],
-      this.t.purchases,
-      [
-        { key: 'belegNummer', header: this.t.receiptNo },
-        { key: 'bikeInfo', header: this.t.bicycle },
-        { key: 'sellerName', header: this.t.seller },
-        { key: 'preis', header: `${this.t.price} (€)` },
-        { key: 'verkaufspreisVorschlag', header: `${this.t.sellingPrice} (€)` },
-        { key: 'zahlungsart', header: this.t.paymentMethod },
-        { key: 'kaufdatum', header: this.t.date },
-      ],
-    );
   }
 
   deletePurchase(p: PurchaseList) {

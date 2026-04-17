@@ -1,6 +1,7 @@
 using System.Linq.Expressions;
 using System.Text.RegularExpressions;
 using Benlirad.Domain.Entities;
+using Benlirad.Domain.Enums;
 using Benlirad.Domain.Interfaces;
 using Benlirad.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -124,6 +125,7 @@ public class SaleRepository : Repository<Sale>, ISaleRepository
             .Where(s => s.Bicycle.Purchase == null)
             .Where(s => !string.IsNullOrEmpty(s.Bicycle.Rahmennummer))
             .Where(s => !s.Bicycle.Rahmennummer!.StartsWith("ACC-"))
+            .Where(s => s.Bicycle.Zustand == BikeCondition.Gebraucht)
             .ToListAsync();
 
         return sales
@@ -137,6 +139,7 @@ public class SaleRepository : Repository<Sale>, ISaleRepository
             .Where(s => s.Bicycle.Purchase == null)
             .Where(s => !string.IsNullOrEmpty(s.Bicycle.Rahmennummer))
             .Where(s => !s.Bicycle.Rahmennummer!.StartsWith("ACC-"))
+            .Where(s => s.Bicycle.Zustand == BikeCondition.Gebraucht)
             .CountAsync();
     }
 }

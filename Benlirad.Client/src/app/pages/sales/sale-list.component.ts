@@ -10,7 +10,6 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { SaleService } from '../../services/sale.service';
 import { PurchaseService } from '../../services/purchase.service';
-import { ExcelExportService } from '../../services/excel-export.service';
 import { TranslationService } from '../../services/translation.service';
 import { NotificationService } from '../../services/notification.service';
 import { DialogService } from '../../services/dialog.service';
@@ -30,9 +29,6 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
       <div class="page-header">
         <h1>{{ t.sales }}</h1>
         <div class="header-actions">
-          <button class="btn btn-outline" (click)="exportExcel()">
-            📥 {{ t.excelExport }}
-          </button>
           <a routerLink="/sales/new" class="btn btn-primary"
             >+ {{ t.newSale }}</a
           >
@@ -107,6 +103,7 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
             <option value="Bar">{{ t.cash }}</option>
             <option value="Karte">{{ t.bankTransfer }}</option>
             <option value="PayPal">{{ t.paypal }}</option>
+            <option value="Überweisung">{{ t.wireTransfer }}</option>
           </select>
         </div>
         <div class="filter-item">
@@ -176,6 +173,8 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
               *ngFor="let s of paginatedResult?.items"
               class="clickable-row"
               [class.row-with-purchase]="hasPurchase(s)"
+              [class.row-new-bike]="isNewBikeSale(s)"
+              [class.row-accessory]="isAccessoryOnlySale(s)"
               (click)="toggleMenu($event, s)"
             >
               <td class="mono">{{ s.belegNummer }}</td>
@@ -452,10 +451,22 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
         background: var(--table-hover, #f1f5f9);
       }
       .row-with-purchase td {
-        background: rgba(16, 185, 129, 0.09);
+        background: rgba(16, 185, 129, 0.22);
       }
       .row-with-purchase:hover td {
-        background: rgba(16, 185, 129, 0.16);
+        background: rgba(16, 185, 129, 0.32);
+      }
+      .row-new-bike td {
+        background: rgba(59, 130, 246, 0.22);
+      }
+      .row-new-bike:hover td {
+        background: rgba(59, 130, 246, 0.32);
+      }
+      .row-accessory td {
+        background: rgba(180, 150, 0, 0.25);
+      }
+      .row-accessory:hover td {
+        background: rgba(180, 150, 0, 0.35);
       }
       .actions-cell {
         position: relative;
@@ -585,6 +596,10 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
         background: var(--accent-warning-light, rgba(245, 158, 11, 0.08));
         color: var(--accent-warning, #f59e0b);
       }
+      .badge-Überweisung {
+        background: rgba(139, 92, 246, 0.08);
+        color: #8b5cf6;
+      }
       @media (max-width: 640px) {
         .filters {
           flex-direction: column;
@@ -599,7 +614,6 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
 export class SaleListComponent implements OnInit {
   private saleService = inject(SaleService);
   private purchaseService = inject(PurchaseService);
-  private excelExportService = inject(ExcelExportService);
   private translationService = inject(TranslationService);
   private notificationService = inject(NotificationService);
   private dialogService = inject(DialogService);
@@ -703,6 +717,8 @@ export class SaleListComponent implements OnInit {
         return this.t.bankTransfer;
       case 'PayPal':
         return this.t.paypal;
+      case 'Überweisung':
+        return this.t.wireTransfer;
       default:
         return method;
     }
@@ -752,6 +768,10 @@ export class SaleListComponent implements OnInit {
 
   isAccessoryOnlySale(s: SaleList): boolean {
     return !!s.rahmennummer?.startsWith('ACC-');
+  }
+
+  isNewBikeSale(s: SaleList): boolean {
+    return s.zustand === 'Neu' && !this.isAccessoryOnlySale(s);
   }
 
   canAddPurchase(s: SaleList): boolean {
@@ -829,22 +849,6 @@ export class SaleListComponent implements OnInit {
   goToEdit(s: SaleList) {
     this.closeMenu();
     this.router.navigate(['/sales/edit', s.id]);
-  }
-
-  exportExcel() {
-    this.excelExportService.exportToExcel(
-      this.paginatedResult?.items || [],
-      'Verkaeufe',
-      [
-        { key: 'belegNummer', header: 'Beleg-Nr.' },
-        { key: 'bikeInfo', header: 'Fahrrad' },
-        { key: 'buyerName', header: 'Käufer' },
-        { key: 'gesamtbetrag', header: 'Gesamtbetrag (€)' },
-        { key: 'zahlungsart', header: 'Zahlungsart' },
-        { key: 'verkaufsdatum', header: 'Verkaufsdatum' },
-        { key: 'garantie', header: 'Garantie' },
-      ],
-    );
   }
 
   deleteSale(s: SaleList) {

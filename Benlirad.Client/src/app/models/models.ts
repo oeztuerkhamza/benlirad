@@ -14,6 +14,7 @@ export enum PaymentMethod {
   Bar = 'Bar',
   PayPal = 'PayPal',
   Karte = 'Karte',
+  Ueberweisung = 'Überweisung',
 }
 
 export enum DocumentType {
@@ -287,6 +288,7 @@ export interface SaleList {
   zahlungen: SalePayment[];
   verkaufsdatum: string;
   garantie: boolean;
+  zustand: BikeCondition;
 }
 
 export interface SaleCreate {
