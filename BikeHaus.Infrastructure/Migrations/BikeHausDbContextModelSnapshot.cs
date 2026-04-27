@@ -76,6 +76,9 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Property<bool>("IsPublishedOnWebsite")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("IsRentable")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("KleinanzeigenAnzeigeNr")
                         .HasColumnType("TEXT");
 
@@ -100,6 +103,24 @@ namespace BikeHaus.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("RentalPriceDay1")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("RentalPriceDay14")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("RentalPriceDay3")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("RentalPriceDay30")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("RentalPriceDay7")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("RentalPricePerDayFrom10")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
@@ -778,6 +799,154 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.ToTable("Rentals");
                 });
 
+            modelBuilder.Entity("BikeHaus.Domain.Entities.RentalAccessory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Aktiv")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Beschreibung")
+                        .HasMaxLength(1000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Bezeichnung")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Tagespreis")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("RentalAccessories");
+                });
+
+            modelBuilder.Entity("BikeHaus.Domain.Entities.RentalBooking", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("AdminNotizen")
+                        .HasMaxLength(1000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ApprovedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("BicycleId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("BuchungsNummer")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("CancelledAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("EndDatum")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("Gesamtpreis")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Nachname")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Notizen")
+                        .HasMaxLength(1000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Sprache")
+                        .HasMaxLength(5)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("StartDatum")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Telefon")
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Vorname")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BicycleId");
+
+                    b.HasIndex("BuchungsNummer")
+                        .IsUnique();
+
+                    b.ToTable("RentalBookings");
+                });
+
+            modelBuilder.Entity("BikeHaus.Domain.Entities.RentalBookingAccessory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Bezeichnung")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Menge")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("RentalAccessoryId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("RentalBookingId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("Tagespreis")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RentalAccessoryId");
+
+                    b.HasIndex("RentalBookingId");
+
+                    b.ToTable("RentalBookingAccessories");
+                });
+
             modelBuilder.Entity("BikeHaus.Domain.Entities.RepairShowcase", b =>
                 {
                     b.Property<int>("Id")
@@ -1398,6 +1567,35 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Navigation("Customer");
                 });
 
+            modelBuilder.Entity("BikeHaus.Domain.Entities.RentalBooking", b =>
+                {
+                    b.HasOne("BikeHaus.Domain.Entities.Bicycle", "Bicycle")
+                        .WithMany()
+                        .HasForeignKey("BicycleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Bicycle");
+                });
+
+            modelBuilder.Entity("BikeHaus.Domain.Entities.RentalBookingAccessory", b =>
+                {
+                    b.HasOne("BikeHaus.Domain.Entities.RentalAccessory", "RentalAccessory")
+                        .WithMany()
+                        .HasForeignKey("RentalAccessoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("BikeHaus.Domain.Entities.RentalBooking", "RentalBooking")
+                        .WithMany("Accessories")
+                        .HasForeignKey("RentalBookingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("RentalAccessory");
+
+                    b.Navigation("RentalBooking");
+                });
+
             modelBuilder.Entity("BikeHaus.Domain.Entities.RepairShowcaseImage", b =>
                 {
                     b.HasOne("BikeHaus.Domain.Entities.RepairShowcase", "RepairShowcase")
@@ -1598,6 +1796,11 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Navigation("Sale");
 
                     b.Navigation("Signature");
+                });
+
+            modelBuilder.Entity("BikeHaus.Domain.Entities.RentalBooking", b =>
+                {
+                    b.Navigation("Accessories");
                 });
 
             modelBuilder.Entity("BikeHaus.Domain.Entities.RepairShowcase", b =>
