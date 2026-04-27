@@ -197,6 +197,9 @@ namespace BikeHaus.Infrastructure.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Sprache")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Stadt")
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
@@ -786,6 +789,9 @@ namespace BikeHaus.Infrastructure.Migrations
 
                     b.Property<decimal>("Kaution")
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("KautionRueckgabeUnterschrift")
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("KautionZurueckgegeben")
                         .HasColumnType("INTEGER");
