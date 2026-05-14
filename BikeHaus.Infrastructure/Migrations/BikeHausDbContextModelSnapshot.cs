@@ -162,10 +162,6 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Farbe")
-                        .HasMaxLength(150)
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("FilePath")
                         .IsRequired()
                         .HasMaxLength(500)
@@ -1071,11 +1067,8 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Property<decimal?>("Gesamtpreis")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<decimal?>("Kaution")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("Rahmennummer")
-                        .HasMaxLength(50)
+                    b.Property<string>("HausNr")
+                        .HasMaxLength(20)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Nachname")
@@ -1085,6 +1078,14 @@ namespace BikeHaus.Infrastructure.Migrations
 
                     b.Property<string>("Notizen")
                         .HasMaxLength(1000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Ort")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PLZ")
+                        .HasMaxLength(20)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Sprache")
@@ -1097,24 +1098,12 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Telefon")
-                        .HasMaxLength(50)
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("Strasse")
                         .HasMaxLength(200)
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("HausNr")
-                        .HasMaxLength(20)
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("PLZ")
-                        .HasMaxLength(20)
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Ort")
-                        .HasMaxLength(100)
+                    b.Property<string>("Telefon")
+                        .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("UpdatedAt")
@@ -1188,8 +1177,19 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Property<DateTime>("EndDatum")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Farbe")
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
                     b.Property<decimal?>("Gesamtpreis")
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("Kaution")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Rahmennummer")
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("RentalBookingId")
                         .HasColumnType("INTEGER");
