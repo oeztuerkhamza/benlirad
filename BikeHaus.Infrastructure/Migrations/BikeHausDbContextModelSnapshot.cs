@@ -912,6 +912,9 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Property<string>("KautionRueckgabeUnterschrift")
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("KautionZahlungsart")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("KautionZurueckgegeben")
                         .HasColumnType("INTEGER");
 
