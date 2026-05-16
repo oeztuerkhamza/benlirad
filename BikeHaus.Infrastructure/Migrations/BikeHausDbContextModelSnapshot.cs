@@ -1143,6 +1143,9 @@ namespace BikeHaus.Infrastructure.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("MieterUnterschrift")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Nachname")
                         .IsRequired()
                         .HasMaxLength(100)
