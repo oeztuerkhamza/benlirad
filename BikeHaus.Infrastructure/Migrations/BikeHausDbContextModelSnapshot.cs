@@ -405,6 +405,39 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.ToTable("EmailLogs");
                 });
 
+            modelBuilder.Entity("BikeHaus.Domain.Entities.EmailUnsubscribe", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("UnsubscribedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("EmailUnsubscribes");
+                });
+
             modelBuilder.Entity("BikeHaus.Domain.Entities.Expense", b =>
                 {
                     b.Property<int>("Id")
@@ -891,10 +924,6 @@ namespace BikeHaus.Infrastructure.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("AusweisPhotoPath")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("AusweisnNr")
-                        .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("CreatedAt")
