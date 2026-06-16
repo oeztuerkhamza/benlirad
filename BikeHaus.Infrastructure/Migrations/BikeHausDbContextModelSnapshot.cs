@@ -300,6 +300,131 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.ToTable("Documents");
                 });
 
+            modelBuilder.Entity("BikeHaus.Domain.Entities.EBike", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("AkkuKapazitaetWh")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal?>("Angebot")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Beschreibung")
+                        .HasMaxLength(5000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Farbe")
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Gangschaltung")
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Kategorie")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Marke")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Modell")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("MotorLeistungNm")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("MotorMarke")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MotorPosition")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Preis")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("PreisText")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Rahmengroesse")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("ReichweiteKm")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Reifengroesse")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Titel")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Zustand")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IsActive");
+
+                    b.HasIndex("Kategorie");
+
+                    b.HasIndex("Marke");
+
+                    b.HasIndex("MotorMarke");
+
+                    b.ToTable("EBikes");
+                });
+
+            modelBuilder.Entity("BikeHaus.Domain.Entities.EBikeImage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EBikeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EBikeId");
+
+                    b.ToTable("EBikeImages");
+                });
+
             modelBuilder.Entity("BikeHaus.Domain.Entities.EmailAccount", b =>
                 {
                     b.Property<int>("Id")
@@ -1955,6 +2080,17 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Navigation("Sale");
                 });
 
+            modelBuilder.Entity("BikeHaus.Domain.Entities.EBikeImage", b =>
+                {
+                    b.HasOne("BikeHaus.Domain.Entities.EBike", "EBike")
+                        .WithMany("Images")
+                        .HasForeignKey("EBikeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("EBike");
+                });
+
             modelBuilder.Entity("BikeHaus.Domain.Entities.EmailLog", b =>
                 {
                     b.HasOne("BikeHaus.Domain.Entities.EmailAccount", "EmailAccount")
@@ -2289,6 +2425,11 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Navigation("Returns");
 
                     b.Navigation("Sales");
+                });
+
+            modelBuilder.Entity("BikeHaus.Domain.Entities.EBike", b =>
+                {
+                    b.Navigation("Images");
                 });
 
             modelBuilder.Entity("BikeHaus.Domain.Entities.EmailAccount", b =>
