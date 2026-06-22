@@ -38,16 +38,21 @@ services:
     networks:
       - benlirad-network
 
-  # Certbot for Let's Encrypt SSL
+  # Certbot for Let's Encrypt SSL — on-demand only (no always-on loop).
+  # The previous always-on `while :; do certbot renew; sleep 12h; done` loop
+  # caused two problems: it held the Let's Encrypt lock ("Another instance of
+  # Certbot is already running") and it broke `docker compose run certbot <cmd>`
+  # (the loop ran instead of the command). Renewal is now driven by
+  # .github/workflows/ssl.yml (twice daily); nginx reloads every 6h to pick up
+  # any renewed cert. The `certbot` profile keeps this service out of
+  # `docker compose up` while still allowing `docker compose run --rm certbot …`.
   certbot:
     image: certbot/certbot
     container_name: benlirad-certbot
+    profiles: ["certbot"]
     volumes:
       - certbot-etc:/etc/letsencrypt
       - certbot-var:/var/lib/letsencrypt
-    depends_on:
-      - nginx
-    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
 
 volumes:
   benlirad-data:

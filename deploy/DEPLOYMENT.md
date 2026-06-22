@@ -191,32 +191,36 @@ docker cp benlirad-app:/app/data/Benlirad.db ./backup.db
 
 ### SSL Certificate Issues
 
-The certificate (Let's Encrypt) renews automatically through **three** layers:
+The certificate (Let's Encrypt) renews automatically through **two** layers:
 
-1. **certbot container** runs `certbot renew` every 12h (`docker-compose.yml`).
+1. **`.github/workflows/ssl.yml`** runs twice daily: it removes any stale certbot
+   container, renews on the server, reloads nginx, *and* externally checks expiry —
+   failing (and emailing) if any host is under 20 days or the TLS handshake fails,
+   so you get early warning before an outage.
 2. **nginx** reloads itself every 6h so a freshly renewed cert is actually
    served — nginx caches certs in memory at startup, so a renewal on disk does
    nothing until nginx reloads. (This reload gap was the cause of the June 2026
    expiry: the cert renewed but nginx kept serving the old one.)
-3. **`.github/workflows/ssl.yml`** runs twice daily: it renews + reloads on the
-   server *and* externally checks expiry, failing (and emailing) if any host is
-   under 20 days or the TLS handshake fails — early warning before an outage.
+
+Certbot runs **on demand** (the `certbot` compose profile), so it is not an
+always-on loop — that loop used to hold the Let's Encrypt lock and hang
+`docker compose run`.
 
 Manual recovery if the cert is already expired or renewal is failing:
 
 ```bash
-# NOTE: the certbot service's entrypoint is overridden to a renew loop in
-# docker-compose.yml, so one-off commands MUST add --entrypoint certbot —
-# otherwise the loop runs and the command hangs (sleeps 12h) instead.
+# Clear any stuck certbot container holding the lock
+#   ("Another instance of Certbot is already running")
+docker rm -f $(docker ps -aq --filter name=benlirad-certbot) 2>/dev/null || true
 
 # Check certificate status
-docker compose run --rm --entrypoint certbot certbot certificates
+docker compose run --rm certbot certificates
 
 # See WHY renewal fails (port 80 reachable? DNS correct? rate limited?)
-docker compose run --rm --entrypoint certbot certbot renew --dry-run
+docker compose run --rm certbot renew --dry-run -v
 
 # Force renewal, then reload nginx
-docker compose run --rm --entrypoint certbot certbot renew --force-renewal
+docker compose run --rm certbot renew --force-renewal
 docker compose restart nginx
 
 # Verify
