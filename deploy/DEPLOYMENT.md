@@ -205,14 +205,18 @@ The certificate (Let's Encrypt) renews automatically through **three** layers:
 Manual recovery if the cert is already expired or renewal is failing:
 
 ```bash
+# NOTE: the certbot service's entrypoint is overridden to a renew loop in
+# docker-compose.yml, so one-off commands MUST add --entrypoint certbot —
+# otherwise the loop runs and the command hangs (sleeps 12h) instead.
+
 # Check certificate status
-docker compose run --rm certbot certificates
+docker compose run --rm --entrypoint certbot certbot certificates
 
 # See WHY renewal fails (port 80 reachable? DNS correct? rate limited?)
-docker compose run --rm certbot renew --dry-run
+docker compose run --rm --entrypoint certbot certbot renew --dry-run
 
 # Force renewal, then reload nginx
-docker compose run --rm certbot renew --force-renewal
+docker compose run --rm --entrypoint certbot certbot renew --force-renewal
 docker compose restart nginx
 
 # Verify
