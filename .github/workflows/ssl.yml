@@ -31,13 +31,15 @@ jobs:
           script: |
             set -e
             cd /opt/Benlirad
-            # The certbot service's entrypoint is overridden to a renew loop in
-            # docker-compose.yml, so one-off commands must reset it with
-            # --entrypoint certbot, otherwise the loop runs and sleeps 12h.
+            # Remove any leftover/stuck certbot containers (including a previous
+            # always-on loop) so none holds the Let's Encrypt lock:
+            # "Another instance of Certbot is already running."
+            cids=$(docker ps -aq --filter name=benlirad-certbot) || true
+            if [ -n "$cids" ]; then echo ">> Removing stale certbot containers: $cids"; docker rm -f $cids || true; fi
             echo ">> Current certificates:"
-            docker compose run --rm --entrypoint certbot certbot certificates || true
+            docker compose run --rm certbot certificates || true
             echo ">> Attempting renewal..."
-            docker compose run --rm --entrypoint certbot certbot renew
+            docker compose run --rm certbot renew -v
             echo ">> Reloading nginx to pick up any renewed certificate..."
             docker compose exec -T nginx nginx -s reload || docker compose restart nginx
             echo ">> Renewal step complete."
