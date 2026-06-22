@@ -1,0 +1,68 @@
+name: SSL Renew & Monitor
+
+# Keeps the Let's Encrypt certificate for benlirad.de fresh and alerts before
+# it can expire. The in-container certbot loop is a backup; this workflow makes
+# renewal observable (logs in Actions) and notifies on failure (GitHub emails
+# the workflow author when a scheduled run fails).
+
+on:
+  schedule:
+    # Twice daily, as recommended by Let's Encrypt (02:30 and 14:30 UTC).
+    - cron: '30 2,14 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ssl-benlirad
+  cancel-in-progress: false
+
+jobs:
+  # Actively attempt renewal on the server and reload nginx so a freshly
+  # renewed certificate is served immediately. `certbot renew` is a no-op when
+  # the cert is not yet within 30 days of expiry, so this is safe to run often.
+  renew:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Renew certificate and reload nginx
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            set -e
+            cd /opt/Benlirad
+            echo ">> Current certificates:"
+            docker compose run --rm certbot certificates || true
+            echo ">> Attempting renewal..."
+            docker compose run --rm certbot renew
+            echo ">> Reloading nginx to pick up any renewed certificate..."
+            docker compose exec -T nginx nginx -s reload || docker compose restart nginx
+            echo ">> Renewal step complete."
+
+  # Independent external check: fails (and notifies) if any hostname is serving
+  # a certificate that expires in under 20 days, or if the TLS handshake fails.
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check certificate expiry
+        run: |
+          set -u
+          fail=0
+          for host in benlirad.de www.benlirad.de admin.benlirad.de api.benlirad.de; do
+            end=$(echo | openssl s_client -servername "$host" -connect "$host:443" 2>/dev/null \
+              | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
+            if [ -z "$end" ]; then
+              echo "::error::$host — TLS handshake failed, could not read certificate"
+              fail=1
+              continue
+            fi
+            end_epoch=$(date -d "$end" +%s)
+            now=$(date +%s)
+            days=$(( (end_epoch - now) / 86400 ))
+            echo "$host expires in $days day(s) — $end"
+            if [ "$days" -lt 20 ]; then
+              echo "::error::$host certificate expires in $days day(s)"
+              fail=1
+            fi
+          done
+          exit $fail

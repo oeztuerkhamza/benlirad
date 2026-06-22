@@ -191,14 +191,37 @@ docker cp benlirad-app:/app/data/Benlirad.db ./backup.db
 
 ### SSL Certificate Issues
 
+The certificate (Let's Encrypt) renews automatically through **three** layers:
+
+1. **certbot container** runs `certbot renew` every 12h (`docker-compose.yml`).
+2. **nginx** reloads itself every 6h so a freshly renewed cert is actually
+   served — nginx caches certs in memory at startup, so a renewal on disk does
+   nothing until nginx reloads. (This reload gap was the cause of the June 2026
+   expiry: the cert renewed but nginx kept serving the old one.)
+3. **`.github/workflows/ssl.yml`** runs twice daily: it renews + reloads on the
+   server *and* externally checks expiry, failing (and emailing) if any host is
+   under 20 days or the TLS handshake fails — early warning before an outage.
+
+Manual recovery if the cert is already expired or renewal is failing:
+
 ```bash
 # Check certificate status
 docker compose run --rm certbot certificates
 
-# Force renewal
+# See WHY renewal fails (port 80 reachable? DNS correct? rate limited?)
+docker compose run --rm certbot renew --dry-run
+
+# Force renewal, then reload nginx
 docker compose run --rm certbot renew --force-renewal
 docker compose restart nginx
+
+# Verify
+curl -I https://benlirad.de
 ```
+
+> Renewal uses the HTTP-01 webroot challenge, so **port 80 must be reachable
+> from the internet** and DNS must point at this server. If `--dry-run` fails,
+> fix that first — no amount of restarting will help until the challenge works.
 
 ### Homepage Not Updating
 
