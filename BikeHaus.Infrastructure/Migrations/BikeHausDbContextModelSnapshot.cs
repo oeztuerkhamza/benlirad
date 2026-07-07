@@ -990,7 +990,7 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Property<decimal>("Preis")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("SellerId")
+                    b.Property<int?>("SellerId")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime?>("UpdatedAt")
@@ -2148,8 +2148,7 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.HasOne("BikeHaus.Domain.Entities.Customer", "Seller")
                         .WithMany("Purchases")
                         .HasForeignKey("SellerId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Bicycle");
 
