@@ -1728,6 +1728,12 @@ namespace BikeHaus.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime?>("AnkaufDatum")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("AnkaufPreis")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("BelegNummer")
                         .IsRequired()
                         .HasMaxLength(20)
