@@ -1273,6 +1273,9 @@ namespace BikeHaus.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Abholzeit")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("AdminNotizen")
                         .HasMaxLength(1000)
                         .HasColumnType("TEXT");
