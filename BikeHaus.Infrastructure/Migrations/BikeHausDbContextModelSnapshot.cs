@@ -1931,6 +1931,9 @@ namespace BikeHaus.Infrastructure.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("OeffnungszeitenJson")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("PLZ")
                         .HasMaxLength(10)
                         .HasColumnType("TEXT");
