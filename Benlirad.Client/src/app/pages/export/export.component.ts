@@ -73,30 +73,60 @@ import { TranslationService } from '../../services/translation.service';
           </div>
         </div>
 
-        <button
-          class="btn-export"
-          (click)="download()"
-          [disabled]="downloading || !startDate || !endDate"
-        >
-          <svg
-            *ngIf="!downloading"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+        <p class="excel-hint">{{ t.exportExcelHint }}</p>
+
+        <div class="btn-row">
+          <button
+            class="btn-export"
+            (click)="download()"
+            [disabled]="downloading || downloadingExcel || !startDate || !endDate"
           >
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span *ngIf="!downloading">{{ t.exportDownloadZip }}</span>
-          <span *ngIf="downloading" class="spinner"></span>
-          <span *ngIf="downloading">{{ t.exportDownloading }}</span>
-        </button>
+            <svg
+              *ngIf="!downloading"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span *ngIf="!downloading">{{ t.exportDownloadZip }}</span>
+            <span *ngIf="downloading" class="spinner"></span>
+            <span *ngIf="downloading">{{ t.exportDownloading }}</span>
+          </button>
+
+          <button
+            class="btn-export btn-excel"
+            (click)="downloadExcel()"
+            [disabled]="downloading || downloadingExcel || !startDate || !endDate"
+          >
+            <svg
+              *ngIf="!downloadingExcel"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="16" y2="17" />
+            </svg>
+            <span *ngIf="!downloadingExcel">{{ t.exportDownloadExcel }}</span>
+            <span *ngIf="downloadingExcel" class="spinner"></span>
+            <span *ngIf="downloadingExcel">{{ t.exportDownloading }}</span>
+          </button>
+        </div>
 
         <div class="message success" *ngIf="successMsg">{{ successMsg }}</div>
         <div class="message error" *ngIf="errorMsg">{{ errorMsg }}</div>
@@ -219,6 +249,20 @@ import { TranslationService } from '../../services/translation.service';
         padding-bottom: 10px;
       }
 
+      .excel-hint {
+        color: var(--text-secondary, #64748b);
+        font-size: 0.85rem;
+        line-height: 1.5;
+        margin: 0 0 20px;
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
       .btn-export {
         display: inline-flex;
         align-items: center;
@@ -240,6 +284,12 @@ import { TranslationService } from '../../services/translation.service';
       .btn-export:disabled {
         opacity: 0.55;
         cursor: not-allowed;
+      }
+      .btn-excel {
+        background: #16a34a;
+      }
+      .btn-excel:hover:not(:disabled) {
+        background: #15803d;
       }
 
       .spinner {
@@ -300,6 +350,7 @@ export class ExportComponent {
   startDate = '';
   endDate = '';
   downloading = false;
+  downloadingExcel = false;
   successMsg = '';
   errorMsg = '';
 
@@ -316,12 +367,7 @@ export class ExportComponent {
 
     this.exportService.downloadZip(this.startDate, this.endDate).subscribe({
       next: (blob) => {
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Belege_${this.startDate}_bis_${this.endDate}.zip`;
-        a.click();
-        window.URL.revokeObjectURL(url);
+        this.saveBlob(blob, `Belege_${this.startDate}_bis_${this.endDate}.zip`);
         this.successMsg = this.t.exportSuccess;
         this.downloading = false;
       },
@@ -330,5 +376,34 @@ export class ExportComponent {
         this.downloading = false;
       },
     });
+  }
+
+  downloadExcel() {
+    if (!this.startDate || !this.endDate) return;
+
+    this.downloadingExcel = true;
+    this.successMsg = '';
+    this.errorMsg = '';
+
+    this.exportService.downloadExcel(this.startDate, this.endDate).subscribe({
+      next: (blob) => {
+        this.saveBlob(blob, `Belege_${this.startDate}_bis_${this.endDate}.xlsx`);
+        this.successMsg = this.t.exportSuccess;
+        this.downloadingExcel = false;
+      },
+      error: () => {
+        this.errorMsg = this.t.exportError;
+        this.downloadingExcel = false;
+      },
+    });
+  }
+
+  private saveBlob(blob: Blob, filename: string) {
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    window.URL.revokeObjectURL(url);
   }
 }

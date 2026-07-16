@@ -133,6 +133,8 @@ export interface Translations {
   exportStartDate: string;
   exportEndDate: string;
   exportDownloadZip: string;
+  exportDownloadExcel: string;
+  exportExcelHint: string;
   exportDownloading: string;
   exportSuccess: string;
   exportError: string;
@@ -820,6 +822,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
     exportStartDate: 'Von',
     exportEndDate: 'Bis',
     exportDownloadZip: 'ZIP herunterladen',
+    exportDownloadExcel: 'Excel herunterladen',
+    exportExcelHint:
+      'Alle Ankauf- und Verkaufsdaten (Fahrrad, Kunde, Preise, Gewinn) in einer Excel-Datei mit zwei Tabellenblättern.',
     exportDownloading: 'Wird erstellt...',
     exportSuccess: 'Export erfolgreich heruntergeladen!',
     exportError: 'Fehler beim Erstellen des Exports',
@@ -1508,6 +1513,9 @@ const TRANSLATIONS: Record<Language, Translations> = {
     exportStartDate: 'Başlangıç',
     exportEndDate: 'Bitiş',
     exportDownloadZip: 'ZIP İndir',
+    exportDownloadExcel: 'Excel İndir',
+    exportExcelHint:
+      'Tüm alış ve satış verileri (bisiklet, müşteri, fiyatlar, kâr) iki sayfalı tek bir Excel dosyasında.',
     exportDownloading: 'Oluşturuluyor...',
     exportSuccess: 'Dışa aktarma başarıyla indirildi!',
     exportError: 'Dışa aktarma oluşturulurken hata oluştu',

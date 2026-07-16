@@ -17,4 +17,11 @@ export class ExportService {
       responseType: 'blob',
     });
   }
+
+  downloadExcel(startDate: string, endDate: string): Observable<Blob> {
+    return this.http.get(`${this.apiUrl}/excel`, {
+      params: { startDate, endDate },
+      responseType: 'blob',
+    });
+  }
 }
