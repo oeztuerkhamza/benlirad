@@ -568,6 +568,77 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.ToTable("EmailUnsubscribes");
                 });
 
+            modelBuilder.Entity("BikeHaus.Domain.Entities.Erinnerung", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AdminNotiz")
+                        .HasMaxLength(1000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Geschichte")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Onaylandi")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Ort")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Onaylandi");
+
+                    b.ToTable("Erinnerungen");
+                });
+
+            modelBuilder.Entity("BikeHaus.Domain.Entities.ErinnerungFoto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ErinnerungId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ErinnerungId");
+
+                    b.ToTable("ErinnerungFotos");
+                });
+
             modelBuilder.Entity("BikeHaus.Domain.Entities.Expense", b =>
                 {
                     b.Property<int>("Id")
@@ -2116,6 +2187,17 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Navigation("EmailAccount");
                 });
 
+            modelBuilder.Entity("BikeHaus.Domain.Entities.ErinnerungFoto", b =>
+                {
+                    b.HasOne("BikeHaus.Domain.Entities.Erinnerung", "Erinnerung")
+                        .WithMany("Fotos")
+                        .HasForeignKey("ErinnerungId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Erinnerung");
+                });
+
             modelBuilder.Entity("BikeHaus.Domain.Entities.HomepageAccessoryImage", b =>
                 {
                     b.HasOne("BikeHaus.Domain.Entities.HomepageAccessory", "Accessory")
@@ -2449,6 +2531,11 @@ namespace BikeHaus.Infrastructure.Migrations
             modelBuilder.Entity("BikeHaus.Domain.Entities.EmailAccount", b =>
                 {
                     b.Navigation("Logs");
+                });
+
+            modelBuilder.Entity("BikeHaus.Domain.Entities.Erinnerung", b =>
+                {
+                    b.Navigation("Fotos");
                 });
 
             modelBuilder.Entity("BikeHaus.Domain.Entities.HomepageAccessory", b =>
