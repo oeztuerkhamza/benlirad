@@ -971,6 +971,42 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.ToTable("KleinanzeigenListings");
                 });
 
+            modelBuilder.Entity("BikeHaus.Domain.Entities.MemoryInvite", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("SentAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Vorname")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email");
+
+                    b.ToTable("MemoryInvites");
+                });
+
             modelBuilder.Entity("BikeHaus.Domain.Entities.NeueFahrrad", b =>
                 {
                     b.Property<int>("Id")
@@ -1204,6 +1240,9 @@ namespace BikeHaus.Infrastructure.Migrations
 
                     b.Property<decimal>("Rabatt")
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("RueckgabeAt")
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("StartDatum")
                         .HasColumnType("TEXT");
