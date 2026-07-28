@@ -1726,6 +1726,9 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Property<decimal?>("Anzahlung")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int?>("AnzahlungZahlungsart")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("BicycleId")
                         .HasColumnType("INTEGER");
 
@@ -1734,6 +1737,9 @@ namespace BikeHaus.Infrastructure.Migrations
 
                     b.Property<int>("CustomerId")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("KundenUnterschrift")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Notizen")
                         .HasMaxLength(1000)
@@ -1754,6 +1760,9 @@ namespace BikeHaus.Infrastructure.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("Verkaufspreis")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
