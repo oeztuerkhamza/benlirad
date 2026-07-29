@@ -63,6 +63,9 @@ namespace BikeHaus.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Fahrradnummer")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Fahrradtyp")
                         .HasColumnType("TEXT");
 
@@ -84,6 +87,12 @@ namespace BikeHaus.Infrastructure.Migrations
 
                     b.Property<string>("KleinanzeigenAnzeigeNr")
                         .HasColumnType("TEXT");
+
+                    b.Property<int?>("KoerpergroesseBisCm")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("KoerpergroesseVonCm")
+                        .HasColumnType("INTEGER");
 
                     b.Property<int?>("Lagernummer")
                         .HasColumnType("INTEGER");
