@@ -434,7 +434,7 @@ import { environment } from '../../../environments/environment';
         aspect-ratio: 4/3;
         object-fit: contain;
         display: block;
-        background: #0a0a0a;
+        background: var(--color-bg-secondary);
       }
       .no-image {
         aspect-ratio: 4/3;
@@ -686,7 +686,7 @@ import { environment } from '../../../environments/environment';
         background: linear-gradient(
           90deg,
           var(--color-bg-secondary) 25%,
-          rgba(255, 255, 255, 0.04) 50%,
+          rgba(var(--ink-rgb), 0.05) 50%,
           var(--color-bg-secondary) 75%
         );
         background-size: 200% 100%;
@@ -704,7 +704,7 @@ import { environment } from '../../../environments/environment';
         background: linear-gradient(
           90deg,
           var(--color-bg-secondary) 25%,
-          rgba(255, 255, 255, 0.04) 50%,
+          rgba(var(--ink-rgb), 0.05) 50%,
           var(--color-bg-secondary) 75%
         );
         background-size: 200% 100%;

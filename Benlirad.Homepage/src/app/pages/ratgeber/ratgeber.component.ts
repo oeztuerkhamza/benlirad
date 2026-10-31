@@ -12,6 +12,14 @@ import { BLOG_ARTICLES, BlogArticle } from '../../services/blog.data';
   template: `
     <div class="ratgeber-page">
       <header class="page-header">
+        <img
+          class="page-header-photo"
+          src="/assets/stock/city-sun.webp"
+          alt=""
+          width="1200"
+          height="800"
+          decoding="async"
+        />
         <div class="container">
           <span class="label">{{ copy().label }}</span>
           <h1>{{ copy().title }}</h1>

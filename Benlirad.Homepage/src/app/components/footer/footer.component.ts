@@ -154,7 +154,7 @@ import { ShopInfoService } from '../../services/shop-info.service';
 
       .footer-col nav a:hover,
       .footer-langs a:hover {
-        color: #fff;
+        color: var(--color-text);
       }
 
       .footer-langs a.active {
@@ -196,7 +196,7 @@ import { ShopInfoService } from '../../services/shop-info.service';
       }
 
       .footer-credit a:hover {
-        color: #fff;
+        color: var(--color-text);
       }
 
       @media (max-width: 768px) {

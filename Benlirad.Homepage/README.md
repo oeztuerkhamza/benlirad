@@ -6,7 +6,7 @@ Public website for Benlirad, serving the customer-facing storefront at `benlirad
 
 - Angular 17 (Standalone Components)
 - Signal-based state management
-- Dark theme design system
+- Light, warm theme design system
 - Multi-language support (DE/FR/TR)
 
 ## Development

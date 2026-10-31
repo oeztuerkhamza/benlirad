@@ -14,6 +14,14 @@ import { PublicShopInfo } from '../../models/models';
     <div class="contact-page">
       <!-- Header -->
       <header class="page-header">
+        <img
+          class="page-header-photo"
+          src="/assets/stock/nature-path.webp"
+          alt=""
+          width="1200"
+          height="800"
+          decoding="async"
+        />
         <div class="container">
           <span class="label">{{ t().contactLabel }}</span>
           <h1>{{ t().contactTitle }}</h1>

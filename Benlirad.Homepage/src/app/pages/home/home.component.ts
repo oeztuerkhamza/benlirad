@@ -52,6 +52,15 @@ interface Testimonial {
           <!-- Slide 0: Hero -->
           <div class="svc-slide slide-hero" aria-labelledby="hero-heading">
             <div class="hero-bg" aria-hidden="true">
+              <img
+                class="hero-photo"
+                src="/assets/stock/light-hero.webp"
+                alt=""
+                width="1800"
+                height="1201"
+                fetchpriority="high"
+                decoding="async"
+              />
               <div class="hero-grain"></div>
               <div class="hero-radial"></div>
             </div>
@@ -1420,14 +1429,26 @@ interface Testimonial {
         opacity: 0.5;
       }
 
+      .hero-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 70% 45%;
+      }
+
       .hero-radial {
         position: absolute;
         inset: 0;
-        background: radial-gradient(
-          ellipse 80% 60% at 50% 40%,
-          rgba(230, 180, 74, 0.12) 0%,
-          transparent 70%
-        );
+        background:
+          radial-gradient(
+            ellipse 75% 70% at 50% 46%,
+            rgba(248, 245, 240, 0.95) 0%,
+            rgba(248, 245, 240, 0.86) 55%,
+            rgba(248, 245, 240, 0.5) 100%
+          ),
+          linear-gradient(0deg, var(--color-bg) 0%, transparent 16%);
       }
 
       .hero-inner {
@@ -1838,7 +1859,7 @@ interface Testimonial {
         border-radius: 16px;
         overflow: hidden;
         aspect-ratio: 16 / 10;
-        background: #111;
+        background: var(--color-bg-secondary);
       }
 
       .repair-main-image img {
@@ -1927,7 +1948,7 @@ interface Testimonial {
         padding: 4px 6px;
         font-size: 0.65rem;
         font-weight: 600;
-        color: rgba(255, 255, 255, 0.8);
+        color: rgba(var(--ink-rgb), 0.7);
         text-align: center;
         white-space: nowrap;
         overflow: hidden;
@@ -1943,8 +1964,8 @@ interface Testimonial {
       }
 
       .bikecheck-card {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
         border-radius: 16px;
         padding: 2.5rem;
         transition:
@@ -1954,7 +1975,7 @@ interface Testimonial {
 
       .bikecheck-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 12px 40px rgba(60, 45, 30, 0.14);
       }
 
       .bikecheck-free {
@@ -1962,7 +1983,7 @@ interface Testimonial {
         background: linear-gradient(
           135deg,
           rgba(227, 135, 30, 0.06) 0%,
-          rgba(255, 255, 255, 0.02) 100%
+          rgba(var(--ink-rgb), 0.02) 100%
         );
       }
 
@@ -1994,14 +2015,14 @@ interface Testimonial {
       }
 
       .repair-icon {
-        background: rgba(255, 255, 255, 0.08);
-        color: rgba(255, 255, 255, 0.7);
+        background: rgba(var(--ink-rgb), 0.06);
+        color: rgba(var(--ink-rgb), 0.7);
       }
 
       .bikecheck-badge {
         display: inline-block;
         background: var(--color-accent);
-        color: #000;
+        color: #fff;
         font-size: 0.7rem;
         font-weight: 700;
         letter-spacing: 0.1em;
@@ -2030,7 +2051,7 @@ interface Testimonial {
         display: flex;
         align-items: center;
         gap: 0.75rem;
-        color: rgba(255, 255, 255, 0.85);
+        color: rgba(var(--ink-rgb), 0.85);
         font-size: 1rem;
         font-weight: 500;
       }
@@ -2041,7 +2062,7 @@ interface Testimonial {
       }
 
       .bikecheck-repair .bikecheck-list li svg {
-        color: rgba(255, 255, 255, 0.5);
+        color: rgba(var(--ink-rgb), 0.5);
         flex-shrink: 0;
       }
 
@@ -2054,11 +2075,11 @@ interface Testimonial {
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(var(--ink-rgb), 0.04);
+        border: 1px solid rgba(var(--ink-rgb), 0.08);
         border-radius: 10px;
         padding: 0.8rem 1.5rem;
-        color: rgba(255, 255, 255, 0.7);
+        color: rgba(var(--ink-rgb), 0.7);
         font-size: 0.9rem;
       }
 
@@ -2100,7 +2121,7 @@ interface Testimonial {
 
       .testimonial-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 12px 40px rgba(60, 45, 30, 0.14);
       }
 
       .testimonial-stars {
@@ -2429,13 +2450,13 @@ interface Testimonial {
         overflow: hidden;
       }
       .slide-repair {
-        background: linear-gradient(135deg, #1f1a0a 0%, #0f1115 60%);
+        background: linear-gradient(135deg, #f6ebd0 0%, var(--color-bg) 60%);
       }
       .slide-rental {
-        background: linear-gradient(135deg, #0b1526 0%, #0f1115 60%);
+        background: linear-gradient(135deg, #e9eef6 0%, var(--color-bg) 60%);
       }
       .slide-angebote {
-        background: linear-gradient(135deg, #0f1115 0%, #1a2030 100%);
+        background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
       }
       .svc-content {
         flex: 1;
@@ -2456,13 +2477,13 @@ interface Testimonial {
       .svc-title {
         font-size: clamp(1.8rem, 4vw, 2.8rem);
         font-weight: 800;
-        color: #ffffff;
+        color: var(--color-text);
         line-height: 1.15;
         margin: 0 0 0.75rem;
       }
       .svc-sub {
         font-size: 1rem;
-        color: rgba(255, 255, 255, 0.6);
+        color: rgba(var(--ink-rgb), 0.65);
         margin-bottom: 1.5rem;
         line-height: 1.6;
       }
@@ -2478,7 +2499,7 @@ interface Testimonial {
         display: flex;
         align-items: center;
         gap: 0.6rem;
-        color: rgba(255, 255, 255, 0.8);
+        color: rgba(var(--ink-rgb), 0.85);
         font-size: 0.95rem;
       }
       .svc-list li svg {
@@ -2514,7 +2535,7 @@ interface Testimonial {
       .svc-big-icon {
         width: 220px;
         height: 220px;
-        color: #fff;
+        color: var(--color-text);
       }
       /* Angebote slide */
       .angebote-inner {
@@ -2534,8 +2555,8 @@ interface Testimonial {
       .angebot-card {
         display: flex;
         flex-direction: column;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
         border-radius: 12px;
         overflow: hidden;
         text-decoration: none;
@@ -2551,7 +2572,7 @@ interface Testimonial {
         position: relative;
         aspect-ratio: 4/3;
         overflow: hidden;
-        background: rgba(255, 255, 255, 0.04);
+        background: rgba(var(--ink-rgb), 0.04);
       }
       .angebot-img-wrap img {
         width: 100%;
@@ -2568,7 +2589,7 @@ interface Testimonial {
         display: flex;
         align-items: center;
         justify-content: center;
-        color: rgba(255, 255, 255, 0.2);
+        color: rgba(var(--ink-rgb), 0.2);
       }
       .angebot-tag {
         position: absolute;
@@ -2591,7 +2612,7 @@ interface Testimonial {
       .angebot-name {
         font-size: 0.9rem;
         font-weight: 600;
-        color: #fff;
+        color: var(--color-text);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -2603,7 +2624,7 @@ interface Testimonial {
       }
       .price-old {
         font-size: 0.8rem;
-        color: rgba(255, 255, 255, 0.4);
+        color: rgba(var(--ink-rgb), 0.45);
         text-decoration: line-through;
       }
       .price-new {
@@ -2615,7 +2636,7 @@ interface Testimonial {
         margin-top: 0.25rem;
       }
       .no-angebote {
-        color: rgba(255, 255, 255, 0.4);
+        color: rgba(var(--ink-rgb), 0.5);
         font-size: 0.95rem;
         padding: 2rem 0;
       }
@@ -2624,9 +2645,9 @@ interface Testimonial {
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        color: #fff;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(var(--ink-rgb), 0.14);
+        color: var(--color-text);
         width: 44px;
         height: 44px;
         border-radius: 50%;
@@ -2640,6 +2661,7 @@ interface Testimonial {
       .svc-nav:hover {
         background: var(--color-accent);
         border-color: var(--color-accent);
+        color: #fff;
       }
       .svc-prev {
         left: 1.25rem;
@@ -2662,7 +2684,7 @@ interface Testimonial {
         height: 8px;
         border-radius: 50%;
         border: none;
-        background: rgba(255, 255, 255, 0.3);
+        background: rgba(var(--ink-rgb), 0.25);
         cursor: pointer;
         padding: 0;
         transition:

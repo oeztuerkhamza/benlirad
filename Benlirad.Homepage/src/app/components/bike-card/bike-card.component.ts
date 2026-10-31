@@ -132,7 +132,7 @@ import { TranslationService } from '../../services/translation.service';
       .card:hover {
         border-color: var(--color-border-hover);
         transform: translateY(-4px);
-        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 16px 48px rgba(60, 45, 30, 0.16);
       }
 
       /* ── Media ── */

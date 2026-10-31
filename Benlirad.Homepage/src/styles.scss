@@ -3,28 +3,31 @@
   ============================================ */
 
 :root {
-  /* Dark Premium Palette */
-  --color-bg: #0f1115;
-  --color-bg-secondary: #141823;
-  --color-surface: #1a2030;
-  --color-surface-alt: #202739;
-  --color-surface-elevated: #242c40;
-  --color-surface-hover: #2b344b;
+  /* Light, warm palette */
+  --color-bg: #f8f5f0;
+  --color-bg-secondary: #f0ebe3;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f4efe8;
+  --color-surface-elevated: #ffffff;
+  --color-surface-hover: #f2ece4;
 
-  /* Accent — Warm Gold */
-  --color-accent: #e6b44a;
-  --color-accent-hover: #f0c76a;
-  --color-accent-subtle: rgba(230, 180, 74, 0.12);
-  --color-accent-glow: rgba(230, 180, 74, 0.25);
+  /* Ink colour as RGB triplet, for translucent lines/surfaces */
+  --ink-rgb: 28, 25, 22;
+
+  /* Accent — Warm Gold (deeper than before for contrast on light) */
+  --color-accent: #946809;
+  --color-accent-hover: #b8820f;
+  --color-accent-subtle: rgba(148, 104, 9, 0.12);
+  --color-accent-glow: rgba(148, 104, 9, 0.25);
 
   /* Text */
-  --color-text: #f5f7fb;
-  --color-text-secondary: #9aa3b2;
-  --color-text-muted: #6e7685;
+  --color-text: #1c1916;
+  --color-text-secondary: #5f5a54;
+  --color-text-muted: #6f6a63;
 
   /* Borders */
-  --color-border: #2b3448;
-  --color-border-hover: #3a4560;
+  --color-border: #e5ded4;
+  --color-border-hover: #cfc6b9;
 
   /* Status */
   --color-success: #22c55e;
@@ -133,7 +136,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: transparent;
+  background: #fff;
   color: var(--color-text);
   font-family: var(--font-family);
   font-weight: 600;
@@ -149,7 +152,7 @@ a {
 
 .btn-secondary:hover {
   border-color: var(--color-text);
-  background: var(--color-surface);
+  background: var(--color-surface-alt);
   transform: translateY(-2px);
 }
 
@@ -275,5 +278,38 @@ a {
   .btn-secondary {
     padding: 0.8rem 1.5rem;
     font-size: 0.9rem;
+  }
+}
+
+/* ── Page header photo (showroom, about, contact, …) ── */
+.page-header {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-header-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(48%, 680px);
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+}
+
+@media (max-width: 768px) {
+  .page-header-photo {
+    width: 100%;
+    opacity: 0.22;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
   }
 }

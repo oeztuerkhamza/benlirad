@@ -73,10 +73,10 @@ import { ShopInfoService } from '../../services/shop-info.service';
 
       .navbar.scrolled {
         padding: 0.6rem 0;
-        background: rgba(10, 10, 10, 0.92);
+        background: rgba(255, 255, 255, 0.92);
         backdrop-filter: blur(20px) saturate(180%);
         -webkit-backdrop-filter: blur(20px) saturate(180%);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.06);
       }
 
       .nav-inner {
@@ -105,7 +105,7 @@ import { ShopInfoService } from '../../services/shop-info.service';
       .brand-name {
         font-weight: 700;
         font-size: 1.1rem;
-        color: #fff;
+        color: var(--color-text);
         letter-spacing: -0.02em;
       }
 
@@ -134,7 +134,7 @@ import { ShopInfoService } from '../../services/shop-info.service';
         display: block;
         width: 22px;
         height: 1.5px;
-        background: #fff;
+        background: var(--color-text);
         transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         transform-origin: center;
       }
@@ -180,7 +180,7 @@ import { ShopInfoService } from '../../services/shop-info.service';
 
       .nav-menu a:hover,
       .nav-menu a.active {
-        color: #fff;
+        color: var(--color-text);
       }
 
       .nav-menu a.active::after,
@@ -216,7 +216,7 @@ import { ShopInfoService } from '../../services/shop-info.service';
       }
 
       .lang-switch button.active {
-        color: #fff;
+        color: var(--color-text);
         background: var(--color-surface-elevated);
         border-color: var(--color-border-hover);
       }
@@ -234,7 +234,7 @@ import { ShopInfoService } from '../../services/shop-info.service';
           left: 0;
           right: 0;
           bottom: 0;
-          background: #000;
+          background: var(--color-surface);
           flex-direction: column;
           justify-content: flex-start;
           align-items: center;
@@ -255,7 +255,7 @@ import { ShopInfoService } from '../../services/shop-info.service';
         }
 
         .nav-menu a.active {
-          color: #fff;
+          color: var(--color-text);
         }
 
         .lang-switch {

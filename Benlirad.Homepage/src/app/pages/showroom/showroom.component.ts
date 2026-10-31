@@ -34,6 +34,14 @@ const TYP_PATTERN =
     <div class="showroom-page">
       <!-- Header -->
       <header class="page-header">
+        <img
+          class="page-header-photo"
+          src="/assets/stock/happy.webp"
+          alt=""
+          width="1200"
+          height="800"
+          decoding="async"
+        />
         <div class="container">
           <span class="section-label">{{
             isAccessoriesMode() ? t().accessories : t().showroomLabel

@@ -25,6 +25,14 @@ type SortOption = 'newest' | 'price-asc' | 'price-desc' | 'az';
     <div class="showroom-page">
       <!-- Header -->
       <header class="page-header">
+        <img
+          class="page-header-photo"
+          src="/assets/stock/neurad.webp"
+          alt=""
+          width="1200"
+          height="800"
+          decoding="async"
+        />
         <div class="container">
           <span class="section-label">{{ t().neueFahrraeder }}</span>
           <h1>{{ t().neueFahrraederTitle }}</h1>
@@ -653,7 +661,7 @@ type SortOption = 'newest' | 'price-asc' | 'price-desc' | 'az';
         background: linear-gradient(
           90deg,
           var(--color-bg-secondary) 25%,
-          rgba(255, 255, 255, 0.04) 50%,
+          rgba(var(--ink-rgb), 0.05) 50%,
           var(--color-bg-secondary) 75%
         );
         background-size: 200% 100%;
@@ -671,7 +679,7 @@ type SortOption = 'newest' | 'price-asc' | 'price-desc' | 'az';
         background: linear-gradient(
           90deg,
           var(--color-bg-secondary) 25%,
-          rgba(255, 255, 255, 0.04) 50%,
+          rgba(var(--ink-rgb), 0.05) 50%,
           var(--color-bg-secondary) 75%
         );
         background-size: 200% 100%;
