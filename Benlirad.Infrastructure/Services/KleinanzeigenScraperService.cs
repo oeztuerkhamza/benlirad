@@ -31,6 +31,12 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
     private static readonly Regex ImageSizeRegex = new(
         @"(?<prefix>rule=|/)\$_\d+\.(?<ext>AUTO|JPG)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
+    /// <summary>
+    /// Time after which no more detail pages are visited. The coordinator cuts a sync off after
+    /// 10 minutes and a cut-off sync saves nothing, so stop early and let the next run continue.
+    /// </summary>
+    private static readonly TimeSpan DetailScrapeBudget = TimeSpan.FromMinutes(6);
+
     private readonly ILogger<KleinanzeigenScraperService> _logger;
 
     public KleinanzeigenScraperService(ILogger<KleinanzeigenScraperService> logger)
@@ -44,6 +50,7 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
         CancellationToken cancellationToken = default)
     {
         var results = new List<ScrapedListingData>();
+        var stopwatch = System.Diagnostics.Stopwatch.StartNew();
 
         _logger.LogInformation("Starting Kleinanzeigen scrape from: {Url}", profileUrl);
 
@@ -65,6 +72,7 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
                 ViewportSize = new ViewportSize { Width = 1920, Height = 1080 },
                 Locale = "de-DE"
             });
+            await BlockHeavyResourcesAsync(context);
 
             var page = await context.NewPageAsync();
 
@@ -98,9 +106,26 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
             }
 
             // Visit detail pages ONLY for new listings
+            var outOfTimeLogged = false;
             foreach (var card in newCards)
             {
                 cancellationToken.ThrowIfCancellationRequested();
+
+                if (stopwatch.Elapsed > DetailScrapeBudget)
+                {
+                    // Known listings stay active with card data; unknown or photo-less ones are
+                    // picked up by the next sync.
+                    if (!outOfTimeLogged)
+                    {
+                        _logger.LogWarning(
+                            "Detail scrape budget of {Minutes} min used up, remaining listings wait for the next sync",
+                            DetailScrapeBudget.TotalMinutes);
+                        outOfTimeLogged = true;
+                    }
+                    results.Add(ToCardData(card));
+                    continue;
+                }
+
                 ScrapedListingData? detailData = null;
                 try
                 {
@@ -142,6 +167,16 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
         _logger.LogInformation("Scraping completed. Total listings scraped: {Count}", results.Count);
         return results;
     }
+
+    /// <summary>
+    /// The scraper only reads attributes (including photo URLs), so images, media and fonts are
+    /// never downloaded. Keeps Chromium small and fast on the shared server.
+    /// </summary>
+    private static Task BlockHeavyResourcesAsync(IBrowserContext context) =>
+        context.RouteAsync("**/*", route =>
+            route.Request.ResourceType is "image" or "media" or "font"
+                ? route.AbortAsync()
+                : route.ContinueAsync());
 
     private static ScrapedListingData ToCardData(ListingCard card) => new()
     {
