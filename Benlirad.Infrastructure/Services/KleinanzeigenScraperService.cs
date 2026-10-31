@@ -40,8 +40,11 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
     /// <summary>Upper bound for one detail page. A crashed page can otherwise hang a call forever.</summary>
     private static readonly TimeSpan DetailPageTimeout = TimeSpan.FromSeconds(60);
 
-    /// <summary>Detail pages visited before the browser context is thrown away and recreated.</summary>
-    private const int DetailPagesPerContext = 10;
+    /// <summary>
+    /// Detail pages visited before the browser context is thrown away and recreated. A detail page
+    /// adds ~100 MB to its renderer and only closing the context frees that, so each gets its own.
+    /// </summary>
+    private const int DetailPagesPerContext = 1;
 
     private readonly ILogger<KleinanzeigenScraperService> _logger;
 
@@ -107,7 +110,9 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
             // Visit detail pages ONLY for new listings
             var detailsStopped = false;
             var recycleContext = false;
-            var visitsInContext = 0;
+            // Paging through the profile bloated the first context's renderer (~450 MB); start the
+            // detail pages in a fresh one instead of piling them on top of it.
+            var visitsInContext = DetailPagesPerContext;
             foreach (var card in newCards)
             {
                 cancellationToken.ThrowIfCancellationRequested();
