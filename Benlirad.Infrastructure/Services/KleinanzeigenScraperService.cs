@@ -37,6 +37,12 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
     /// </summary>
     private static readonly TimeSpan DetailScrapeBudget = TimeSpan.FromMinutes(6);
 
+    /// <summary>Upper bound for one detail page. A crashed page can otherwise hang a call forever.</summary>
+    private static readonly TimeSpan DetailPageTimeout = TimeSpan.FromSeconds(60);
+
+    /// <summary>Detail pages visited before the browser context is thrown away and recreated.</summary>
+    private const int DetailPagesPerContext = 10;
+
     private readonly ILogger<KleinanzeigenScraperService> _logger;
 
     public KleinanzeigenScraperService(ILogger<KleinanzeigenScraperService> logger)
@@ -66,14 +72,7 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
                 Args = new[] { "--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage" }
             });
 
-            var context = await browser.NewContextAsync(new BrowserNewContextOptions
-            {
-                UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-                ViewportSize = new ViewportSize { Width = 1920, Height = 1080 },
-                Locale = "de-DE"
-            });
-            await BlockHeavyResourcesAsync(context);
-
+            var context = await NewScrapeContextAsync(browser);
             var page = await context.NewPageAsync();
 
             // Navigate to profile listing page
@@ -106,30 +105,55 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
             }
 
             // Visit detail pages ONLY for new listings
-            var outOfTimeLogged = false;
+            var detailsStopped = false;
+            var recycleContext = false;
+            var visitsInContext = 0;
             foreach (var card in newCards)
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
-                if (stopwatch.Elapsed > DetailScrapeBudget)
+                if (!detailsStopped && (stopwatch.Elapsed > DetailScrapeBudget || !browser.IsConnected))
                 {
                     // Known listings stay active with card data; unknown or photo-less ones are
                     // picked up by the next sync.
-                    if (!outOfTimeLogged)
-                    {
-                        _logger.LogWarning(
-                            "Detail scrape budget of {Minutes} min used up, remaining listings wait for the next sync",
-                            DetailScrapeBudget.TotalMinutes);
-                        outOfTimeLogged = true;
-                    }
+                    _logger.LogWarning(
+                        "Detail scraping stopped after {Seconds:F0}s (time budget {Minutes} min or browser gone), remaining listings wait for the next sync",
+                        stopwatch.Elapsed.TotalSeconds, DetailScrapeBudget.TotalMinutes);
+                    detailsStopped = true;
+                }
+
+                if (detailsStopped)
+                {
                     results.Add(ToCardData(card));
                     continue;
                 }
 
+                // A fresh browser context every few listings keeps Chromium's memory bounded on
+                // the small server, and a page that failed (crashed, hung) is never reused.
+                if (recycleContext || visitsInContext >= DetailPagesPerContext)
+                {
+                    await CloseQuietlyAsync(context);
+                    try
+                    {
+                        context = await NewScrapeContextAsync(browser);
+                        page = await context.NewPageAsync();
+                        visitsInContext = 0;
+                        recycleContext = false;
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogWarning(ex, "Could not open a new browser context, stopping detail scraping");
+                        detailsStopped = true;
+                        results.Add(ToCardData(card));
+                        continue;
+                    }
+                }
+
+                visitsInContext++;
                 ScrapedListingData? detailData = null;
                 try
                 {
-                    detailData = await ScrapeListingDetailAsync(page, card);
+                    detailData = await ScrapeListingDetailAsync(page, card).WaitAsync(DetailPageTimeout, cancellationToken);
                     if (detailData != null)
                     {
                         _logger.LogInformation(
@@ -138,11 +162,16 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
                     }
 
                     // Rate limiting between requests (reduced from 2-4s to 1-2s)
-                    await page.WaitForTimeoutAsync(Random.Shared.Next(1000, 2000));
+                    await Task.Delay(Random.Shared.Next(1000, 2000), cancellationToken);
+                }
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                {
+                    throw;
                 }
                 catch (Exception ex)
                 {
                     _logger.LogWarning(ex, "Failed to scrape listing detail: {Url}", card.Url);
+                    recycleContext = true;
                 }
 
                 // The card was on the profile page, so the listing is still live. If its detail
@@ -151,7 +180,7 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
                 results.Add(detailData ?? ToCardData(card));
             }
 
-            await context.CloseAsync();
+            await CloseQuietlyAsync(context);
         }
         catch (Exception ex)
         {
@@ -160,12 +189,34 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
         }
         finally
         {
-            if (browser != null) await browser.CloseAsync();
+            if (browser != null)
+            {
+                try { await browser.CloseAsync().WaitAsync(TimeSpan.FromSeconds(15)); }
+                catch { /* browser already gone */ }
+            }
             playwright?.Dispose();
         }
 
         _logger.LogInformation("Scraping completed. Total listings scraped: {Count}", results.Count);
         return results;
+    }
+
+    private static async Task<IBrowserContext> NewScrapeContextAsync(IBrowser browser)
+    {
+        var context = await browser.NewContextAsync(new BrowserNewContextOptions
+        {
+            UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            ViewportSize = new ViewportSize { Width = 1920, Height = 1080 },
+            Locale = "de-DE"
+        });
+        await BlockHeavyResourcesAsync(context);
+        return context;
+    }
+
+    private static async Task CloseQuietlyAsync(IBrowserContext context)
+    {
+        try { await context.CloseAsync().WaitAsync(TimeSpan.FromSeconds(10)); }
+        catch { /* context or browser already gone */ }
     }
 
     /// <summary>
