@@ -1,11 +1,36 @@
 using Benlirad.Application.Interfaces;
 using Microsoft.Extensions.Logging;
 using Microsoft.Playwright;
+using System.Text.RegularExpressions;
 
 namespace Benlirad.Infrastructure.Services;
 
 public class KleinanzeigenScraperService : IKleinanzeigenScraperService
 {
+    private const string GallerySelector =
+        "img#viewad-image, #viewad-image img, .galleryimage img, img[data-imgsrc], .gallery-container img";
+
+    // Newer detail-page layout: "#viewad-image" is the <img> itself (so "#viewad-image img" finds
+    // nothing) and the other photos are sibling slides without data-imgsrc, all inside one
+    // component. Scoped to that component because the page also shows photos of similar ads.
+    private const string SlideImagesScript = @"() => {
+        const main = document.querySelector('img#viewad-image');
+        if (!main) return [];
+        const scope = main.closest('astro-island');
+        const imgs = scope
+            ? [...scope.querySelectorAll('img')]
+            : [...document.querySelectorAll('img')].filter(i => i.className === main.className);
+        return imgs.map(i => i.currentSrc || i.getAttribute('src') || '').filter(s => s);
+    }";
+
+    // ".../images/ab/<uuid>" — identifies one photo regardless of the requested size
+    private static readonly Regex ImageIdRegex = new(
+        @"/images/[0-9a-z]{2}/[0-9a-f-]{36}", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    // "?rule=$_2.AUTO" (current) or "/$_2.JPG" (legacy)
+    private static readonly Regex ImageSizeRegex = new(
+        @"(?<prefix>rule=|/)\$_\d+\.(?<ext>AUTO|JPG)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
     private readonly ILogger<KleinanzeigenScraperService> _logger;
 
     public KleinanzeigenScraperService(ILogger<KleinanzeigenScraperService> logger)
@@ -69,28 +94,22 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
             foreach (var card in existingCards)
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                results.Add(new ScrapedListingData
-                {
-                    ExternalId = card.ExternalId,
-                    Title = card.Title ?? string.Empty,
-                    PriceText = card.PriceText,
-                    Category = card.Category,
-                    ExternalUrl = card.Url,
-                    IsCardDataOnly = true
-                });
+                results.Add(ToCardData(card));
             }
 
             // Visit detail pages ONLY for new listings
             foreach (var card in newCards)
             {
                 cancellationToken.ThrowIfCancellationRequested();
+                ScrapedListingData? detailData = null;
                 try
                 {
-                    var detailData = await ScrapeListingDetailAsync(page, card);
+                    detailData = await ScrapeListingDetailAsync(page, card);
                     if (detailData != null)
                     {
-                        results.Add(detailData);
-                        _logger.LogInformation("Scraped listing: {Title} ({Id})", detailData.Title, detailData.ExternalId);
+                        _logger.LogInformation(
+                            "Scraped listing: {Title} ({Id}) with {Images} photos",
+                            detailData.Title, detailData.ExternalId, detailData.ImageUrls.Count);
                     }
 
                     // Rate limiting between requests (reduced from 2-4s to 1-2s)
@@ -100,6 +119,11 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
                 {
                     _logger.LogWarning(ex, "Failed to scrape listing detail: {Url}", card.Url);
                 }
+
+                // The card was on the profile page, so the listing is still live. If its detail
+                // page failed, hand back card data instead of nothing — otherwise a known listing
+                // that is being re-scraped for photos would look removed and get deactivated.
+                results.Add(detailData ?? ToCardData(card));
             }
 
             await context.CloseAsync();
@@ -118,6 +142,16 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
         _logger.LogInformation("Scraping completed. Total listings scraped: {Count}", results.Count);
         return results;
     }
+
+    private static ScrapedListingData ToCardData(ListingCard card) => new()
+    {
+        ExternalId = card.ExternalId,
+        Title = card.Title ?? string.Empty,
+        PriceText = card.PriceText,
+        Category = card.Category,
+        ExternalUrl = card.Url,
+        IsCardDataOnly = true
+    };
 
     private async Task AcceptCookieConsentAsync(IPage page)
     {
@@ -324,6 +358,17 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
 
         await page.WaitForTimeoutAsync(800);
 
+        // Give the gallery a moment to appear; a listing without photos simply times out here
+        try
+        {
+            await page.WaitForSelectorAsync(GallerySelector, new PageWaitForSelectorOptions
+            {
+                State = WaitForSelectorState.Attached,
+                Timeout = 5000
+            });
+        }
+        catch (TimeoutException) { /* no gallery on this page */ }
+
         var data = new ScrapedListingData
         {
             ExternalId = card.ExternalId,
@@ -415,47 +460,78 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
             data.Location = (await locationEl.InnerTextAsync()).Trim();
         }
 
-        // Extract images
-        var imageUrls = new List<string>();
-
-        // Try gallery images
-        var galleryImages = await page.QuerySelectorAllAsync("#viewad-image img, .galleryimage img, img[data-imgsrc], .gallery-container img");
-        foreach (var img in galleryImages)
+        var imageUrls = await ExtractImageUrlsAsync(page);
+        if (imageUrls.Count == 0)
         {
-            var src = await img.GetAttributeAsync("src");
-            var dataSrc = await img.GetAttributeAsync("data-imgsrc");
-            var imgSrc = dataSrc ?? src;
-
-            if (!string.IsNullOrEmpty(imgSrc) && imgSrc.Contains("img.kleinanzeigen"))
-            {
-                // Convert thumbnail to full size
-                var fullSizeUrl = ConvertToFullSizeUrl(imgSrc);
-                if (!imageUrls.Contains(fullSizeUrl))
-                {
-                    imageUrls.Add(fullSizeUrl);
-                }
-            }
+            // The gallery sometimes is not populated yet; look once more before giving up
+            await page.WaitForTimeoutAsync(2000);
+            imageUrls = await ExtractImageUrlsAsync(page);
         }
 
-        // Also try from picture/source elements
-        var sourceElements = await page.QuerySelectorAllAsync("picture source[srcset], .gallery-container source[srcset]");
-        foreach (var source in sourceElements)
+        if (imageUrls.Count == 0)
         {
-            var srcset = await source.GetAttributeAsync("srcset");
-            if (!string.IsNullOrEmpty(srcset) && srcset.Contains("img.kleinanzeigen"))
-            {
-                var url = srcset.Split(',').Last().Trim().Split(' ').First();
-                var fullUrl = ConvertToFullSizeUrl(url);
-                if (!imageUrls.Contains(fullUrl))
-                {
-                    imageUrls.Add(fullUrl);
-                }
-            }
+            _logger.LogWarning("No photos found on {Url}", card.Url);
         }
 
         data.ImageUrls = imageUrls;
 
         return data;
+    }
+
+    private async Task<List<string>> ExtractImageUrlsAsync(IPage page)
+    {
+        var imageUrls = new List<string>();
+        var seenImageIds = new HashSet<string>();
+
+        // The page renders every photo twice (slide and thumbnail), so de-duplicate by image id.
+        void AddImage(string? rawUrl)
+        {
+            if (string.IsNullOrEmpty(rawUrl) || !rawUrl.Contains("img.kleinanzeigen")) return;
+
+            var fullSizeUrl = ConvertToFullSizeUrl(rawUrl);
+            var idMatch = ImageIdRegex.Match(fullSizeUrl);
+            if (seenImageIds.Add(idMatch.Success ? idMatch.Value : fullSizeUrl))
+            {
+                imageUrls.Add(fullSizeUrl);
+            }
+        }
+
+        // Gallery images
+        foreach (var img in await page.QuerySelectorAllAsync(GallerySelector))
+        {
+            var dataSrc = await img.GetAttributeAsync("data-imgsrc");
+            var src = await img.GetAttributeAsync("src");
+            AddImage(!string.IsNullOrEmpty(dataSrc) ? dataSrc : src);
+        }
+
+        // Also try from picture/source elements
+        foreach (var source in await page.QuerySelectorAllAsync("picture source[srcset], .gallery-container source[srcset]"))
+        {
+            var srcset = await source.GetAttributeAsync("srcset");
+            if (!string.IsNullOrEmpty(srcset))
+            {
+                AddImage(srcset.Split(',').Last().Trim().Split(' ').First());
+            }
+        }
+
+        // Newer page layout: only the main photo matched above, the rest are plain slides
+        if (imageUrls.Count <= 1)
+        {
+            foreach (var slideUrl in await page.EvaluateAsync<string[]>(SlideImagesScript))
+            {
+                AddImage(slideUrl);
+            }
+        }
+
+        // Last resort: the main photo from the page's Open Graph tag. Not the whole page HTML —
+        // that also carries photos of unrelated "similar ads".
+        if (imageUrls.Count == 0)
+        {
+            var ogImage = await page.QuerySelectorAsync("meta[property='og:image']");
+            AddImage(ogImage != null ? await ogImage.GetAttributeAsync("content") : null);
+        }
+
+        return imageUrls;
     }
 
     private static decimal? ParsePrice(string priceText)
@@ -485,16 +561,13 @@ public class KleinanzeigenScraperService : IKleinanzeigenScraperService
     private static string ConvertToFullSizeUrl(string imgUrl)
     {
         // Kleinanzeigen image URL patterns:
-        // Thumbnail: .../$_2.JPG or .../$_57.JPG
-        // Full size: .../$_59.JPG (large) or .../$_27.JPG (extra large)
+        // Current:   .../images/ab/<id>?rule=$_2.AUTO  (or .JPG), $_59 is the large size
+        // Legacy:    .../$_2.JPG or .../$_57.JPG
         if (string.IsNullOrEmpty(imgUrl)) return imgUrl;
 
-        // Replace thumbnail size with large size
-        return System.Text.RegularExpressions.Regex.Replace(
-            imgUrl,
-            @"/\$_\d+\.JPG",
-            "/$_59.JPG",
-            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        // Replace thumbnail size with large size. "$$" is a literal "$" in a .NET replacement
+        // string ("$_" on its own would paste the whole input back in).
+        return ImageSizeRegex.Replace(imgUrl, "${prefix}$$_59.${ext}");
     }
 
     private async Task<string?> ExtractAttributeValueAsync(IPage page, string attributeName)

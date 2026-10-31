@@ -3,11 +3,23 @@ using Benlirad.Application.Interfaces;
 using Benlirad.Domain.Entities;
 using Benlirad.Domain.Interfaces;
 using Microsoft.Extensions.Logging;
+using System.Text.RegularExpressions;
 
 namespace Benlirad.Application.Services;
 
 public class KleinanzeigenService : IKleinanzeigenService
 {
+    /// <summary>
+    /// Known listings without any photo that get their detail page visited again per sync.
+    /// Capped so a run stays well inside the coordinator's 10 minute timeout; the rest follows
+    /// on the next run.
+    /// </summary>
+    private const int MaxPhotoBackfillPerSync = 60;
+
+    // ".../images/ab/<uuid>" — identifies one photo regardless of the requested size
+    private static readonly Regex ImageIdRegex = new(
+        @"/images/[0-9a-z]{2}/[0-9a-f-]{36}", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
     private readonly IKleinanzeigenListingRepository _listingRepository;
     private readonly IShopSettingsRepository _settingsRepository;
     private readonly IKleinanzeigenScraperService _scraperService;
@@ -109,9 +121,30 @@ public class KleinanzeigenService : IKleinanzeigenService
             _logger.LogInformation("Starting Kleinanzeigen sync from: {Url}", settings.KleinanzeigenUrl);
 
             // Get existing external IDs so scraper can skip detail pages for known listings
-            var existingListings = await _listingRepository.GetAllActiveAsync();
-            var existingExternalIds = new HashSet<string>(existingListings.Select(l => l.ExternalId));
-            _logger.LogInformation("Found {Count} existing listings in DB", existingExternalIds.Count);
+            var existingListings = (await _listingRepository.GetAllActiveAsync()).ToList();
+
+            // A listing whose photos were missed on its first scrape would otherwise stay without
+            // photos forever (known listings only get card data). Leave those out of the "known"
+            // set so the scraper visits their detail page again.
+            var photoBackfillIds = existingListings
+                .Where(l => l.Images.Count == 0)
+                .Take(MaxPhotoBackfillPerSync)
+                .Select(l => l.ExternalId)
+                .ToHashSet();
+            var existingExternalIds = new HashSet<string>(
+                existingListings.Select(l => l.ExternalId).Where(id => !photoBackfillIds.Contains(id)));
+            _logger.LogInformation(
+                "Found {Count} existing listings in DB, {Backfill} without photos will be scraped again",
+                existingListings.Count, photoBackfillIds.Count);
+
+            // The page lists every photo twice; earlier syncs stored both copies
+            foreach (var listing in existingListings)
+            {
+                if (RemoveDuplicateImages(listing))
+                {
+                    await _listingRepository.UpdateAsync(listing);
+                }
+            }
 
             // Scrape listings from Kleinanzeigen (skips detail pages for existing IDs)
             var scrapedListings = await _scraperService.ScrapeListingsAsync(
@@ -132,6 +165,12 @@ public class KleinanzeigenService : IKleinanzeigenService
                 activeExternalIds.Add(scraped.ExternalId);
 
                 var existing = await _listingRepository.GetByExternalIdAsync(scraped.ExternalId);
+
+                // Detail page failed for a listing we do not know yet: skip it and try again next sync
+                if (existing == null && scraped.IsCardDataOnly)
+                {
+                    continue;
+                }
 
                 if (existing == null)
                 {
@@ -175,24 +214,28 @@ public class KleinanzeigenService : IKleinanzeigenService
                     {
                         // Full detail data available
                         existing.Title = scraped.Title;
-                        existing.Description = scraped.Description;
+                        existing.Description = scraped.Description ?? existing.Description;
                         existing.Price = scraped.Price;
                         existing.PriceText = scraped.PriceText;
-                        existing.Category = scraped.Category;
-                        existing.Location = scraped.Location;
+                        existing.Category = scraped.Category ?? existing.Category;
+                        existing.Location = scraped.Location ?? existing.Location;
                         existing.IsActive = true;
                         existing.LastScrapedAt = DateTime.UtcNow;
                         existing.UpdatedAt = DateTime.UtcNow;
 
-                        // Update images: clear old, add new
-                        existing.Images.Clear();
-                        foreach (var (url, index) in scraped.ImageUrls.Select((u, i) => (u, i)))
+                        // Update images: clear old, add new — but never wipe photos because a
+                        // scrape came back without any
+                        if (scraped.ImageUrls.Count > 0)
                         {
-                            existing.Images.Add(new KleinanzeigenImage
+                            existing.Images.Clear();
+                            foreach (var (url, index) in scraped.ImageUrls.Select((u, i) => (u, i)))
                             {
-                                ImageUrl = url,
-                                SortOrder = index
-                            });
+                                existing.Images.Add(new KleinanzeigenImage
+                                {
+                                    ImageUrl = url,
+                                    SortOrder = index
+                                });
+                            }
                         }
                     }
 
@@ -248,6 +291,39 @@ public class KleinanzeigenService : IKleinanzeigenService
         }
         _logger.LogInformation("Deleted {Count} Kleinanzeigen listings", count);
         return count;
+    }
+
+    /// <summary>
+    /// Removes repeated copies of the same photo (same image id, any size) and renumbers the rest.
+    /// Returns true if anything was removed.
+    /// </summary>
+    private static bool RemoveDuplicateImages(KleinanzeigenListing listing)
+    {
+        var seen = new HashSet<string>();
+        var duplicates = new List<KleinanzeigenImage>();
+
+        foreach (var image in listing.Images.OrderBy(i => i.SortOrder))
+        {
+            var match = ImageIdRegex.Match(image.ImageUrl);
+            if (!seen.Add(match.Success ? match.Value : image.ImageUrl))
+            {
+                duplicates.Add(image);
+            }
+        }
+
+        if (duplicates.Count == 0) return false;
+
+        foreach (var duplicate in duplicates)
+        {
+            listing.Images.Remove(duplicate);
+        }
+
+        foreach (var (image, index) in listing.Images.OrderBy(i => i.SortOrder).Select((i, n) => (i, n)))
+        {
+            image.SortOrder = index;
+        }
+
+        return true;
     }
 
     private static KleinanzeigenListingDto MapToDto(KleinanzeigenListing listing)
