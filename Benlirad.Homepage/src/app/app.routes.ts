@@ -40,34 +40,6 @@ export const routes: Routes = [
           ),
       },
       {
-        path: 'zubehoer',
-        loadComponent: () =>
-          import('./pages/zubehoer/zubehoer.component').then(
-            (m) => m.ZubehoerComponent,
-          ),
-      },
-      {
-        path: 'zubehoer/:id',
-        loadComponent: () =>
-          import('./pages/zubehoer/zubehoer-detail.component').then(
-            (m) => m.ZubehoerDetailComponent,
-          ),
-      },
-      {
-        path: 'neue-fahrraeder',
-        loadComponent: () =>
-          import('./pages/neue-fahrraeder/neue-fahrraeder.component').then(
-            (m) => m.NeueFahrraederComponent,
-          ),
-      },
-      {
-        path: 'neue-fahrraeder/:id',
-        loadComponent: () =>
-          import('./pages/neue-fahrraeder/neue-fahrrad-detail.component').then(
-            (m) => m.NeueFahrradDetailComponent,
-          ),
-      },
-      {
         path: 'about',
         loadComponent: () =>
           import('./pages/about/about.component').then((m) => m.AboutComponent),
@@ -98,13 +70,6 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/garantie/garantie.component').then(
             (m) => m.GarantieComponent,
-          ),
-      },
-      {
-        path: 'fahrradverleih',
-        loadComponent: () =>
-          import('./pages/fahrradverleih/fahrradverleih.component').then(
-            (m) => m.FahrradverleihComponent,
           ),
       },
       {

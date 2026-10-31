@@ -52,42 +52,6 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Neue Fahrräder German -->
-  <url>
-    <loc>https://benlirad.de/de/neue-fahrraeder</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://benlirad.de/de/neue-fahrraeder"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://benlirad.de/en/neue-fahrraeder"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://benlirad.de/fr/neue-fahrraeder"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://benlirad.de/tr/neue-fahrraeder"/>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Zubehör German -->
-  <url>
-    <loc>https://benlirad.de/de/zubehoer</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://benlirad.de/de/zubehoer"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://benlirad.de/en/zubehoer"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://benlirad.de/fr/zubehoer"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://benlirad.de/tr/zubehoer"/>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Fahrradverleih German -->
-  <url>
-    <loc>https://benlirad.de/de/fahrradverleih</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://benlirad.de/de/fahrradverleih"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://benlirad.de/en/fahrradverleih"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://benlirad.de/fr/fahrradverleih"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://benlirad.de/tr/fahrradverleih"/>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
   <!-- Garantie German -->
   <url>
     <loc>https://benlirad.de/de/garantie</loc>
@@ -136,24 +100,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://benlirad.de/en/neue-fahrraeder</loc>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://benlirad.de/en/zubehoer</loc>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://benlirad.de/en/fahrradverleih</loc>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
     <loc>https://benlirad.de/en/garantie</loc>
     <lastmod>2026-03-02</lastmod>
     <changefreq>yearly</changefreq>
@@ -180,24 +126,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://benlirad.de/fr/neue-fahrraeder</loc>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://benlirad.de/fr/zubehoer</loc>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://benlirad.de/fr/fahrradverleih</loc>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
     <loc>https://benlirad.de/fr/garantie</loc>
     <lastmod>2026-03-02</lastmod>
     <changefreq>yearly</changefreq>
@@ -222,24 +150,6 @@
     <lastmod>2026-03-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://benlirad.de/tr/neue-fahrraeder</loc>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://benlirad.de/tr/zubehoer</loc>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://benlirad.de/tr/fahrradverleih</loc>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://benlirad.de/tr/garantie</loc>

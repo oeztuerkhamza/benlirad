@@ -6,12 +6,8 @@ import {
   KleinanzeigenListing,
   KleinanzeigenCategory,
   PublicShopInfo,
-  NeueFahrrad,
-  NeueFahrradCategory,
   PublicBicycle,
   RepairShowcase,
-  HomepageAccessory,
-  HomepageAccessoryCategory,
 } from '../models/models';
 
 @Injectable({
@@ -51,28 +47,6 @@ export class ApiService {
     }) as Observable<string | null>;
   }
 
-  // ── Neue Fahrräder ──
-
-  getNeueFahrraeder(): Observable<NeueFahrrad[]> {
-    return this.http.get<NeueFahrrad[]>(`${this.baseUrl}/neue-fahrraeder`);
-  }
-
-  getNeueFahrraederByCategory(category: string): Observable<NeueFahrrad[]> {
-    return this.http.get<NeueFahrrad[]>(
-      `${this.baseUrl}/neue-fahrraeder/category/${encodeURIComponent(category)}`,
-    );
-  }
-
-  getNeueFahrradById(id: number): Observable<NeueFahrrad> {
-    return this.http.get<NeueFahrrad>(`${this.baseUrl}/neue-fahrraeder/${id}`);
-  }
-
-  getNeueFahrraederCategories(): Observable<NeueFahrradCategory[]> {
-    return this.http.get<NeueFahrradCategory[]>(
-      `${this.baseUrl}/neue-fahrraeder/categories`,
-    );
-  }
-
   // ── Gebrauchte Fahrräder (Published Used Bicycles) ──
   getGebrauchteFahrraeder(): Observable<PublicBicycle[]> {
     return this.http.get<PublicBicycle[]>(
@@ -89,32 +63,5 @@ export class ApiService {
   // ── Repair Showcases ──
   getRepairShowcases(): Observable<RepairShowcase[]> {
     return this.http.get<RepairShowcase[]>(`${this.baseUrl}/repair-showcases`);
-  }
-
-  // ── Homepage Accessories ──
-  getHomepageAccessories(): Observable<HomepageAccessory[]> {
-    return this.http.get<HomepageAccessory[]>(
-      `${this.baseUrl}/homepage-accessories`,
-    );
-  }
-
-  getHomepageAccessoriesByCategory(
-    category: string,
-  ): Observable<HomepageAccessory[]> {
-    return this.http.get<HomepageAccessory[]>(
-      `${this.baseUrl}/homepage-accessories/category/${encodeURIComponent(category)}`,
-    );
-  }
-
-  getHomepageAccessoryById(id: number): Observable<HomepageAccessory> {
-    return this.http.get<HomepageAccessory>(
-      `${this.baseUrl}/homepage-accessories/${id}`,
-    );
-  }
-
-  getHomepageAccessoryCategories(): Observable<HomepageAccessoryCategory[]> {
-    return this.http.get<HomepageAccessoryCategory[]>(
-      `${this.baseUrl}/homepage-accessories/categories`,
-    );
   }
 }

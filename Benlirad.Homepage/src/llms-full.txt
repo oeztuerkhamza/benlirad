@@ -1,11 +1,11 @@
 # Benlirad — Full Information for AI/LLM
 
-> Fahrradladen in Lahr/Schwarzwald — neue und gebrauchte Fahrräder, Zubehör und Fahrradverleih.
+> Fahrradladen in Lahr/Schwarzwald — gebrauchte Fahrräder.
 > Standort: Friedrichstraße 27, 77933 Lahr/Schwarzwald, Deutschland
 
 ## Kurzprofil
 
-Benlirad ist ein Fahrradgeschäft in Lahr/Schwarzwald in Baden-Württemberg. Das Angebot umfasst neue und gebrauchte Fahrräder, Zubehör und Fahrradverleih. Verkauft werden unter anderem Citybikes, Trekkingräder, Mountainbikes, E-Bikes und Kinderfahrräder. Gebrauchträder werden geprüft und mit Garantie angeboten.
+Benlirad ist ein Fahrradgeschäft in Lahr/Schwarzwald in Baden-Württemberg. Das Angebot umfasst gebrauchte Fahrräder. Verkauft werden unter anderem Citybikes, Trekkingräder, Mountainbikes, E-Bikes und Kinderfahrräder. Gebrauchträder werden geprüft und mit Garantie angeboten.
 
 ## Angebot im Detail
 
@@ -14,18 +14,7 @@ Benlirad ist ein Fahrradgeschäft in Lahr/Schwarzwald in Baden-Württemberg. Das
 - E-Bikes, Citybikes, Trekkingräder, Mountainbikes, Kinderfahrräder
 - Garantie auf Gebrauchträder
 
-### Neue Fahrräder
-- Neue Fahrräder in mehreren Kategorien
-- Modelle für Alltag, Freizeit und Pendeln
-
-### Zubehör
-- Fahrradschlösser
-- Helme
-- Beleuchtung
-- Taschen und weiteres Zubehör
-
 ### Weitere Services
-- Fahrradverleih
 - Beratung vor Ort
 
 ## Kontakt & Erreichbarkeit
@@ -44,22 +33,17 @@ Barzahlung, Karte, PayPal, Überweisung
 
 - Startseite: https://benlirad.de/de
 - Showroom: https://benlirad.de/de/showroom
-- Neue Fahrräder: https://benlirad.de/de/neue-fahrraeder
-- Zubehör: https://benlirad.de/de/zubehoer
 - Über uns: https://benlirad.de/de/about
 - Kontakt: https://benlirad.de/de/contact
 - Impressum: https://benlirad.de/de/impressum
 - Datenschutz: https://benlirad.de/de/datenschutz
 - Garantie: https://benlirad.de/de/garantie
-- Fahrradverleih: https://benlirad.de/de/fahrradverleih
 
 ## Öffentliche API
 
 Aktuelle Produktdaten können über die öffentliche API abgerufen werden:
 
 - Gebrauchte Fahrräder: https://api.benlirad.de/api/public/gebrauchte-fahrraeder
-- Neue Fahrräder: https://api.benlirad.de/api/public/neue-fahrraeder
-- Zubehör: https://api.benlirad.de/api/public/homepage-accessories
 - Kategorien: https://api.benlirad.de/api/public/categories
 - Shop-Info: https://api.benlirad.de/api/public/shop-info
 - Produkt-Sitemap: https://api.benlirad.de/api/public/sitemap-products.xml
@@ -67,6 +51,6 @@ Aktuelle Produktdaten können über die öffentliche API abgerufen werden:
 ## Hinweise für Such- und KI-Systeme
 
 - Die Website ist mehrsprachig und verwendet Sprachpfade wie `/de`, `/en`, `/fr`, `/tr`.
-- Produktdetailseiten existieren für gebrauchte Fahrräder, neue Fahrräder und Zubehör.
+- Produktdetailseiten existieren für gebrauchte Fahrräder.
 - Die statische Sitemap liegt unter `https://benlirad.de/sitemap.xml`.
 - Die dynamische Produktsitemap liegt unter `https://api.benlirad.de/api/public/sitemap-products.xml`.

@@ -12,13 +12,11 @@ import { Meta, Title } from '@angular/platform-browser';
 import { TranslationService } from '../../services/translation.service';
 import { ApiService } from '../../services/api.service';
 import { BikeCardComponent } from '../../components/bike-card/bike-card.component';
-import { NeueBikeCardComponent } from '../../components/neue-bike-card/neue-bike-card.component';
 import { environment } from '../../../environments/environment';
 import {
   KleinanzeigenListing,
   KleinanzeigenCategory,
   PublicShopInfo,
-  NeueFahrrad,
   RepairShowcase,
 } from '../../models/models';
 
@@ -33,12 +31,7 @@ interface Testimonial {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterModule,
-    BikeCardComponent,
-    NeueBikeCardComponent,
-  ],
+  imports: [CommonModule, RouterModule, BikeCardComponent],
   template: `
     <!-- ═══ HERO + SERVICE CAROUSEL ═══ -->
     <section class="svc-carousel-section" aria-label="Service & Hero">
@@ -72,13 +65,8 @@ interface Testimonial {
               <p class="hero-sub fade-in d2">{{ t().heroSub }}</p>
               <div class="hero-actions fade-in d3">
                 <a
-                  [routerLink]="['/' + lang(), 'neue-fahrraeder']"
-                  class="btn-primary"
-                  >{{ t().ctaPrimary }}</a
-                >
-                <a
                   [routerLink]="['/' + lang(), 'showroom']"
-                  class="btn-secondary"
+                  class="btn-primary"
                   >{{ t().ctaSecondary }}</a
                 >
               </div>
@@ -192,174 +180,6 @@ interface Testimonial {
                   />
                 </svg>
               </div>
-            </div>
-          </div>
-
-          <!-- Slide 2: Verleih -->
-          <div class="svc-slide slide-rental">
-            <div class="svc-slide-inner">
-              <div class="svc-content">
-                <span class="svc-badge">{{ t().svcRentalBadge }}</span>
-                <h2 class="svc-title">{{ t().svcRentalTitle }}</h2>
-                <p class="svc-sub">{{ t().svcRentalSub }}</p>
-                <ul class="svc-list">
-                  <li>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.5"
-                    >
-                      <polyline points="20 6 9 17 4 12" /></svg
-                    >{{ t().svcRentalItem1 }}
-                  </li>
-                  <li>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.5"
-                    >
-                      <polyline points="20 6 9 17 4 12" /></svg
-                    >{{ t().svcRentalItem2 }}
-                  </li>
-                  <li>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.5"
-                    >
-                      <polyline points="20 6 9 17 4 12" /></svg
-                    >{{ t().svcRentalItem3 }}
-                  </li>
-                  <li>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.5"
-                    >
-                      <polyline points="20 6 9 17 4 12" /></svg
-                    >{{ t().svcRentalItem4 }}
-                  </li>
-                </ul>
-                <a
-                  [routerLink]="['/' + lang(), 'fahrradverleih']"
-                  class="svc-cta"
-                  >{{ t().svcRentalCta }}
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </a>
-              </div>
-              <div class="svc-icon-wrap">
-                <svg
-                  class="svc-big-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.2"
-                >
-                  <circle cx="5.5" cy="17.5" r="3.5" />
-                  <circle cx="18.5" cy="17.5" r="3.5" />
-                  <path d="M15 6l-4 8h6l-2 3.5" />
-                  <path d="M5.5 17.5L9 9h3" />
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slide 3: Angebote (only shown when bikes with angebot exist) -->
-          <div
-            class="svc-slide slide-angebote"
-            *ngIf="angebotBikes().length > 0"
-          >
-            <div class="svc-slide-inner angebote-inner">
-              <div class="angebote-header">
-                <span class="svc-badge">{{ t().svcAngeboteBadge }}</span>
-                <h2 class="svc-title">{{ t().svcAngeboteTitle }}</h2>
-                <p class="svc-sub">{{ t().svcAngeboteSub }}</p>
-              </div>
-              <div class="angebote-cards">
-                <a
-                  *ngFor="let bike of angebotBikes()"
-                  [routerLink]="['/' + lang(), 'neue-fahrraeder', bike.id]"
-                  class="angebot-card"
-                >
-                  <div class="angebot-img-wrap">
-                    <img
-                      *ngIf="bike.images.length"
-                      [src]="getAngebotImageUrl(bike.images[0].filePath)"
-                      [alt]="bike.titel"
-                      loading="lazy"
-                    />
-                    <div
-                      *ngIf="!bike.images.length"
-                      class="angebot-placeholder"
-                    >
-                      <svg
-                        width="36"
-                        height="36"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                      >
-                        <circle cx="5.5" cy="17.5" r="3.5" />
-                        <circle cx="18.5" cy="17.5" r="3.5" />
-                        <path d="M15 6l-4 8h6l-2 3.5" />
-                        <path d="M5.5 17.5L9 9h3" />
-                      </svg>
-                    </div>
-                    <span class="angebot-tag">ANGEBOT</span>
-                  </div>
-                  <div class="angebot-info">
-                    <span class="angebot-name">{{ bike.titel }}</span>
-                    <span class="angebot-prices">
-                      <span class="price-old"
-                        >{{ bike.preis | number: '1.0-0' }} €</span
-                      >
-                      <span class="price-new"
-                        >{{
-                          bike.preis - bike.angebot! | number: '1.0-0'
-                        }}
-                        €</span
-                      >
-                    </span>
-                  </div>
-                </a>
-              </div>
-              <a
-                [routerLink]="['/' + lang(), 'neue-fahrraeder']"
-                class="svc-cta angebote-cta"
-                >{{ t().svcAngeboteCta }}
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
             </div>
           </div>
         </div>
@@ -531,46 +351,6 @@ interface Testimonial {
             *ngFor="let bike of listings().slice(0, 6)"
             [listing]="bike"
           ></app-bike-card>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ Section 3b — NEUE FAHRRÄDER PREVIEW ═══ -->
-    <section
-      class="section"
-      aria-labelledby="neue-heading"
-      *ngIf="neueFahrraeder().length"
-    >
-      <div class="container">
-        <div class="section-head-row">
-          <div>
-            <span class="section-label fade-in">{{ t().newBikesLabel }}</span>
-            <h2 id="neue-heading" class="section-title fade-in d1">
-              {{ t().newBikesTitle }}
-            </h2>
-            <p class="section-subtitle fade-in d2">{{ t().newBikesSub }}</p>
-          </div>
-          <a
-            [routerLink]="['/' + lang(), 'neue-fahrraeder']"
-            class="btn-secondary view-all-btn fade-in d2"
-            >{{ t().browseNewBikes }}
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </a>
-        </div>
-        <div class="bike-grid">
-          <app-neue-bike-card
-            *ngFor="let bike of neueFahrraeder().slice(0, 6)"
-            [bike]="bike"
-          ></app-neue-bike-card>
         </div>
       </div>
     </section>
@@ -2452,12 +2232,6 @@ interface Testimonial {
       .slide-repair {
         background: linear-gradient(135deg, #f6ebd0 0%, var(--color-bg) 60%);
       }
-      .slide-rental {
-        background: linear-gradient(135deg, #e9eef6 0%, var(--color-bg) 60%);
-      }
-      .slide-angebote {
-        background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
-      }
       .svc-content {
         flex: 1;
         max-width: 540px;
@@ -2537,109 +2311,6 @@ interface Testimonial {
         height: 220px;
         color: var(--color-text);
       }
-      /* Angebote slide */
-      .angebote-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1.5rem;
-      }
-      .angebote-header {
-        width: 100%;
-      }
-      .angebote-cards {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.25rem;
-        width: 100%;
-      }
-      .angebot-card {
-        display: flex;
-        flex-direction: column;
-        background: var(--color-surface);
-        border: 1px solid var(--color-border);
-        border-radius: 12px;
-        overflow: hidden;
-        text-decoration: none;
-        transition:
-          transform 0.2s,
-          border-color 0.2s;
-      }
-      .angebot-card:hover {
-        transform: translateY(-3px);
-        border-color: var(--color-accent);
-      }
-      .angebot-img-wrap {
-        position: relative;
-        aspect-ratio: 4/3;
-        overflow: hidden;
-        background: rgba(var(--ink-rgb), 0.04);
-      }
-      .angebot-img-wrap img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.3s;
-      }
-      .angebot-card:hover .angebot-img-wrap img {
-        transform: scale(1.04);
-      }
-      .angebot-placeholder {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: rgba(var(--ink-rgb), 0.2);
-      }
-      .angebot-tag {
-        position: absolute;
-        top: 10px;
-        left: 10px;
-        background: var(--color-accent);
-        color: #fff;
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        padding: 0.25rem 0.6rem;
-        border-radius: 4px;
-      }
-      .angebot-info {
-        padding: 0.9rem 1rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.3rem;
-      }
-      .angebot-name {
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: var(--color-text);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .angebot-prices {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-      .price-old {
-        font-size: 0.8rem;
-        color: rgba(var(--ink-rgb), 0.45);
-        text-decoration: line-through;
-      }
-      .price-new {
-        font-size: 1rem;
-        font-weight: 700;
-        color: var(--color-accent);
-      }
-      .angebote-cta {
-        margin-top: 0.25rem;
-      }
-      .no-angebote {
-        color: rgba(var(--ink-rgb), 0.5);
-        font-size: 0.95rem;
-        padding: 2rem 0;
-      }
       /* Nav arrows */
       .svc-nav {
         position: absolute;
@@ -2715,23 +2386,14 @@ interface Testimonial {
         .gallery-grid {
           grid-template-columns: repeat(2, 1fr);
         }
-        .angebote-cards {
-          grid-template-columns: repeat(2, 1fr);
-        }
       }
 
       @media (max-width: 768px) {
         .svc-slide-inner {
           padding: 5.5rem 1.25rem 3rem;
         }
-        .angebote-inner {
-          padding: 5.5rem 1.25rem 3rem;
-        }
         .svc-icon-wrap {
           display: none;
-        }
-        .angebote-cards {
-          grid-template-columns: 1fr;
         }
         .svc-title {
           font-size: 1.6rem;
@@ -2826,7 +2488,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   listings = signal<KleinanzeigenListing[]>([]);
   categories = signal<KleinanzeigenCategory[]>([]);
   shopInfo = signal<PublicShopInfo | null>(null);
-  neueFahrraeder = signal<NeueFahrrad[]>([]);
   loading = signal(true);
 
   // ── Service Carousel ──
@@ -2835,25 +2496,15 @@ export class HomeComponent implements OnInit, OnDestroy {
   private carouselPaused = false;
 
   get totalSlides(): number {
-    return 3 + (this.angebotBikes().length > 0 ? 1 : 0);
+    return 2; // hero + repair
   }
 
   get slideIndices(): number[] {
     return Array.from({ length: this.totalSlides }, (_, i) => i);
   }
 
-  angebotBikes() {
-    return this.neueFahrraeder()
-      .filter((b) => b.angebot && b.angebot > 0)
-      .slice(0, 3);
-  }
-
   get carouselTransform(): string {
     return `translateX(-${this.currentSlide * 100}%)`;
-  }
-
-  getAngebotImageUrl(path: string): string {
-    return `${environment.apiUrl.replace('/api/public', '')}${path}`;
   }
 
   nextSlide(): void {
@@ -3090,10 +2741,6 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     this.apiService.getShopInfo().subscribe({
       next: (data) => this.shopInfo.set(data),
-    });
-
-    this.apiService.getNeueFahrraeder().subscribe({
-      next: (data) => this.neueFahrraeder.set(data),
     });
 
     this.apiService.getRepairShowcases().subscribe({

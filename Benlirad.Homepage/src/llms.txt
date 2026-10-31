@@ -1,20 +1,17 @@
 # Benlirad
 
-> Fahrradladen in Lahr/Schwarzwald — neue und gebrauchte Fahrräder, Zubehör und Fahrradverleih.
+> Fahrradladen in Lahr/Schwarzwald — gebrauchte Fahrräder.
 
 > Detailed version: https://benlirad.de/llms-full.txt
 
 ## Über uns
 
-Benlirad ist ein Fahrradgeschäft in der Friedrichstraße 27, 77933 Lahr/Schwarzwald, Deutschland. Wir verkaufen neue und gebrauchte Fahrräder, führen Fahrradzubehör und bieten Fahrradverleih an. Gebrauchträder werden geprüft und mit Garantie verkauft.
+Benlirad ist ein Fahrradgeschäft in der Friedrichstraße 27, 77933 Lahr/Schwarzwald, Deutschland. Wir verkaufen gebrauchte Fahrräder. Gebrauchträder werden geprüft und mit Garantie verkauft.
 
 ## Angebot
 
 - Gebrauchte Fahrräder
-- Neue Fahrräder
 - E-Bikes, Citybikes, Trekkingräder, Mountainbikes, Kinderfahrräder
-- Fahrradzubehör
-- Fahrradverleih
 
 ## Zahlungsmethoden
 
@@ -35,9 +32,6 @@ Deutsch, Englisch, Französisch, Türkisch
 
 - Startseite: https://benlirad.de/de
 - Showroom: https://benlirad.de/de/showroom
-- Neue Fahrräder: https://benlirad.de/de/neue-fahrraeder
-- Zubehör: https://benlirad.de/de/zubehoer
-- Fahrradverleih: https://benlirad.de/de/fahrradverleih
 - Über uns: https://benlirad.de/de/about
 - Kontakt: https://benlirad.de/de/contact
 - Garantie: https://benlirad.de/de/garantie
@@ -45,7 +39,5 @@ Deutsch, Englisch, Französisch, Türkisch
 ## Live-Daten
 
 - Gebrauchte Fahrräder API: https://api.benlirad.de/api/public/gebrauchte-fahrraeder
-- Neue Fahrräder API: https://api.benlirad.de/api/public/neue-fahrraeder
-- Zubehör API: https://api.benlirad.de/api/public/homepage-accessories
 - Shop-Info API: https://api.benlirad.de/api/public/shop-info
 - Produkt-Sitemap: https://api.benlirad.de/api/public/sitemap-products.xml
